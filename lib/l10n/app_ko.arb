@@ -150,5 +150,11 @@
   "expiresOn": "{date} 만료",
   "expired": "만료됨",
   "verified": "확인됨",
-  "cannotOpenFile": "파일을 열 수 없습니다"
+  "cannotOpenFile": "파일을 열 수 없습니다",
+  "holidays": "공휴일",
+  "upcomingHolidays": "다가오는 공휴일",
+  "noHolidays": "향후 12개월간 공휴일이 없습니다",
+  "holidayDays": "{days}일",
+  "unpaidHoliday": "무급",
+  "seeAll": "전체 보기"
 }

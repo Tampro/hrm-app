@@ -74,6 +74,10 @@ class TestIds {
   static const myProfileDocuments = 'my_profile_documents';
   static const profileMyProfile = 'profile_my_profile';
 
+  static const homeNextHoliday = 'home_next_holiday';
+  static String holidayItem(String id) => 'holiday_item_$id';
+  static const holidaysEmpty = 'holidays_empty';
+
   static const navHome = 'nav_home';
   static const navActivity = 'nav_activity';
   static const navReport = 'nav_report';

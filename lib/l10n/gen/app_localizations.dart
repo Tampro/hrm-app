@@ -1005,6 +1005,42 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Không mở được tệp'**
   String get cannotOpenFile;
+
+  /// No description provided for @holidays.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngày lễ'**
+  String get holidays;
+
+  /// No description provided for @upcomingHolidays.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngày lễ sắp tới'**
+  String get upcomingHolidays;
+
+  /// No description provided for @noHolidays.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không có ngày lễ nào trong 12 tháng tới'**
+  String get noHolidays;
+
+  /// No description provided for @holidayDays.
+  ///
+  /// In vi, this message translates to:
+  /// **'{days} ngày'**
+  String holidayDays(String days);
+
+  /// No description provided for @unpaidHoliday.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không hưởng lương'**
+  String get unpaidHoliday;
+
+  /// No description provided for @seeAll.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem tất cả'**
+  String get seeAll;
 }
 
 class _AppLocalizationsDelegate

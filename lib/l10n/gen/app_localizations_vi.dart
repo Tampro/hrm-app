@@ -485,4 +485,24 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get cannotOpenFile => 'Không mở được tệp';
+
+  @override
+  String get holidays => 'Ngày lễ';
+
+  @override
+  String get upcomingHolidays => 'Ngày lễ sắp tới';
+
+  @override
+  String get noHolidays => 'Không có ngày lễ nào trong 12 tháng tới';
+
+  @override
+  String holidayDays(String days) {
+    return '$days ngày';
+  }
+
+  @override
+  String get unpaidHoliday => 'Không hưởng lương';
+
+  @override
+  String get seeAll => 'Xem tất cả';
 }

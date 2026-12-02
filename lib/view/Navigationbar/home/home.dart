@@ -5,6 +5,8 @@ import 'package:attendance/features/attendance/data/attendance_models.dart';
 import 'package:attendance/features/attendance/data/attendance_repository.dart';
 import 'package:attendance/features/attendance/home_controller.dart';
 import 'package:attendance/features/auth/session_controller.dart';
+import 'package:attendance/features/holidays/data/holiday_repository.dart';
+import 'package:attendance/features/holidays/presentation/holidays_page.dart';
 import 'package:attendance/features/leave/data/leave_models.dart';
 import 'package:attendance/features/notifications/data/notification_repository.dart';
 import 'package:attendance/features/leave/data/leave_repository.dart';
@@ -32,6 +34,7 @@ class _homeState extends State<home> {
       Get.find<AttendanceRepository>(),
       Get.find<LeaveRepository>(),
       Get.find<NotificationRepository>(),
+      Get.find<HolidayRepository>(),
     ))
       ..showMessage = showError;
   }
@@ -89,6 +92,19 @@ class _homeState extends State<home> {
             padding: const EdgeInsets.all(18),
             children: [
               _ShiftCard(shift: today.shift, l: l),
+              if (c.nextHoliday.value != null)
+                TestId(
+                  TestIds.homeNextHoliday,
+                  child: Card(
+                    child: ListTile(
+                      leading: const Icon(Icons.celebration),
+                      title: Text(l.upcomingHolidays),
+                      subtitle: Text('${c.nextHoliday.value!.name} · ${c.nextHoliday.value!.startDate}'),
+                      trailing: Text(l.seeAll),
+                      onTap: () => Get.to(() => const HolidaysPage()),
+                    ),
+                  ),
+                ),
               const SizedBox(height: 12),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
