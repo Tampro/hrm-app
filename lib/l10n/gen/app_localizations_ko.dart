@@ -501,4 +501,51 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get seeAll => '전체 보기';
+
+  @override
+  String get editContact => '연락처 수정';
+
+  @override
+  String get addressLine1 => '주소';
+
+  @override
+  String get addressLine2 => '상세 주소';
+
+  @override
+  String get city => '시/도';
+
+  @override
+  String get stateProvince => '구/군';
+
+  @override
+  String get country => '국가';
+
+  @override
+  String get postalCode => '우편번호';
+
+  @override
+  String get emergencyContact => '비상 연락처';
+
+  @override
+  String get emergencyName => '이름';
+
+  @override
+  String get emergencyRelationship => '관계';
+
+  @override
+  String get emergencyPhone => '전화번호';
+
+  @override
+  String get contactSaved => '연락처를 저장했습니다';
+
+  @override
+  String get invalidPhone => '잘못된 전화번호';
+
+  @override
+  String tooLong(String max) {
+    return '최대 $max자';
+  }
+
+  @override
+  String get identityManagedByHr => '이름, 이메일, 은행 정보, 직무는 인사팀이 관리합니다.';
 }

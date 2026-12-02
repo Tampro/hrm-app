@@ -104,6 +104,10 @@ class ProfilePage(BasePage):
         self.tap("my_profile_documents")
         return DocumentsPage(self.driver)
 
+    def open_edit_contact(self) -> "EditContactPage":
+        self.tap("profile_edit")
+        return EditContactPage(self.driver)
+
     def open_payslips(self) -> "PayslipsPage":
         self.tap("profile_payslips")
         return PayslipsPage(self.driver)
@@ -222,3 +226,14 @@ class DocumentsPage(BasePage):
                 return "empty"
             return False
         return self.wait(timeout).until(done)
+
+
+class EditContactPage(BasePage):
+    SAVE = "contact_save"
+    ERROR = "contact_error"
+
+    def set(self, field: str, value: str) -> None:
+        self.type(f"contact_{field}", value)
+
+    def save(self) -> None:
+        self.tap(self.SAVE)

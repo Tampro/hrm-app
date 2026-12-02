@@ -66,6 +66,11 @@ class SessionController extends GetxService {
     }
   }
 
+  /// Saves my contact block; the profile shown everywhere is refreshed.
+  Future<void> updateContact(ContactInfo contact) async {
+    employee.value = await _employees.updateContact(contact);
+  }
+
   Future<void> logout() async {
     await _auth.logout();
     clear();

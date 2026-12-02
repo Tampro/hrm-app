@@ -1041,6 +1041,96 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Xem tất cả'**
   String get seeAll;
+
+  /// No description provided for @editContact.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sửa thông tin liên hệ'**
+  String get editContact;
+
+  /// No description provided for @addressLine1.
+  ///
+  /// In vi, this message translates to:
+  /// **'Địa chỉ'**
+  String get addressLine1;
+
+  /// No description provided for @addressLine2.
+  ///
+  /// In vi, this message translates to:
+  /// **'Địa chỉ (dòng 2)'**
+  String get addressLine2;
+
+  /// No description provided for @city.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tỉnh/Thành phố'**
+  String get city;
+
+  /// No description provided for @stateProvince.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quận/Huyện'**
+  String get stateProvince;
+
+  /// No description provided for @country.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quốc gia'**
+  String get country;
+
+  /// No description provided for @postalCode.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mã bưu chính'**
+  String get postalCode;
+
+  /// No description provided for @emergencyContact.
+  ///
+  /// In vi, this message translates to:
+  /// **'Người liên hệ khẩn cấp'**
+  String get emergencyContact;
+
+  /// No description provided for @emergencyName.
+  ///
+  /// In vi, this message translates to:
+  /// **'Họ tên'**
+  String get emergencyName;
+
+  /// No description provided for @emergencyRelationship.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quan hệ'**
+  String get emergencyRelationship;
+
+  /// No description provided for @emergencyPhone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Số điện thoại'**
+  String get emergencyPhone;
+
+  /// No description provided for @contactSaved.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã lưu thông tin liên hệ'**
+  String get contactSaved;
+
+  /// No description provided for @invalidPhone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Số điện thoại không hợp lệ'**
+  String get invalidPhone;
+
+  /// No description provided for @tooLong.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tối đa {max} ký tự'**
+  String tooLong(String max);
+
+  /// No description provided for @identityManagedByHr.
+  ///
+  /// In vi, this message translates to:
+  /// **'Họ tên, email, ngân hàng và vị trí công việc do HR quản lý.'**
+  String get identityManagedByHr;
 }
 
 class _AppLocalizationsDelegate
