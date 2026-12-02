@@ -553,4 +553,40 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get identityManagedByHr =>
       'Họ tên, email, ngân hàng và vị trí công việc do HR quản lý.';
+
+  @override
+  String get navReport => 'Bảng công';
+
+  @override
+  String get navLeave => 'Nghỉ phép';
+
+  @override
+  String get profile => 'Hồ sơ';
+
+  @override
+  String get myProfile => 'Hồ sơ của tôi';
+
+  @override
+  String get changePassword => 'Đổi mật khẩu';
+
+  @override
+  String get onboarding1Title => 'Chấm công trên điện thoại';
+
+  @override
+  String get onboarding1Body =>
+      'Vào ca, ra ca và xem bảng công tháng ngay trên App.';
+
+  @override
+  String get onboarding2Title => 'Xin nghỉ, giải trình nhanh';
+
+  @override
+  String get onboarding2Body =>
+      'Gửi đơn nghỉ, giải trình công và theo dõi trạng thái duyệt.';
+
+  @override
+  String get onboarding3Title => 'Phiếu lương và giấy tờ';
+
+  @override
+  String get onboarding3Body =>
+      'Xem phiếu lương, giấy tờ và tin công ty mọi lúc.';
 }

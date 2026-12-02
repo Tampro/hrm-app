@@ -4,21 +4,21 @@ import 'package:attendance/core/ui/test_ids.dart';
 import 'package:attendance/features/auth/presentation/login_page.dart';
 import 'package:attendance/features/auth/session_controller.dart';
 import 'package:attendance/l10n/gen/app_localizations.dart';
-import 'package:attendance/view/Navigationbar/navigationbar.dart';
-import 'package:attendance/view/oneboarding/oneboarding.dart';
+import 'package:attendance/features/app/presentation/main_shell.dart';
+import 'package:attendance/features/onboarding/presentation/onboarding_page.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 /// Restores the stored session: valid → main screen, expired → login,
 /// none → onboarding. A network error offers a retry.
-class splashscreen extends StatefulWidget {
-  const splashscreen({Key? key}) : super(key: key);
+class SplashPage extends StatefulWidget {
+  const SplashPage({Key? key}) : super(key: key);
 
   @override
-  State<splashscreen> createState() => _splashscreenState();
+  State<SplashPage> createState() => _SplashPageState();
 }
 
-class _splashscreenState extends State<splashscreen> {
+class _SplashPageState extends State<SplashPage> {
   String? _error;
 
   @override
@@ -33,13 +33,13 @@ class _splashscreenState extends State<splashscreen> {
     final minDelay = Future.delayed(const Duration(milliseconds: 800));
     if (!await session.hasStoredSession) {
       await minDelay;
-      Get.off(() => const oneboarding());
+      Get.off(() => const OnboardingPage());
       return;
     }
     try {
       await session.loadProfile();
       await minDelay;
-      Get.offAll(() => const navigationbar());
+      Get.offAll(() => const MainShell());
     } on ApiException catch (e) {
       if (e.isUnauthorized) {
         Get.offAll(() => const LoginPage());

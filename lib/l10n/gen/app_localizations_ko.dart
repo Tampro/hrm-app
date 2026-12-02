@@ -548,4 +548,37 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get identityManagedByHr => '이름, 이메일, 은행 정보, 직무는 인사팀이 관리합니다.';
+
+  @override
+  String get navReport => '근태';
+
+  @override
+  String get navLeave => '휴가';
+
+  @override
+  String get profile => '프로필';
+
+  @override
+  String get myProfile => '내 프로필';
+
+  @override
+  String get changePassword => '비밀번호 변경';
+
+  @override
+  String get onboarding1Title => '휴대폰으로 출퇴근';
+
+  @override
+  String get onboarding1Body => '앱에서 출근·퇴근하고 월별 근태를 확인하세요.';
+
+  @override
+  String get onboarding2Title => '휴가·정정 요청을 간편하게';
+
+  @override
+  String get onboarding2Body => '휴가와 근태 정정을 신청하고 승인 상태를 확인하세요.';
+
+  @override
+  String get onboarding3Title => '급여 명세서와 서류';
+
+  @override
+  String get onboarding3Body => '급여 명세서, 서류, 회사 소식을 언제든 확인하세요.';
 }

@@ -171,5 +171,16 @@
   "contactSaved": "Contact details saved",
   "invalidPhone": "Invalid phone number",
   "tooLong": "At most {max} characters",
-  "identityManagedByHr": "Name, email, bank details and job are managed by HR."
+  "identityManagedByHr": "Name, email, bank details and job are managed by HR.",
+  "navReport": "Attendance",
+  "navLeave": "Leave",
+  "profile": "Profile",
+  "myProfile": "My profile",
+  "changePassword": "Change password",
+  "onboarding1Title": "Clock in from your phone",
+  "onboarding1Body": "Check in, check out and see your monthly attendance in the app.",
+  "onboarding2Title": "Leave and corrections in a tap",
+  "onboarding2Body": "Send leave and correction requests and follow their approval.",
+  "onboarding3Title": "Payslips and documents",
+  "onboarding3Body": "See your payslips, documents and company news anytime."
 }

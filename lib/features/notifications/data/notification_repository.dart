@@ -1,7 +1,7 @@
 import '../../../core/network/api_client.dart';
 import 'notification_models.dart';
 
-/// My in-app notifications (`/notifications/me`) and company news
+/// My in-app NotificationsPage (`/notifications/me`) and company news
 /// (`/org/announcements/my`). Push (FCM) waits for APP-BE-08.
 class NotificationRepository {
   NotificationRepository(this._api);

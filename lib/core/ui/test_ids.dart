@@ -73,6 +73,7 @@ class TestIds {
   static const myProfileProfessional = 'my_profile_professional';
   static const myProfileDocuments = 'my_profile_documents';
   static const profileMyProfile = 'profile_my_profile';
+  static const profileChangePassword = 'profile_change_password';
 
   static const homeNextHoliday = 'home_next_holiday';
   static String holidayItem(String id) => 'holiday_item_$id';

@@ -1131,6 +1131,72 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Họ tên, email, ngân hàng và vị trí công việc do HR quản lý.'**
   String get identityManagedByHr;
+
+  /// No description provided for @navReport.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bảng công'**
+  String get navReport;
+
+  /// No description provided for @navLeave.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nghỉ phép'**
+  String get navLeave;
+
+  /// No description provided for @profile.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hồ sơ'**
+  String get profile;
+
+  /// No description provided for @myProfile.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hồ sơ của tôi'**
+  String get myProfile;
+
+  /// No description provided for @changePassword.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đổi mật khẩu'**
+  String get changePassword;
+
+  /// No description provided for @onboarding1Title.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chấm công trên điện thoại'**
+  String get onboarding1Title;
+
+  /// No description provided for @onboarding1Body.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vào ca, ra ca và xem bảng công tháng ngay trên App.'**
+  String get onboarding1Body;
+
+  /// No description provided for @onboarding2Title.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xin nghỉ, giải trình nhanh'**
+  String get onboarding2Title;
+
+  /// No description provided for @onboarding2Body.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gửi đơn nghỉ, giải trình công và theo dõi trạng thái duyệt.'**
+  String get onboarding2Body;
+
+  /// No description provided for @onboarding3Title.
+  ///
+  /// In vi, this message translates to:
+  /// **'Phiếu lương và giấy tờ'**
+  String get onboarding3Title;
+
+  /// No description provided for @onboarding3Body.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem phiếu lương, giấy tờ và tin công ty mọi lúc.'**
+  String get onboarding3Body;
 }
 
 class _AppLocalizationsDelegate

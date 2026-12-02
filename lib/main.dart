@@ -16,7 +16,7 @@ import 'features/leave/data/leave_repository.dart';
 import 'features/notifications/data/notification_repository.dart';
 import 'features/payroll/data/payslip_repository.dart';
 import 'l10n/gen/app_localizations.dart';
-import 'view/splashscreen/splashscreen.dart';
+import 'features/app/presentation/splash_page.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -80,7 +80,7 @@ class MyApp extends StatelessWidget {
         (s) => s.languageCode == locale?.languageCode,
         orElse: () => const Locale('vi'),
       ),
-      home: const splashscreen(),
+      home: const SplashPage(),
     );
   }
 }

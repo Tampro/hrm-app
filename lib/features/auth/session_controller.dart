@@ -17,7 +17,7 @@ class SessionController extends GetxService {
   final user = Rxn<CurrentUser>();
   final employee = Rxn<Employee>();
 
-  /// Set when the account has no employee profile (404) or lacks
+  /// Set when the account has no employee ProfilePage (404) or lacks
   /// `EMPLOYEE_SELF` (403): the app still opens, with the IAM username only.
   final employeeError = RxnString();
 

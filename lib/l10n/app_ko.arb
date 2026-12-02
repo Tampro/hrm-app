@@ -171,5 +171,16 @@
   "contactSaved": "연락처를 저장했습니다",
   "invalidPhone": "잘못된 전화번호",
   "tooLong": "최대 {max}자",
-  "identityManagedByHr": "이름, 이메일, 은행 정보, 직무는 인사팀이 관리합니다."
+  "identityManagedByHr": "이름, 이메일, 은행 정보, 직무는 인사팀이 관리합니다.",
+  "navReport": "근태",
+  "navLeave": "휴가",
+  "profile": "프로필",
+  "myProfile": "내 프로필",
+  "changePassword": "비밀번호 변경",
+  "onboarding1Title": "휴대폰으로 출퇴근",
+  "onboarding1Body": "앱에서 출근·퇴근하고 월별 근태를 확인하세요.",
+  "onboarding2Title": "휴가·정정 요청을 간편하게",
+  "onboarding2Body": "휴가와 근태 정정을 신청하고 승인 상태를 확인하세요.",
+  "onboarding3Title": "급여 명세서와 서류",
+  "onboarding3Body": "급여 명세서, 서류, 회사 소식을 언제든 확인하세요."
 }

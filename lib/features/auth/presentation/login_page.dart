@@ -5,7 +5,7 @@ import '../../../core/network/api_exception.dart';
 import '../../../core/ui/app_theme.dart';
 import '../../../core/ui/test_ids.dart';
 import '../../../l10n/gen/app_localizations.dart';
-import '../../../view/Navigationbar/navigationbar.dart';
+import 'package:attendance/features/app/presentation/main_shell.dart';
 import '../data/auth_models.dart';
 import '../session_controller.dart';
 import 'first_login_page.dart';
@@ -37,7 +37,7 @@ class _LoginPageState extends State<LoginPage> {
     final username = _username.text.trim();
     try {
       await Get.find<SessionController>().login(username, _password.text);
-      Get.offAll(() => const navigationbar());
+      Get.offAll(() => const MainShell());
     } on ApiException catch (e) {
       if (e.code == AuthErrorCode.mustChangePassword) {
         Get.to(() => FirstLoginPage(

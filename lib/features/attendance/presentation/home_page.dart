@@ -12,19 +12,19 @@ import 'package:attendance/features/notifications/data/notification_repository.d
 import 'package:attendance/features/leave/data/leave_repository.dart';
 import 'package:attendance/features/leave/presentation/leave_apply_page.dart';
 import 'package:attendance/l10n/gen/app_localizations.dart';
-import 'package:attendance/view/notification/notifications.dart';
+import 'package:attendance/features/notifications/presentation/notifications_page.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 /// Home tab: who I am, today's shift, clock in/out, leave balances.
-class home extends StatefulWidget {
-  const home({super.key});
+class HomePage extends StatefulWidget {
+  const HomePage({super.key});
 
   @override
-  State<home> createState() => _homeState();
+  State<HomePage> createState() => _HomePageState();
 }
 
-class _homeState extends State<home> {
+class _HomePageState extends State<HomePage> {
   late final HomeController c;
 
   @override
@@ -64,7 +64,7 @@ class _homeState extends State<home> {
             TestIds.homeBell,
             child: InkWell(
               onTap: () async {
-                await Get.to(() => const notifications());
+                await Get.to(() => const NotificationsPage());
                 c.refreshUnread();
               },
               child: Obx(() => Badge(
