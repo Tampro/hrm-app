@@ -429,4 +429,60 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get myLeaveRequests => 'My leave requests';
+
+  @override
+  String get notifications => 'Notifications';
+
+  @override
+  String get companyNews => 'Company news';
+
+  @override
+  String get noNotifications => 'No notifications yet';
+
+  @override
+  String get noNews => 'No news yet';
+
+  @override
+  String get markAllRead => 'Mark all as read';
+
+  @override
+  String get attachments => 'Attachments';
+
+  @override
+  String get highPriority => 'Important';
+
+  @override
+  String get documents => 'Documents';
+
+  @override
+  String get myDocuments => 'My documents';
+
+  @override
+  String get noDocuments => 'No documents yet';
+
+  @override
+  String get letters => 'Company letters';
+
+  @override
+  String get letterJoining => 'Joining letter';
+
+  @override
+  String get letterExperience => 'Experience certificate';
+
+  @override
+  String get letterNoc => 'No objection certificate (NOC)';
+
+  @override
+  String expiresOn(String date) {
+    return 'Expires $date';
+  }
+
+  @override
+  String get expired => 'Expired';
+
+  @override
+  String get verified => 'Verified';
+
+  @override
+  String get cannotOpenFile => 'Cannot open the file';
 }

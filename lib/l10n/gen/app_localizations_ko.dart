@@ -425,4 +425,60 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get myLeaveRequests => '내 휴가 신청';
+
+  @override
+  String get notifications => '알림';
+
+  @override
+  String get companyNews => '회사 소식';
+
+  @override
+  String get noNotifications => '알림이 없습니다';
+
+  @override
+  String get noNews => '소식이 없습니다';
+
+  @override
+  String get markAllRead => '모두 읽음';
+
+  @override
+  String get attachments => '첨부 파일';
+
+  @override
+  String get highPriority => '중요';
+
+  @override
+  String get documents => '서류';
+
+  @override
+  String get myDocuments => '제출 서류';
+
+  @override
+  String get noDocuments => '서류가 없습니다';
+
+  @override
+  String get letters => '회사 발급 문서';
+
+  @override
+  String get letterJoining => '입사 확인서';
+
+  @override
+  String get letterExperience => '경력 증명서';
+
+  @override
+  String get letterNoc => '이의 없음 확인서 (NOC)';
+
+  @override
+  String expiresOn(String date) {
+    return '$date 만료';
+  }
+
+  @override
+  String get expired => '만료됨';
+
+  @override
+  String get verified => '확인됨';
+
+  @override
+  String get cannotOpenFile => '파일을 열 수 없습니다';
 }

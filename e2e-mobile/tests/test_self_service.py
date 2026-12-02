@@ -54,6 +54,10 @@ def test_correction_request_and_cancel(home, api):
     report.wait().until(lambda _: not _pending_corrections_today(api))
 
 
+@pytest.mark.xfail(
+    reason="APP-BE-18: POST /attendance/me/leave/applications -> 403 (holidays read with the user's token needs ORG_VIEW)",
+    strict=False,
+)
 def test_apply_leave_then_cleanup(home, api):
     api.require("/attendance/me/leave/types", "APP-BE-01 leave types (needs LEAVE_SELF)")
     start = _next_weekday(14)

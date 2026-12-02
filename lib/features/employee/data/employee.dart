@@ -80,3 +80,40 @@ class Employee {
     );
   }
 }
+
+/// `GET /employees/me/documents` item (APP-BE-05). Links are time-limited.
+class EmployeeDocument {
+  EmployeeDocument({
+    required this.id,
+    required this.fileName,
+    this.documentType,
+    this.viewUrl,
+    this.downloadUrl,
+    this.expiryDate,
+    this.expired = false,
+    this.verified = false,
+  });
+
+  final String id;
+  final String fileName;
+  final String? documentType;
+  final String? viewUrl;
+  final String? downloadUrl;
+  final String? expiryDate;
+  final bool expired;
+  final bool verified;
+
+  factory EmployeeDocument.fromJson(Map<String, dynamic> json) => EmployeeDocument(
+        id: '${json['id']}',
+        fileName: (json['fileName'] as String?) ?? '',
+        documentType: json['documentType'] is Map ? (json['documentType'] as Map)['name'] as String? : null,
+        viewUrl: json['viewUrl'] as String?,
+        downloadUrl: json['downloadUrl'] as String?,
+        expiryDate: json['expiryDate'] as String?,
+        expired: json['expired'] == true,
+        verified: json['verified'] == true,
+      );
+}
+
+/// Letters the company generates for me (`GET /employees/me/letters/{type}`).
+enum LetterType { JOINING_LETTER, EXPERIENCE_CERTIFICATE, NOC }

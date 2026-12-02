@@ -3,16 +3,21 @@ import 'package:get/get.dart';
 import '../../core/network/api_exception.dart';
 import '../leave/data/leave_models.dart';
 import '../leave/data/leave_repository.dart';
+import '../notifications/data/notification_repository.dart';
 import 'data/attendance_models.dart';
 import 'data/attendance_repository.dart';
 
 /// Home tab: today's attendance (clock in/out) and my leave balances.
 /// Created by the Home page and deleted with it (no data kept across users).
 class HomeController extends GetxController {
-  HomeController(this._attendance, this._leave);
+  HomeController(this._attendance, this._leave, [this._notifications]);
 
   final AttendanceRepository _attendance;
   final LeaveRepository _leave;
+  final NotificationRepository? _notifications;
+
+  /// Unread notifications (bell badge); 0 when the count cannot be read.
+  final unread = 0.obs;
 
   final today = Rxn<TodayAttendance>();
   final leave = Rxn<MyLeave>();
@@ -38,10 +43,22 @@ class HomeController extends GetxController {
       final results = await Future.wait([_attendance.today(), _leave.me()]);
       today.value = results[0] as TodayAttendance;
       leave.value = results[1] as MyLeave;
+      refreshUnread();
     } on ApiException catch (e) {
       error.value = e.message;
     } finally {
       loading.value = false;
+    }
+  }
+
+  /// The badge is secondary: a failure keeps the last value.
+  Future<void> refreshUnread() async {
+    final repo = _notifications;
+    if (repo == null) return;
+    try {
+      unread.value = await repo.unreadCount();
+    } on ApiException {
+      // keep the last value
     }
   }
 

@@ -204,5 +204,30 @@
   "lopDeduction": "Trừ ngày vắng",
   "unpaidLeaveDeduction": "Trừ nghỉ không lương",
   "loanDeduction": "Trừ khoản vay",
-  "myLeaveRequests": "Đơn nghỉ của tôi"
+  "myLeaveRequests": "Đơn nghỉ của tôi",
+  "notifications": "Thông báo",
+  "companyNews": "Tin công ty",
+  "noNotifications": "Chưa có thông báo",
+  "noNews": "Chưa có tin nào",
+  "markAllRead": "Đánh dấu đã đọc hết",
+  "attachments": "Tệp đính kèm",
+  "highPriority": "Quan trọng",
+  "documents": "Giấy tờ",
+  "myDocuments": "Hồ sơ đã nộp",
+  "noDocuments": "Chưa có giấy tờ nào",
+  "letters": "Thư từ công ty",
+  "letterJoining": "Thư tiếp nhận",
+  "letterExperience": "Giấy xác nhận công tác",
+  "letterNoc": "Giấy không phản đối (NOC)",
+  "expiresOn": "Hết hạn {date}",
+  "@expiresOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "expired": "Đã hết hạn",
+  "verified": "Đã xác minh",
+  "cannotOpenFile": "Không mở được tệp"
 }
