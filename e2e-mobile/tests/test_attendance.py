@@ -39,6 +39,5 @@ def test_report_opens_on_the_current_month(home):
     report = home.open_report()
     state = report.wait_loaded()
     assert re.search(r"\d+", report.month_title())
-    # /attendance/me/records (APP-BE-03) exists in terp-be source; until it is
-    # deployed the screen must show the backend error with a retry, not crash.
-    assert state in ("summary", "error")
+    # /attendance/me/records (APP-BE-03) is deployed: the month must load.
+    assert state == "summary"

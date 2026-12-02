@@ -478,12 +478,6 @@ abstract class AppLocalizations {
   /// **'Xin nghỉ'**
   String get applyLeave;
 
-  /// No description provided for @applyLeaveUnavailable.
-  ///
-  /// In vi, this message translates to:
-  /// **'App chưa gửi được đơn nghỉ (đang chờ hệ thống hỗ trợ). Vui lòng gửi qua HR.'**
-  String get applyLeaveUnavailable;
-
   /// No description provided for @recentApplications.
   ///
   /// In vi, this message translates to:
@@ -705,6 +699,204 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Đã qua'**
   String get past;
+
+  /// No description provided for @leaveType.
+  ///
+  /// In vi, this message translates to:
+  /// **'Loại nghỉ'**
+  String get leaveType;
+
+  /// No description provided for @startDate.
+  ///
+  /// In vi, this message translates to:
+  /// **'Từ ngày'**
+  String get startDate;
+
+  /// No description provided for @endDate.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đến ngày'**
+  String get endDate;
+
+  /// No description provided for @dateHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'YYYY-MM-DD'**
+  String get dateHint;
+
+  /// No description provided for @invalidDate.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngày không hợp lệ (YYYY-MM-DD)'**
+  String get invalidDate;
+
+  /// No description provided for @endBeforeStart.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đến ngày phải sau hoặc bằng Từ ngày'**
+  String get endBeforeStart;
+
+  /// No description provided for @remainingDays.
+  ///
+  /// In vi, this message translates to:
+  /// **'Còn {days} ngày'**
+  String remainingDays(String days);
+
+  /// No description provided for @noBalanceSynced.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có số dư'**
+  String get noBalanceSynced;
+
+  /// No description provided for @autoApproved.
+  ///
+  /// In vi, this message translates to:
+  /// **'Duyệt ngay, không cần chờ'**
+  String get autoApproved;
+
+  /// No description provided for @leaveSent.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã gửi đơn nghỉ, chờ duyệt'**
+  String get leaveSent;
+
+  /// No description provided for @leaveApproved.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đơn nghỉ đã được duyệt'**
+  String get leaveApproved;
+
+  /// No description provided for @cancelLeave.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hủy đơn'**
+  String get cancelLeave;
+
+  /// No description provided for @leaveCancelled.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã hủy đơn nghỉ'**
+  String get leaveCancelled;
+
+  /// No description provided for @noLeaveTypes.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có loại nghỉ nào được mở. Liên hệ HR.'**
+  String get noLeaveTypes;
+
+  /// No description provided for @payslips.
+  ///
+  /// In vi, this message translates to:
+  /// **'Phiếu lương'**
+  String get payslips;
+
+  /// No description provided for @noPayslips.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có phiếu lương'**
+  String get noPayslips;
+
+  /// No description provided for @netPay.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thực nhận'**
+  String get netPay;
+
+  /// No description provided for @grossPay.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tổng thu nhập'**
+  String get grossPay;
+
+  /// No description provided for @totalDeductions.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tổng khấu trừ'**
+  String get totalDeductions;
+
+  /// No description provided for @basicSalary.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lương cơ bản'**
+  String get basicSalary;
+
+  /// No description provided for @workingDays.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngày công chuẩn'**
+  String get workingDays;
+
+  /// No description provided for @presentDays.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngày đi làm'**
+  String get presentDays;
+
+  /// No description provided for @paidLeaveDays.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nghỉ có lương'**
+  String get paidLeaveDays;
+
+  /// No description provided for @unpaidLeaveDays.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nghỉ không lương'**
+  String get unpaidLeaveDays;
+
+  /// No description provided for @overtime.
+  ///
+  /// In vi, this message translates to:
+  /// **'Làm thêm giờ'**
+  String get overtime;
+
+  /// No description provided for @earnings.
+  ///
+  /// In vi, this message translates to:
+  /// **'Các khoản thu nhập'**
+  String get earnings;
+
+  /// No description provided for @deductions.
+  ///
+  /// In vi, this message translates to:
+  /// **'Các khoản khấu trừ'**
+  String get deductions;
+
+  /// No description provided for @payDate.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngày trả lương'**
+  String get payDate;
+
+  /// No description provided for @payPeriod.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kỳ lương {month}/{year}'**
+  String payPeriod(String month, String year);
+
+  /// No description provided for @lopDeduction.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trừ ngày vắng'**
+  String get lopDeduction;
+
+  /// No description provided for @unpaidLeaveDeduction.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trừ nghỉ không lương'**
+  String get unpaidLeaveDeduction;
+
+  /// No description provided for @loanDeduction.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trừ khoản vay'**
+  String get loanDeduction;
+
+  /// No description provided for @myLeaveRequests.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đơn nghỉ của tôi'**
+  String get myLeaveRequests;
 }
 
 class _AppLocalizationsDelegate

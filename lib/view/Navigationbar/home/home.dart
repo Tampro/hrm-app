@@ -7,6 +7,7 @@ import 'package:attendance/features/attendance/home_controller.dart';
 import 'package:attendance/features/auth/session_controller.dart';
 import 'package:attendance/features/leave/data/leave_models.dart';
 import 'package:attendance/features/leave/data/leave_repository.dart';
+import 'package:attendance/features/leave/presentation/leave_apply_page.dart';
 import 'package:attendance/l10n/gen/app_localizations.dart';
 import 'package:attendance/view/notification/notifications.dart';
 import 'package:flutter/material.dart';
@@ -95,8 +96,10 @@ class _homeState extends State<home> {
       floatingActionButton: TestId(
         TestIds.homeApplyLeave,
         child: FloatingActionButton.extended(
-          // APP-BE-01: no self-service "apply" API yet.
-          onPressed: () => showError(l.applyLeaveUnavailable),
+          onPressed: () async {
+            final sent = await Get.to<bool>(() => const LeaveApplyPage());
+            if (sent == true) c.load();
+          },
           backgroundColor: const Color.fromARGB(255, 146, 122, 149),
           label: Text(l.applyLeave,
               style: const TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),

@@ -3,10 +3,13 @@
 Needs: an Android emulator/device (`adb devices`), an Appium server on
 APPIUM_URL, the ERP gateway on :18080 and a test account (see README).
 """
+import json
 import os
 import pathlib
 import shutil
 import subprocess
+import urllib.error
+import urllib.request
 
 import pytest
 from appium import webdriver
@@ -75,6 +78,8 @@ def _options(no_reset: bool) -> UiAutomator2Options:
         "appium:hideKeyboard": True,
         # Flutter resource-ids have no "com.specom.hrm:id/" prefix: find them as-is.
         "appium:disableIdLocatorAutocompletion": True,
+        # A busy emulator can take >20 s (default) to answer `dumpsys window`.
+        "appium:adbExecTimeout": 60000,
     }
     if os.environ.get("APP_INSTALL", "1") == "1" and pathlib.Path(apk).exists():
         caps["appium:app"] = apk
@@ -110,3 +115,46 @@ def pytest_runtest_makereport(item, call):
     outcome = yield
     report = outcome.get_result()
     setattr(item, f"rep_{report.when}", report)
+
+
+GATEWAY = os.environ.get("GATEWAY_URL", "http://localhost:18080/api/v1")
+
+
+def _call(method, path, body=None, token=None):
+    request = urllib.request.Request(
+        GATEWAY + path,
+        method=method,
+        data=json.dumps(body).encode() if body is not None else None,
+        headers={"Content-Type": "application/json", **({"Authorization": f"Bearer {token}"} if token else {})},
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=15) as response:
+            return response.status, json.loads(response.read() or b"null")
+    except urllib.error.HTTPError as error:
+        return error.code, json.loads(error.read() or b"null")
+
+
+@pytest.fixture(scope="session")
+def api(credentials):
+    """Direct gateway access as the test user, for preconditions and cleanup
+    only (the behaviour under test always goes through the UI)."""
+    status, body = _call("POST", "/auth/login", {"username": credentials[0], "password": credentials[1]})
+    assert status == 200, body
+    token = body["data"]["accessToken"]
+
+    class Api:
+        def get(self, path):
+            return _call("GET", path, token=token)
+
+        def delete(self, path):
+            return _call("DELETE", path, token=token)
+
+        def require(self, path, what):
+            """Skip when the backend does not serve the path yet (not deployed / permission not seeded)."""
+            status, body = self.get(path)
+            if status in (403, 404):
+                code = body.get("code") if isinstance(body, dict) else ""
+                pytest.skip(f"{what}: GET {path} -> {status} {code} (backend not deployed or permission not seeded)")
+            return body["data"]
+
+    return Api()

@@ -213,10 +213,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get applyLeave => 'Xin nghỉ';
 
   @override
-  String get applyLeaveUnavailable =>
-      'App chưa gửi được đơn nghỉ (đang chờ hệ thống hỗ trợ). Vui lòng gửi qua HR.';
-
-  @override
   String get recentApplications => 'Đơn nghỉ gần đây';
 
   @override
@@ -330,4 +326,107 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get past => 'Đã qua';
+
+  @override
+  String get leaveType => 'Loại nghỉ';
+
+  @override
+  String get startDate => 'Từ ngày';
+
+  @override
+  String get endDate => 'Đến ngày';
+
+  @override
+  String get dateHint => 'YYYY-MM-DD';
+
+  @override
+  String get invalidDate => 'Ngày không hợp lệ (YYYY-MM-DD)';
+
+  @override
+  String get endBeforeStart => 'Đến ngày phải sau hoặc bằng Từ ngày';
+
+  @override
+  String remainingDays(String days) {
+    return 'Còn $days ngày';
+  }
+
+  @override
+  String get noBalanceSynced => 'Chưa có số dư';
+
+  @override
+  String get autoApproved => 'Duyệt ngay, không cần chờ';
+
+  @override
+  String get leaveSent => 'Đã gửi đơn nghỉ, chờ duyệt';
+
+  @override
+  String get leaveApproved => 'Đơn nghỉ đã được duyệt';
+
+  @override
+  String get cancelLeave => 'Hủy đơn';
+
+  @override
+  String get leaveCancelled => 'Đã hủy đơn nghỉ';
+
+  @override
+  String get noLeaveTypes => 'Chưa có loại nghỉ nào được mở. Liên hệ HR.';
+
+  @override
+  String get payslips => 'Phiếu lương';
+
+  @override
+  String get noPayslips => 'Chưa có phiếu lương';
+
+  @override
+  String get netPay => 'Thực nhận';
+
+  @override
+  String get grossPay => 'Tổng thu nhập';
+
+  @override
+  String get totalDeductions => 'Tổng khấu trừ';
+
+  @override
+  String get basicSalary => 'Lương cơ bản';
+
+  @override
+  String get workingDays => 'Ngày công chuẩn';
+
+  @override
+  String get presentDays => 'Ngày đi làm';
+
+  @override
+  String get paidLeaveDays => 'Nghỉ có lương';
+
+  @override
+  String get unpaidLeaveDays => 'Nghỉ không lương';
+
+  @override
+  String get overtime => 'Làm thêm giờ';
+
+  @override
+  String get earnings => 'Các khoản thu nhập';
+
+  @override
+  String get deductions => 'Các khoản khấu trừ';
+
+  @override
+  String get payDate => 'Ngày trả lương';
+
+  @override
+  String payPeriod(String month, String year) {
+    return 'Kỳ lương $month/$year';
+  }
+
+  @override
+  String get lopDeduction => 'Trừ ngày vắng';
+
+  @override
+  String get unpaidLeaveDeduction => 'Trừ nghỉ không lương';
+
+  @override
+  String get loanDeduction => 'Trừ khoản vay';
+
+  @override
+  String get myLeaveRequests => 'Đơn nghỉ của tôi';
 }

@@ -4,6 +4,7 @@ import 'package:attendance/view/Navigationbar/profile/myprofile/myprofile.dart';
 import 'package:attendance/features/auth/presentation/login_page.dart';
 import 'package:attendance/features/auth/session_controller.dart';
 import 'package:attendance/l10n/gen/app_localizations.dart';
+import 'package:attendance/features/payroll/presentation/payslip_pages.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -186,14 +187,12 @@ class profile extends StatelessWidget {
           SizedBox(
             height: 10,
           ),
-          Container(
+          TestId(
+            TestIds.profilePayslips,
             child: profilebutton(
-              name: "My Profile",
-              symble: CupertinoIcons.person,
-              myontap: () {
-                //Get.toNamed(RoutesName.usersmyorder);
-                Get.to(myprofile());
-              },
+              name: AppLocalizations.of(context).payslips,
+              symble: Icons.receipt_long,
+              myontap: () => Get.to(() => const PayslipListPage()),
             ),
           ),
           SizedBox(

@@ -213,10 +213,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get applyLeave => 'Apply leave';
 
   @override
-  String get applyLeaveUnavailable =>
-      'Leave requests cannot be sent from the app yet (waiting for system support). Please ask HR.';
-
-  @override
   String get recentApplications => 'Recent leave requests';
 
   @override
@@ -330,4 +326,107 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get past => 'Past';
+
+  @override
+  String get leaveType => 'Leave type';
+
+  @override
+  String get startDate => 'From';
+
+  @override
+  String get endDate => 'To';
+
+  @override
+  String get dateHint => 'YYYY-MM-DD';
+
+  @override
+  String get invalidDate => 'Invalid date (YYYY-MM-DD)';
+
+  @override
+  String get endBeforeStart => 'End date must be on or after the start date';
+
+  @override
+  String remainingDays(String days) {
+    return '$days days left';
+  }
+
+  @override
+  String get noBalanceSynced => 'No balance yet';
+
+  @override
+  String get autoApproved => 'Approved at once';
+
+  @override
+  String get leaveSent => 'Leave request sent for approval';
+
+  @override
+  String get leaveApproved => 'Leave approved';
+
+  @override
+  String get cancelLeave => 'Cancel request';
+
+  @override
+  String get leaveCancelled => 'Leave request cancelled';
+
+  @override
+  String get noLeaveTypes => 'No leave type is available. Please contact HR.';
+
+  @override
+  String get payslips => 'Payslips';
+
+  @override
+  String get noPayslips => 'No payslips yet';
+
+  @override
+  String get netPay => 'Net pay';
+
+  @override
+  String get grossPay => 'Gross pay';
+
+  @override
+  String get totalDeductions => 'Total deductions';
+
+  @override
+  String get basicSalary => 'Basic salary';
+
+  @override
+  String get workingDays => 'Working days';
+
+  @override
+  String get presentDays => 'Days present';
+
+  @override
+  String get paidLeaveDays => 'Paid leave';
+
+  @override
+  String get unpaidLeaveDays => 'Unpaid leave';
+
+  @override
+  String get overtime => 'Overtime';
+
+  @override
+  String get earnings => 'Earnings';
+
+  @override
+  String get deductions => 'Deductions';
+
+  @override
+  String get payDate => 'Pay date';
+
+  @override
+  String payPeriod(String month, String year) {
+    return 'Pay period $month/$year';
+  }
+
+  @override
+  String get lopDeduction => 'Absence deduction';
+
+  @override
+  String get unpaidLeaveDeduction => 'Unpaid leave deduction';
+
+  @override
+  String get loanDeduction => 'Loan deduction';
+
+  @override
+  String get myLeaveRequests => 'My leave requests';
 }

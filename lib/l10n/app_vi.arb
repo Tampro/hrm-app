@@ -101,7 +101,6 @@
     }
   },
   "applyLeave": "Xin nghỉ",
-  "applyLeaveUnavailable": "App chưa gửi được đơn nghỉ (đang chờ hệ thống hỗ trợ). Vui lòng gửi qua HR.",
   "recentApplications": "Đơn nghỉ gần đây",
   "noApplications": "Chưa có đơn nghỉ",
   "statusPending": "Chờ duyệt",
@@ -155,5 +154,55 @@
   },
   "activity": "Hoạt động",
   "upcoming": "Sắp tới",
-  "past": "Đã qua"
+  "past": "Đã qua",
+  "leaveType": "Loại nghỉ",
+  "startDate": "Từ ngày",
+  "endDate": "Đến ngày",
+  "dateHint": "YYYY-MM-DD",
+  "invalidDate": "Ngày không hợp lệ (YYYY-MM-DD)",
+  "endBeforeStart": "Đến ngày phải sau hoặc bằng Từ ngày",
+  "remainingDays": "Còn {days} ngày",
+  "@remainingDays": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "noBalanceSynced": "Chưa có số dư",
+  "autoApproved": "Duyệt ngay, không cần chờ",
+  "leaveSent": "Đã gửi đơn nghỉ, chờ duyệt",
+  "leaveApproved": "Đơn nghỉ đã được duyệt",
+  "cancelLeave": "Hủy đơn",
+  "leaveCancelled": "Đã hủy đơn nghỉ",
+  "noLeaveTypes": "Chưa có loại nghỉ nào được mở. Liên hệ HR.",
+  "payslips": "Phiếu lương",
+  "noPayslips": "Chưa có phiếu lương",
+  "netPay": "Thực nhận",
+  "grossPay": "Tổng thu nhập",
+  "totalDeductions": "Tổng khấu trừ",
+  "basicSalary": "Lương cơ bản",
+  "workingDays": "Ngày công chuẩn",
+  "presentDays": "Ngày đi làm",
+  "paidLeaveDays": "Nghỉ có lương",
+  "unpaidLeaveDays": "Nghỉ không lương",
+  "overtime": "Làm thêm giờ",
+  "earnings": "Các khoản thu nhập",
+  "deductions": "Các khoản khấu trừ",
+  "payDate": "Ngày trả lương",
+  "payPeriod": "Kỳ lương {month}/{year}",
+  "@payPeriod": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "lopDeduction": "Trừ ngày vắng",
+  "unpaidLeaveDeduction": "Trừ nghỉ không lương",
+  "loanDeduction": "Trừ khoản vay",
+  "myLeaveRequests": "Đơn nghỉ của tôi"
 }

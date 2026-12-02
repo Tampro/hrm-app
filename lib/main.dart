@@ -12,6 +12,7 @@ import 'features/auth/presentation/login_page.dart';
 import 'features/auth/session_controller.dart';
 import 'features/employee/data/employee_repository.dart';
 import 'features/leave/data/leave_repository.dart';
+import 'features/payroll/data/payslip_repository.dart';
 import 'l10n/gen/app_localizations.dart';
 import 'view/splashscreen/splashscreen.dart';
 
@@ -33,6 +34,7 @@ void registerDependencies({required TokenStorage tokens, ApiClient? api}) {
   Get.put<ApiClient>(client, permanent: true);
   Get.put(AttendanceRepository(client), permanent: true);
   Get.put(LeaveRepository(client), permanent: true);
+  Get.put(PayslipRepository(client), permanent: true);
   Get.put(
     SessionController(
       AuthRepository(client, tokens),

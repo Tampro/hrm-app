@@ -78,6 +78,9 @@ class FakeAttendance implements AttendanceRepository {
 
 class FakeLeave implements LeaveRepository {
   @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+
+  @override
   Future<MyLeave> me() async => MyLeave.fromJson({
         'year': 2026,
         'balances': [

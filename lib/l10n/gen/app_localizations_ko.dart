@@ -209,10 +209,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get applyLeave => '휴가 신청';
 
   @override
-  String get applyLeaveUnavailable =>
-      '아직 앱에서 휴가를 신청할 수 없습니다(시스템 지원 대기 중). 인사팀에 요청하세요.';
-
-  @override
   String get recentApplications => '최근 휴가 신청';
 
   @override
@@ -326,4 +322,107 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get past => '지난';
+
+  @override
+  String get leaveType => '휴가 유형';
+
+  @override
+  String get startDate => '시작일';
+
+  @override
+  String get endDate => '종료일';
+
+  @override
+  String get dateHint => 'YYYY-MM-DD';
+
+  @override
+  String get invalidDate => '잘못된 날짜 (YYYY-MM-DD)';
+
+  @override
+  String get endBeforeStart => '종료일은 시작일 이후여야 합니다';
+
+  @override
+  String remainingDays(String days) {
+    return '$days일 남음';
+  }
+
+  @override
+  String get noBalanceSynced => '잔여 없음';
+
+  @override
+  String get autoApproved => '즉시 승인';
+
+  @override
+  String get leaveSent => '휴가 신청을 보냈습니다';
+
+  @override
+  String get leaveApproved => '휴가가 승인되었습니다';
+
+  @override
+  String get cancelLeave => '신청 취소';
+
+  @override
+  String get leaveCancelled => '휴가 신청을 취소했습니다';
+
+  @override
+  String get noLeaveTypes => '신청 가능한 휴가 유형이 없습니다. 인사팀에 문의하세요.';
+
+  @override
+  String get payslips => '급여 명세서';
+
+  @override
+  String get noPayslips => '급여 명세서가 없습니다';
+
+  @override
+  String get netPay => '실수령액';
+
+  @override
+  String get grossPay => '총 지급액';
+
+  @override
+  String get totalDeductions => '총 공제액';
+
+  @override
+  String get basicSalary => '기본급';
+
+  @override
+  String get workingDays => '근무일수';
+
+  @override
+  String get presentDays => '출근일수';
+
+  @override
+  String get paidLeaveDays => '유급 휴가';
+
+  @override
+  String get unpaidLeaveDays => '무급 휴가';
+
+  @override
+  String get overtime => '초과 근무';
+
+  @override
+  String get earnings => '지급 항목';
+
+  @override
+  String get deductions => '공제 항목';
+
+  @override
+  String get payDate => '지급일';
+
+  @override
+  String payPeriod(String month, String year) {
+    return '$year년 $month월 급여';
+  }
+
+  @override
+  String get lopDeduction => '결근 공제';
+
+  @override
+  String get unpaidLeaveDeduction => '무급 휴가 공제';
+
+  @override
+  String get loanDeduction => '대출 공제';
+
+  @override
+  String get myLeaveRequests => '내 휴가 신청';
 }

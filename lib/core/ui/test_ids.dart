@@ -37,8 +37,24 @@ class TestIds {
   static const regularizeClockOut = 'regularize_clock_out';
   static const regularizeReason = 'regularize_reason';
   static const regularizeSubmit = 'regularize_submit';
+  static String regularizationCancel(String date) => 'regularization_cancel_$date';
 
   static String activityLeave(String id) => 'activity_leave_$id';
+
+  static const leaveType = 'leave_type';
+  static String leaveTypeOption(String id) => 'leave_type_option_$id';
+  static const leaveStart = 'leave_start';
+  static const leaveEnd = 'leave_end';
+  static const leaveReason = 'leave_reason';
+  static const leaveSubmit = 'leave_submit';
+  static const leaveFormError = 'leave_form_error';
+  static String leaveCancel(String id) => 'leave_cancel_$id';
+
+  static const profilePayslips = 'profile_payslips';
+  static String payslipItem(String id) => 'payslip_item_$id';
+  static const payslipNetPay = 'payslip_net_pay';
+  static const payslipsEmpty = 'payslips_empty';
+  static const payslipsError = 'payslips_error';
 
   static const navHome = 'nav_home';
   static const navActivity = 'nav_activity';

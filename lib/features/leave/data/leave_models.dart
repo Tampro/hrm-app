@@ -113,3 +113,60 @@ class MyLeave {
         ],
       );
 }
+
+/// `GET /attendance/me/leave/types` (APP-BE-01): a type I can apply for.
+class MyLeaveType {
+  MyLeaveType({
+    required this.type,
+    this.requiresApproval = true,
+    this.remainingDays,
+  });
+
+  final LeaveTypeRef type;
+  final bool requiresApproval;
+
+  /// Null when HR has not synced a balance for this year.
+  final double? remainingDays;
+
+  factory MyLeaveType.fromJson(Map<String, dynamic> json) => MyLeaveType(
+        type: LeaveTypeRef.fromJson(json),
+        requiresApproval: json['requiresApproval'] != false,
+        remainingDays: (json['remainingDays'] as num?)?.toDouble(),
+      );
+}
+
+/// `/attendance/me/leave/applications` item (APP-BE-01). Status PENDING/APPROVED/REJECTED.
+class LeaveApplication {
+  LeaveApplication({
+    required this.id,
+    required this.leaveType,
+    required this.startDate,
+    required this.endDate,
+    this.days = 0,
+    this.reason = '',
+    this.status,
+    this.managerComments,
+  });
+
+  final String id;
+  final LeaveTypeRef leaveType;
+  final String startDate;
+  final String endDate;
+  final int days;
+  final String reason;
+  final String? status;
+  final String? managerComments;
+
+  bool get isPending => status == 'PENDING';
+
+  factory LeaveApplication.fromJson(Map<String, dynamic> json) => LeaveApplication(
+        id: '${json['id']}',
+        leaveType: LeaveTypeRef.fromJson(Map<String, dynamic>.from(json['leaveType'] as Map)),
+        startDate: (json['startDate'] as String?) ?? '',
+        endDate: (json['endDate'] as String?) ?? '',
+        days: (json['days'] as num?)?.toInt() ?? 0,
+        reason: (json['reason'] as String?) ?? '',
+        status: json['status'] as String?,
+        managerComments: json['managerComments'] as String?,
+      );
+}

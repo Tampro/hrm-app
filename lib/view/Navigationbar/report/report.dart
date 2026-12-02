@@ -215,10 +215,13 @@ class _RequestTile extends StatelessWidget {
               '${request.managerComments == null ? '' : '\n${request.managerComments}'}'),
           isThreeLine: true,
           trailing: request.isPending
-              ? IconButton(
-                  tooltip: l.cancelRequest,
-                  onPressed: () => onCancel(request),
-                  icon: const Icon(Icons.delete_outline))
+              ? TestId(
+                  TestIds.regularizationCancel(request.date),
+                  child: IconButton(
+                      tooltip: l.cancelRequest,
+                      onPressed: () => onCancel(request),
+                      icon: const Icon(Icons.delete_outline)),
+                )
               : null,
         ),
       );
