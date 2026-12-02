@@ -45,6 +45,11 @@ Baseline ngày 2026-12-02: analyze có 0 error, 0 warning, 378 info; `flutter te
 - Tài khoản test của App là nhân viên EMP000022, role EMPLOYEE, lưu trong `.env` với key `APP_TEST_USER`/`APP_TEST_PASSWORD`. Tài khoản HR/admin cũng nằm trong `.env`. **Claude không đọc được `.env`** (bị chặn trong `.claude/settings.json`), nên khi cần thì hỏi người dùng hoặc để code test tự đọc.
 - `hr.user` chưa tạo được nhân viên (lỗi IAM_015, mục APP-BE-17); khi cần tạo thì dùng `company.admin`. API `PUT /employees/{id}` thay toàn bộ hồ sơ: đọc hồ sơ trước, gửi lại **mọi** field kể cả `banking`, sau đó so lại để chắc không mất dữ liệu.
 
+## Git và GitHub
+
+- Viết **bằng tiếng Anh** mọi nội dung đăng lên GitHub: tiêu đề và mô tả PR, comment, review, commit message. Khi trả lời người dùng trong chat thì vẫn dùng tiếng Việt.
+- Đặt tên nhánh theo dạng `feat/…`, `fix/…`, `chore/…` và mở PR vào `main`.
+
 ## Skills
 
 - Dùng cho repo này: `/check-project` (Flutter gates), `/mobile-test` (Appium), `/analyze-requirement`, `/hrm-design`.
