@@ -6,6 +6,7 @@ import 'package:attendance/features/attendance/data/attendance_repository.dart';
 import 'package:attendance/features/attendance/home_controller.dart';
 import 'package:attendance/features/auth/session_controller.dart';
 import 'package:attendance/features/leave/data/leave_models.dart';
+import 'package:attendance/features/notifications/data/notification_repository.dart';
 import 'package:attendance/features/leave/data/leave_repository.dart';
 import 'package:attendance/features/leave/presentation/leave_apply_page.dart';
 import 'package:attendance/l10n/gen/app_localizations.dart';
@@ -30,6 +31,7 @@ class _homeState extends State<home> {
     c = Get.put(HomeController(
       Get.find<AttendanceRepository>(),
       Get.find<LeaveRepository>(),
+      Get.find<NotificationRepository>(),
     ))
       ..showMessage = showError;
   }
@@ -55,9 +57,19 @@ class _homeState extends State<home> {
             final e = session.employee.value;
             return Text(e?.designation?.name ?? e?.email ?? session.user.value?.username ?? '');
           })),
-          trailing: InkWell(
-            onTap: () => Get.to(() => notifications()),
-            child: const Icon(Icons.notifications),
+          trailing: TestId(
+            TestIds.homeBell,
+            child: InkWell(
+              onTap: () async {
+                await Get.to(() => const notifications());
+                c.refreshUnread();
+              },
+              child: Obx(() => Badge(
+                    isLabelVisible: c.unread.value > 0,
+                    label: TestId(TestIds.homeUnreadBadge, child: Text('${c.unread.value}')),
+                    child: const Icon(Icons.notifications),
+                  )),
+            ),
           ),
         ),
       ),

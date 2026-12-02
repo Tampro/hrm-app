@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:dio/dio.dart';
 
 import '../storage/token_storage.dart';
@@ -116,6 +118,30 @@ class ApiClient {
       _send(() => dio.put(path, data: body));
 
   Future<T> delete<T>(String path) => _send(() => dio.delete(path));
+
+  /// Raw bytes (PDF). Error bodies are still JSON and become [ApiException].
+  Future<List<int>> getBytes(String path, {Map<String, dynamic>? query}) async {
+    try {
+      final res = await dio.get<List<int>>(path,
+          queryParameters: query, options: Options(responseType: ResponseType.bytes));
+      return res.data ?? const [];
+    } on DioException catch (e) {
+      final data = e.response?.data;
+      if (data is List<int>) {
+        try {
+          final decoded = jsonDecode(utf8.decode(data));
+          throw ApiException.fromDio(DioException(
+            requestOptions: e.requestOptions,
+            response: Response(
+                requestOptions: e.requestOptions, statusCode: e.response?.statusCode, data: decoded),
+          ));
+        } on FormatException {
+          // Not JSON: fall through to the generic error.
+        }
+      }
+      throw ApiException.fromDio(e);
+    }
+  }
 
   Future<T> _send<T>(Future<Response> Function() call) async {
     try {

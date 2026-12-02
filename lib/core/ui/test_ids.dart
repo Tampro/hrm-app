@@ -56,6 +56,24 @@ class TestIds {
   static const payslipsEmpty = 'payslips_empty';
   static const payslipsError = 'payslips_error';
 
+  static const homeBell = 'home_bell';
+  static const homeUnreadBadge = 'home_unread_badge';
+  static const tabNotifications = 'tab_notifications';
+  static const tabNews = 'tab_news';
+  static const markAllRead = 'mark_all_read';
+  static String feedItem(String id) => 'feed_item_$id';
+  static String newsItem(String id) => 'news_item_$id';
+  static const newsContent = 'news_content';
+  static const notificationsEmpty = 'notifications_empty';
+
+  static String documentItem(String id) => 'document_item_$id';
+  static String letter(String type) => 'letter_$type';
+  static const documentsEmpty = 'documents_empty';
+  static const myProfilePersonal = 'my_profile_personal';
+  static const myProfileProfessional = 'my_profile_professional';
+  static const myProfileDocuments = 'my_profile_documents';
+  static const profileMyProfile = 'profile_my_profile';
+
   static const navHome = 'nav_home';
   static const navActivity = 'nav_activity';
   static const navReport = 'nav_report';

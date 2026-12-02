@@ -161,7 +161,7 @@ class profile extends StatelessWidget {
           SizedBox(
             height: 10,
           ),
-          Container(
+          TestId(TestIds.profileMyProfile,
             child: profilebutton(
               name: "My Profile",
               symble: CupertinoIcons.person,

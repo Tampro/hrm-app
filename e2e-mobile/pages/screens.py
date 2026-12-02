@@ -78,6 +78,10 @@ class HomePage(BasePage):
         self.tap(self.NAV_PROFILE)
         return ProfilePage(self.driver)
 
+    def open_notifications(self) -> "NotificationsPage":
+        self.tap("home_bell")
+        return NotificationsPage(self.driver)
+
     def open_apply_leave(self) -> "LeaveApplyPage":
         self.tap(self.APPLY_LEAVE)
         return LeaveApplyPage(self.driver)
@@ -94,6 +98,11 @@ class ProfilePage(BasePage):
 
     def designation(self) -> str:
         return self.text_of(self.DESIGNATION)
+
+    def open_my_documents(self) -> "DocumentsPage":
+        self.tap("profile_my_profile")
+        self.tap("my_profile_documents")
+        return DocumentsPage(self.driver)
 
     def open_payslips(self) -> "PayslipsPage":
         self.tap("profile_payslips")
@@ -174,3 +183,42 @@ class LeaveApplyPage(BasePage):
 
     def submit(self) -> None:
         self.tap(self.SUBMIT)
+
+
+class NotificationsPage(BasePage):
+    TAB_NEWS = "tab_news"
+    EMPTY = "notifications_empty"
+    NEWS_CONTENT = "news_content"
+
+    def feed_loaded(self, timeout: float = 20):
+        """'empty' or the first feed item element."""
+        def done(drv):
+            items = drv.find_elements("-android uiautomator", 'new UiSelector().resourceIdMatches("feed_item_.*")')
+            if items:
+                return items[0]
+            if drv.find_elements("id", self.EMPTY):
+                return "empty"
+            return False
+        return self.wait(timeout).until(done)
+
+    def open_news(self, announcement_id: str) -> str:
+        self.tap(self.TAB_NEWS)
+        self.tap(f"news_item_{announcement_id}")
+        return self.all_text(self.NEWS_CONTENT)
+
+
+class DocumentsPage(BasePage):
+    EMPTY = "documents_empty"
+
+    def letter_shown(self, letter_type: str) -> bool:
+        return self.is_shown(f"letter_{letter_type}")
+
+    def documents_loaded(self, timeout: float = 20):
+        def done(drv):
+            items = drv.find_elements("-android uiautomator", 'new UiSelector().resourceIdMatches("document_item_.*")')
+            if items:
+                return items
+            if drv.find_elements("id", self.EMPTY):
+                return "empty"
+            return False
+        return self.wait(timeout).until(done)

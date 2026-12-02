@@ -429,4 +429,60 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get myLeaveRequests => 'Đơn nghỉ của tôi';
+
+  @override
+  String get notifications => 'Thông báo';
+
+  @override
+  String get companyNews => 'Tin công ty';
+
+  @override
+  String get noNotifications => 'Chưa có thông báo';
+
+  @override
+  String get noNews => 'Chưa có tin nào';
+
+  @override
+  String get markAllRead => 'Đánh dấu đã đọc hết';
+
+  @override
+  String get attachments => 'Tệp đính kèm';
+
+  @override
+  String get highPriority => 'Quan trọng';
+
+  @override
+  String get documents => 'Giấy tờ';
+
+  @override
+  String get myDocuments => 'Hồ sơ đã nộp';
+
+  @override
+  String get noDocuments => 'Chưa có giấy tờ nào';
+
+  @override
+  String get letters => 'Thư từ công ty';
+
+  @override
+  String get letterJoining => 'Thư tiếp nhận';
+
+  @override
+  String get letterExperience => 'Giấy xác nhận công tác';
+
+  @override
+  String get letterNoc => 'Giấy không phản đối (NOC)';
+
+  @override
+  String expiresOn(String date) {
+    return 'Hết hạn $date';
+  }
+
+  @override
+  String get expired => 'Đã hết hạn';
+
+  @override
+  String get verified => 'Đã xác minh';
+
+  @override
+  String get cannotOpenFile => 'Không mở được tệp';
 }

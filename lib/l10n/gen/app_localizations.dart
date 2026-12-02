@@ -897,6 +897,114 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Đơn nghỉ của tôi'**
   String get myLeaveRequests;
+
+  /// No description provided for @notifications.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thông báo'**
+  String get notifications;
+
+  /// No description provided for @companyNews.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tin công ty'**
+  String get companyNews;
+
+  /// No description provided for @noNotifications.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có thông báo'**
+  String get noNotifications;
+
+  /// No description provided for @noNews.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có tin nào'**
+  String get noNews;
+
+  /// No description provided for @markAllRead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đánh dấu đã đọc hết'**
+  String get markAllRead;
+
+  /// No description provided for @attachments.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tệp đính kèm'**
+  String get attachments;
+
+  /// No description provided for @highPriority.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quan trọng'**
+  String get highPriority;
+
+  /// No description provided for @documents.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giấy tờ'**
+  String get documents;
+
+  /// No description provided for @myDocuments.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hồ sơ đã nộp'**
+  String get myDocuments;
+
+  /// No description provided for @noDocuments.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có giấy tờ nào'**
+  String get noDocuments;
+
+  /// No description provided for @letters.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thư từ công ty'**
+  String get letters;
+
+  /// No description provided for @letterJoining.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thư tiếp nhận'**
+  String get letterJoining;
+
+  /// No description provided for @letterExperience.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giấy xác nhận công tác'**
+  String get letterExperience;
+
+  /// No description provided for @letterNoc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giấy không phản đối (NOC)'**
+  String get letterNoc;
+
+  /// No description provided for @expiresOn.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hết hạn {date}'**
+  String expiresOn(String date);
+
+  /// No description provided for @expired.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã hết hạn'**
+  String get expired;
+
+  /// No description provided for @verified.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã xác minh'**
+  String get verified;
+
+  /// No description provided for @cannotOpenFile.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không mở được tệp'**
+  String get cannotOpenFile;
 }
 
 class _AppLocalizationsDelegate
