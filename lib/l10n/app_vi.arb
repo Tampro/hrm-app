@@ -264,5 +264,16 @@
       }
     }
   },
-  "identityManagedByHr": "Họ tên, email, ngân hàng và vị trí công việc do HR quản lý."
+  "identityManagedByHr": "Họ tên, email, ngân hàng và vị trí công việc do HR quản lý.",
+  "navReport": "Bảng công",
+  "navLeave": "Nghỉ phép",
+  "profile": "Hồ sơ",
+  "myProfile": "Hồ sơ của tôi",
+  "changePassword": "Đổi mật khẩu",
+  "onboarding1Title": "Chấm công trên điện thoại",
+  "onboarding1Body": "Vào ca, ra ca và xem bảng công tháng ngay trên App.",
+  "onboarding2Title": "Xin nghỉ, giải trình nhanh",
+  "onboarding2Body": "Gửi đơn nghỉ, giải trình công và theo dõi trạng thái duyệt.",
+  "onboarding3Title": "Phiếu lương và giấy tờ",
+  "onboarding3Body": "Xem phiếu lương, giấy tờ và tin công ty mọi lúc."
 }

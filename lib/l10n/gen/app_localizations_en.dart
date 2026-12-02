@@ -553,4 +553,40 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get identityManagedByHr =>
       'Name, email, bank details and job are managed by HR.';
+
+  @override
+  String get navReport => 'Attendance';
+
+  @override
+  String get navLeave => 'Leave';
+
+  @override
+  String get profile => 'Profile';
+
+  @override
+  String get myProfile => 'My profile';
+
+  @override
+  String get changePassword => 'Change password';
+
+  @override
+  String get onboarding1Title => 'Clock in from your phone';
+
+  @override
+  String get onboarding1Body =>
+      'Check in, check out and see your monthly attendance in the app.';
+
+  @override
+  String get onboarding2Title => 'Leave and corrections in a tap';
+
+  @override
+  String get onboarding2Body =>
+      'Send leave and correction requests and follow their approval.';
+
+  @override
+  String get onboarding3Title => 'Payslips and documents';
+
+  @override
+  String get onboarding3Body =>
+      'See your payslips, documents and company news anytime.';
 }

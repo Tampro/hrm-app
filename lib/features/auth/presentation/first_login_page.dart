@@ -5,7 +5,7 @@ import '../../../core/network/api_exception.dart';
 import '../../../core/ui/app_theme.dart';
 import '../../../core/ui/test_ids.dart';
 import '../../../l10n/gen/app_localizations.dart';
-import '../../../view/Navigationbar/navigationbar.dart';
+import 'package:attendance/features/app/presentation/main_shell.dart';
 import '../session_controller.dart';
 
 /// Shown when login answers AUTH_004: the temporary password given by HR
@@ -46,7 +46,7 @@ class _FirstLoginPageState extends State<FirstLoginPage> {
         currentPassword: widget.temporaryPassword,
         newPassword: _password.text,
       );
-      Get.offAll(() => const navigationbar());
+      Get.offAll(() => const MainShell());
     } on ApiException catch (e) {
       showError(e.message);
     } finally {

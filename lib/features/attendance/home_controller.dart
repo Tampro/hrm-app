@@ -23,7 +23,7 @@ class HomeController extends GetxController {
   /// The next holiday within 12 months (secondary: null on error).
   final nextHoliday = Rxn<Holiday>();
 
-  /// Unread notifications (bell badge); 0 when the count cannot be read.
+  /// Unread NotificationsPage (bell badge); 0 when the count cannot be read.
   final unread = 0.obs;
 
   final today = Rxn<TodayAttendance>();

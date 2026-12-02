@@ -6,14 +6,14 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 /// `PUT /me/password`.
-class changepassword extends StatefulWidget {
-  const changepassword({super.key});
+class ChangePasswordPage extends StatefulWidget {
+  const ChangePasswordPage({super.key});
 
   @override
-  State<changepassword> createState() => _changepasswordState();
+  State<ChangePasswordPage> createState() => _ChangePasswordPageState();
 }
 
-class _changepasswordState extends State<changepassword> {
+class _ChangePasswordPageState extends State<ChangePasswordPage> {
   final _form = GlobalKey<FormState>();
   final _current = TextEditingController();
   final _next = TextEditingController();
@@ -48,7 +48,7 @@ class _changepasswordState extends State<changepassword> {
     final l = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: Text(l.newPassword, style: const TextStyle(fontWeight: FontWeight.bold)),
+        title: Text(l.changePassword, style: const TextStyle(fontWeight: FontWeight.bold)),
         centerTitle: true,
       ),
       body: SingleChildScrollView(

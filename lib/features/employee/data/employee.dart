@@ -197,4 +197,6 @@ class EmployeeDocument {
 }
 
 /// Letters the company generates for me (`GET /employees/me/letters/{type}`).
+/// Values are the backend path segments, hence UPPER_SNAKE_CASE.
+// ignore: constant_identifier_names
 enum LetterType { JOINING_LETTER, EXPERIENCE_CERTIFICATE, NOC }

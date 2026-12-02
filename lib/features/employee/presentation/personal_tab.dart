@@ -1,8 +1,8 @@
 import 'package:attendance/features/employee/presentation/profile_fields.dart';
 import 'package:flutter/material.dart';
 
-class personal extends StatelessWidget {
-  const personal({super.key});
+class PersonalTab extends StatelessWidget {
+  const PersonalTab({super.key});
 
   @override
   Widget build(BuildContext context) {
