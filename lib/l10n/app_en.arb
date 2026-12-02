@@ -150,5 +150,11 @@
   "expiresOn": "Expires {date}",
   "expired": "Expired",
   "verified": "Verified",
-  "cannotOpenFile": "Cannot open the file"
+  "cannotOpenFile": "Cannot open the file",
+  "holidays": "Holidays",
+  "upcomingHolidays": "Upcoming holidays",
+  "noHolidays": "No holidays in the next 12 months",
+  "holidayDays": "{days} days",
+  "unpaidHoliday": "Unpaid",
+  "seeAll": "See all"
 }

@@ -3,6 +3,9 @@ import 'package:get/get.dart';
 import '../../core/network/api_exception.dart';
 import '../leave/data/leave_models.dart';
 import '../leave/data/leave_repository.dart';
+import '../holidays/data/holiday.dart';
+import '../holidays/data/holiday_repository.dart';
+import '../leave/presentation/leave_apply_page.dart' show formatDate;
 import '../notifications/data/notification_repository.dart';
 import 'data/attendance_models.dart';
 import 'data/attendance_repository.dart';
@@ -10,11 +13,15 @@ import 'data/attendance_repository.dart';
 /// Home tab: today's attendance (clock in/out) and my leave balances.
 /// Created by the Home page and deleted with it (no data kept across users).
 class HomeController extends GetxController {
-  HomeController(this._attendance, this._leave, [this._notifications]);
+  HomeController(this._attendance, this._leave, [this._notifications, this._holidays]);
 
   final AttendanceRepository _attendance;
   final LeaveRepository _leave;
   final NotificationRepository? _notifications;
+  final HolidayRepository? _holidays;
+
+  /// The next holiday within 12 months (secondary: null on error).
+  final nextHoliday = Rxn<Holiday>();
 
   /// Unread notifications (bell badge); 0 when the count cannot be read.
   final unread = 0.obs;
@@ -44,10 +51,25 @@ class HomeController extends GetxController {
       today.value = results[0] as TodayAttendance;
       leave.value = results[1] as MyLeave;
       refreshUnread();
+      _loadNextHoliday();
     } on ApiException catch (e) {
       error.value = e.message;
     } finally {
       loading.value = false;
+    }
+  }
+
+  Future<void> _loadNextHoliday() async {
+    final repo = _holidays;
+    if (repo == null) return;
+    final now = DateTime.now();
+    final today = formatDate(now);
+    try {
+      final list = await repo.mine(from: today, to: formatDate(now.add(const Duration(days: 365))));
+      final upcoming = upcomingHolidays(list, today);
+      nextHoliday.value = upcoming.isEmpty ? null : upcoming.first;
+    } on ApiException {
+      nextHoliday.value = null;
     }
   }
 

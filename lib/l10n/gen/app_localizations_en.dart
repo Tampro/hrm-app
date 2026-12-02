@@ -485,4 +485,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cannotOpenFile => 'Cannot open the file';
+
+  @override
+  String get holidays => 'Holidays';
+
+  @override
+  String get upcomingHolidays => 'Upcoming holidays';
+
+  @override
+  String get noHolidays => 'No holidays in the next 12 months';
+
+  @override
+  String holidayDays(String days) {
+    return '$days days';
+  }
+
+  @override
+  String get unpaidHoliday => 'Unpaid';
+
+  @override
+  String get seeAll => 'See all';
 }

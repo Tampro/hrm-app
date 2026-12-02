@@ -229,5 +229,18 @@
   },
   "expired": "Đã hết hạn",
   "verified": "Đã xác minh",
-  "cannotOpenFile": "Không mở được tệp"
+  "cannotOpenFile": "Không mở được tệp",
+  "holidays": "Ngày lễ",
+  "upcomingHolidays": "Ngày lễ sắp tới",
+  "noHolidays": "Không có ngày lễ nào trong 12 tháng tới",
+  "holidayDays": "{days} ngày",
+  "@holidayDays": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "unpaidHoliday": "Không hưởng lương",
+  "seeAll": "Xem tất cả"
 }

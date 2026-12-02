@@ -481,4 +481,24 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get cannotOpenFile => '파일을 열 수 없습니다';
+
+  @override
+  String get holidays => '공휴일';
+
+  @override
+  String get upcomingHolidays => '다가오는 공휴일';
+
+  @override
+  String get noHolidays => '향후 12개월간 공휴일이 없습니다';
+
+  @override
+  String holidayDays(String days) {
+    return '$days일';
+  }
+
+  @override
+  String get unpaidHoliday => '무급';
+
+  @override
+  String get seeAll => '전체 보기';
 }

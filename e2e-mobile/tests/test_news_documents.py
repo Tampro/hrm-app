@@ -34,3 +34,17 @@ def test_my_documents_and_letters(home, api):
         assert page.letter_shown(letter), letter
     loaded = page.documents_loaded()
     assert (loaded == "empty") == (len(docs) == 0)
+
+
+def test_next_holiday_on_home(home, api):
+    import datetime as dt
+    today = dt.date.today()
+    holidays = api.require(
+        f"/org/me/holidays?from={today.isoformat()}&to={(today + dt.timedelta(days=365)).isoformat()}",
+        "APP-BE-15 my holidays",
+    )
+    upcoming = sorted((h for h in holidays if h["endDate"] >= today.isoformat()), key=lambda h: h["startDate"])
+    if not upcoming:
+        assert not home.is_shown("home_next_holiday", timeout=5)
+        return
+    assert upcoming[0]["name"] in home.all_text("home_next_holiday")
