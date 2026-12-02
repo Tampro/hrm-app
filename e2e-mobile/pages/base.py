@@ -53,6 +53,13 @@ class BasePage:
                 return value
         return ""
 
+    def all_text(self, test_id: str) -> str:
+        """Every text/content-desc under the element, joined (cards with several labels)."""
+        element = self.el(test_id)
+        parts = [self.text_of_now(element)]
+        parts += [self.text_of_now(child) for child in element.find_elements(AppiumBy.XPATH, ".//*")]
+        return " | ".join(p for p in parts if p)
+
     SNACKBAR = "snackbar_message"
 
     def snackbar_text(self, timeout: float = DEFAULT_TIMEOUT) -> str:

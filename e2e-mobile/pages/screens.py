@@ -34,6 +34,36 @@ class HomePage(BasePage):
     USER_NAME = "home_user_name"
     USER_SUBTITLE = "home_user_subtitle"
     NAV_PROFILE = "nav_profile"
+    NAV_REPORT = "nav_report"
+    SHIFT = "home_shift"
+    CHECK_IN_TIME = "home_check_in_time"
+    CHECK_OUT_TIME = "home_check_out_time"
+    CHECK_IN_SLIDER = "home_check_in_slider"
+    CHECK_OUT_SLIDER = "home_check_out_slider"
+    LEAVE_BALANCES = "home_leave_balances"
+    APPLY_LEAVE = "home_apply_leave"
+
+    def shift_text(self) -> str:
+        return self.all_text(self.SHIFT)
+
+    def check_in_time(self) -> str:
+        return self.text_of(self.CHECK_IN_TIME)
+
+    def leave_text(self) -> str:
+        return self.all_text(self.LEAVE_BALANCES)
+
+    def slide(self, test_id: str) -> None:
+        """ActionSlider: drag the knob from the left edge to the right edge."""
+        rect = self.el(test_id).rect
+        y = rect["y"] + rect["height"] // 2
+        self.driver.swipe(rect["x"] + 25, y, rect["x"] + rect["width"] - 8, y, 600)
+
+    def check_in(self) -> None:
+        self.slide(self.CHECK_IN_SLIDER)
+
+    def open_report(self) -> "ReportPage":
+        self.tap(self.NAV_REPORT)
+        return ReportPage(self.driver)
 
     def is_open(self, timeout: float = 30) -> bool:
         return self.is_shown(self.USER_NAME, timeout)
@@ -65,3 +95,22 @@ class ProfilePage(BasePage):
         self.tap(self.LOGOUT)
         self.tap(self.LOGOUT_CONFIRM)
         return LoginPage(self.driver)
+
+
+class ReportPage(BasePage):
+    MONTH_TITLE = "report_month_title"
+    SUMMARY = "report_summary"
+    ERROR = "report_error"
+
+    def month_title(self) -> str:
+        return self.text_of(self.MONTH_TITLE)
+
+    def wait_loaded(self, timeout: float = 20) -> str:
+        """'summary' when the month loaded, 'error' when the API refused."""
+        def done(_):
+            if self.driver.find_elements("id", self.SUMMARY):
+                return "summary"
+            if self.driver.find_elements("id", self.ERROR):
+                return "error"
+            return False
+        return self.wait(timeout).until(done)

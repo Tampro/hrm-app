@@ -45,5 +45,115 @@
   "gender": "Giới tính",
   "fullName": "Họ và tên",
   "personal": "Cá nhân",
-  "professional": "Công việc"
+  "professional": "Công việc",
+  "home": "Trang chủ",
+  "checkIn": "Vào ca",
+  "checkOut": "Ra ca",
+  "slideToCheckIn": "Trượt để vào ca",
+  "slideToCheckOut": "Trượt để ra ca",
+  "checkedInAt": "Đã vào ca lúc {time}",
+  "@checkedInAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "checkedOutAt": "Đã ra ca lúc {time}",
+  "@checkedOutAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "shift": "Ca làm",
+  "noShift": "Chưa được xếp ca. Liên hệ HR.",
+  "late": "Đi trễ",
+  "earlyDeparture": "Về sớm",
+  "autoClockedOut": "Hệ thống tự ra ca",
+  "leaveBalance": "Số dư phép {year}",
+  "@leaveBalance": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "daysOf": "{available}/{total} ngày",
+  "@daysOf": {
+    "placeholders": {
+      "available": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "noLeaveBalance": "Chưa có số dư phép. HR cần đồng bộ số dư.",
+  "pendingApplications": "Đơn chờ duyệt: {count}",
+  "@pendingApplications": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "applyLeave": "Xin nghỉ",
+  "applyLeaveUnavailable": "App chưa gửi được đơn nghỉ (đang chờ hệ thống hỗ trợ). Vui lòng gửi qua HR.",
+  "recentApplications": "Đơn nghỉ gần đây",
+  "noApplications": "Chưa có đơn nghỉ",
+  "statusPending": "Chờ duyệt",
+  "statusApproved": "Đã duyệt",
+  "statusRejected": "Từ chối",
+  "recordPresent": "Có mặt",
+  "recordAbsent": "Vắng",
+  "recordHalfDay": "Nửa ngày",
+  "recordOnLeave": "Nghỉ phép",
+  "recordHoliday": "Ngày lễ",
+  "attendanceReport": "Bảng công",
+  "summaryPresent": "Có mặt",
+  "summaryLate": "Đi trễ",
+  "summaryAbsent": "Vắng",
+  "summaryLeave": "Nghỉ phép",
+  "summaryHours": "Tổng giờ",
+  "noRecords": "Chưa có dữ liệu chấm công trong tháng",
+  "regularize": "Giải trình",
+  "regularizeTitle": "Giải trình công ngày {date}",
+  "@regularizeTitle": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "requestedClockIn": "Giờ vào đề nghị",
+  "requestedClockOut": "Giờ ra đề nghị",
+  "keepUnchanged": "Để trống = giữ nguyên",
+  "reason": "Lý do",
+  "submit": "Gửi",
+  "regularizationSent": "Đã gửi giải trình",
+  "regularizationSentBadge": "Đã gửi giải trình",
+  "myRequests": "Giải trình của tôi",
+  "cancelRequest": "Hủy yêu cầu",
+  "timeFormatHint": "HH:mm",
+  "invalidTime": "Giờ không hợp lệ (HH:mm)",
+  "atLeastOneTime": "Nhập ít nhất giờ vào hoặc giờ ra",
+  "previousMonth": "Tháng trước",
+  "nextMonth": "Tháng sau",
+  "monthTitle": "Tháng {month}/{year}",
+  "@monthTitle": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "activity": "Hoạt động",
+  "upcoming": "Sắp tới",
+  "past": "Đã qua"
 }

@@ -150,4 +150,184 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get professional => 'Công việc';
+
+  @override
+  String get home => 'Trang chủ';
+
+  @override
+  String get checkIn => 'Vào ca';
+
+  @override
+  String get checkOut => 'Ra ca';
+
+  @override
+  String get slideToCheckIn => 'Trượt để vào ca';
+
+  @override
+  String get slideToCheckOut => 'Trượt để ra ca';
+
+  @override
+  String checkedInAt(String time) {
+    return 'Đã vào ca lúc $time';
+  }
+
+  @override
+  String checkedOutAt(String time) {
+    return 'Đã ra ca lúc $time';
+  }
+
+  @override
+  String get shift => 'Ca làm';
+
+  @override
+  String get noShift => 'Chưa được xếp ca. Liên hệ HR.';
+
+  @override
+  String get late => 'Đi trễ';
+
+  @override
+  String get earlyDeparture => 'Về sớm';
+
+  @override
+  String get autoClockedOut => 'Hệ thống tự ra ca';
+
+  @override
+  String leaveBalance(String year) {
+    return 'Số dư phép $year';
+  }
+
+  @override
+  String daysOf(String available, String total) {
+    return '$available/$total ngày';
+  }
+
+  @override
+  String get noLeaveBalance => 'Chưa có số dư phép. HR cần đồng bộ số dư.';
+
+  @override
+  String pendingApplications(String count) {
+    return 'Đơn chờ duyệt: $count';
+  }
+
+  @override
+  String get applyLeave => 'Xin nghỉ';
+
+  @override
+  String get applyLeaveUnavailable =>
+      'App chưa gửi được đơn nghỉ (đang chờ hệ thống hỗ trợ). Vui lòng gửi qua HR.';
+
+  @override
+  String get recentApplications => 'Đơn nghỉ gần đây';
+
+  @override
+  String get noApplications => 'Chưa có đơn nghỉ';
+
+  @override
+  String get statusPending => 'Chờ duyệt';
+
+  @override
+  String get statusApproved => 'Đã duyệt';
+
+  @override
+  String get statusRejected => 'Từ chối';
+
+  @override
+  String get recordPresent => 'Có mặt';
+
+  @override
+  String get recordAbsent => 'Vắng';
+
+  @override
+  String get recordHalfDay => 'Nửa ngày';
+
+  @override
+  String get recordOnLeave => 'Nghỉ phép';
+
+  @override
+  String get recordHoliday => 'Ngày lễ';
+
+  @override
+  String get attendanceReport => 'Bảng công';
+
+  @override
+  String get summaryPresent => 'Có mặt';
+
+  @override
+  String get summaryLate => 'Đi trễ';
+
+  @override
+  String get summaryAbsent => 'Vắng';
+
+  @override
+  String get summaryLeave => 'Nghỉ phép';
+
+  @override
+  String get summaryHours => 'Tổng giờ';
+
+  @override
+  String get noRecords => 'Chưa có dữ liệu chấm công trong tháng';
+
+  @override
+  String get regularize => 'Giải trình';
+
+  @override
+  String regularizeTitle(String date) {
+    return 'Giải trình công ngày $date';
+  }
+
+  @override
+  String get requestedClockIn => 'Giờ vào đề nghị';
+
+  @override
+  String get requestedClockOut => 'Giờ ra đề nghị';
+
+  @override
+  String get keepUnchanged => 'Để trống = giữ nguyên';
+
+  @override
+  String get reason => 'Lý do';
+
+  @override
+  String get submit => 'Gửi';
+
+  @override
+  String get regularizationSent => 'Đã gửi giải trình';
+
+  @override
+  String get regularizationSentBadge => 'Đã gửi giải trình';
+
+  @override
+  String get myRequests => 'Giải trình của tôi';
+
+  @override
+  String get cancelRequest => 'Hủy yêu cầu';
+
+  @override
+  String get timeFormatHint => 'HH:mm';
+
+  @override
+  String get invalidTime => 'Giờ không hợp lệ (HH:mm)';
+
+  @override
+  String get atLeastOneTime => 'Nhập ít nhất giờ vào hoặc giờ ra';
+
+  @override
+  String get previousMonth => 'Tháng trước';
+
+  @override
+  String get nextMonth => 'Tháng sau';
+
+  @override
+  String monthTitle(String month, String year) {
+    return 'Tháng $month/$year';
+  }
+
+  @override
+  String get activity => 'Hoạt động';
+
+  @override
+  String get upcoming => 'Sắp tới';
+
+  @override
+  String get past => 'Đã qua';
 }

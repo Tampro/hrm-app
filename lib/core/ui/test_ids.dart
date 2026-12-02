@@ -17,6 +17,29 @@ class TestIds {
   static const homeUserName = 'home_user_name';
   static const homeUserSubtitle = 'home_user_subtitle';
 
+  static const homeShift = 'home_shift';
+  static const homeCheckInTime = 'home_check_in_time';
+  static const homeCheckOutTime = 'home_check_out_time';
+  static const homeCheckInSlider = 'home_check_in_slider';
+  static const homeCheckOutSlider = 'home_check_out_slider';
+  static const homeLeaveBalances = 'home_leave_balances';
+  static const homeApplyLeave = 'home_apply_leave';
+  static const homeError = 'home_error';
+
+  static const reportMonthTitle = 'report_month_title';
+  static const reportPrevMonth = 'report_prev_month';
+  static const reportNextMonth = 'report_next_month';
+  static const reportSummary = 'report_summary';
+  static const reportError = 'report_error';
+  static String reportDay(String date) => 'report_day_$date';
+  static String reportRegularize(String date) => 'report_regularize_$date';
+  static const regularizeClockIn = 'regularize_clock_in';
+  static const regularizeClockOut = 'regularize_clock_out';
+  static const regularizeReason = 'regularize_reason';
+  static const regularizeSubmit = 'regularize_submit';
+
+  static String activityLeave(String id) => 'activity_leave_$id';
+
   static const navHome = 'nav_home';
   static const navActivity = 'nav_activity';
   static const navReport = 'nav_report';

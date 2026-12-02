@@ -149,4 +149,185 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get professional => 'Professional';
+
+  @override
+  String get home => 'Home';
+
+  @override
+  String get checkIn => 'Check in';
+
+  @override
+  String get checkOut => 'Check out';
+
+  @override
+  String get slideToCheckIn => 'Slide to check in';
+
+  @override
+  String get slideToCheckOut => 'Slide to check out';
+
+  @override
+  String checkedInAt(String time) {
+    return 'Checked in at $time';
+  }
+
+  @override
+  String checkedOutAt(String time) {
+    return 'Checked out at $time';
+  }
+
+  @override
+  String get shift => 'Shift';
+
+  @override
+  String get noShift => 'No shift assigned. Please contact HR.';
+
+  @override
+  String get late => 'Late';
+
+  @override
+  String get earlyDeparture => 'Left early';
+
+  @override
+  String get autoClockedOut => 'Clocked out by the system';
+
+  @override
+  String leaveBalance(String year) {
+    return 'Leave balance $year';
+  }
+
+  @override
+  String daysOf(String available, String total) {
+    return '$available/$total days';
+  }
+
+  @override
+  String get noLeaveBalance =>
+      'No leave balance yet. HR needs to sync balances.';
+
+  @override
+  String pendingApplications(String count) {
+    return 'Pending requests: $count';
+  }
+
+  @override
+  String get applyLeave => 'Apply leave';
+
+  @override
+  String get applyLeaveUnavailable =>
+      'Leave requests cannot be sent from the app yet (waiting for system support). Please ask HR.';
+
+  @override
+  String get recentApplications => 'Recent leave requests';
+
+  @override
+  String get noApplications => 'No leave requests yet';
+
+  @override
+  String get statusPending => 'Pending';
+
+  @override
+  String get statusApproved => 'Approved';
+
+  @override
+  String get statusRejected => 'Rejected';
+
+  @override
+  String get recordPresent => 'Present';
+
+  @override
+  String get recordAbsent => 'Absent';
+
+  @override
+  String get recordHalfDay => 'Half day';
+
+  @override
+  String get recordOnLeave => 'On leave';
+
+  @override
+  String get recordHoliday => 'Holiday';
+
+  @override
+  String get attendanceReport => 'Attendance';
+
+  @override
+  String get summaryPresent => 'Present';
+
+  @override
+  String get summaryLate => 'Late';
+
+  @override
+  String get summaryAbsent => 'Absent';
+
+  @override
+  String get summaryLeave => 'Leave';
+
+  @override
+  String get summaryHours => 'Total hours';
+
+  @override
+  String get noRecords => 'No attendance records this month';
+
+  @override
+  String get regularize => 'Correct';
+
+  @override
+  String regularizeTitle(String date) {
+    return 'Correct attendance of $date';
+  }
+
+  @override
+  String get requestedClockIn => 'Requested check-in';
+
+  @override
+  String get requestedClockOut => 'Requested check-out';
+
+  @override
+  String get keepUnchanged => 'Empty = unchanged';
+
+  @override
+  String get reason => 'Reason';
+
+  @override
+  String get submit => 'Submit';
+
+  @override
+  String get regularizationSent => 'Correction request sent';
+
+  @override
+  String get regularizationSentBadge => 'Request sent';
+
+  @override
+  String get myRequests => 'My correction requests';
+
+  @override
+  String get cancelRequest => 'Cancel request';
+
+  @override
+  String get timeFormatHint => 'HH:mm';
+
+  @override
+  String get invalidTime => 'Invalid time (HH:mm)';
+
+  @override
+  String get atLeastOneTime => 'Enter a check-in or check-out time';
+
+  @override
+  String get previousMonth => 'Previous month';
+
+  @override
+  String get nextMonth => 'Next month';
+
+  @override
+  String monthTitle(String month, String year) {
+    return '$month/$year';
+  }
+
+  @override
+  String get activity => 'Activity';
+
+  @override
+  String get upcoming => 'Upcoming';
+
+  @override
+  String get past => 'Past';
 }
