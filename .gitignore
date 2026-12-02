@@ -44,6 +44,7 @@ app.*.map.json
 .claude/
 docs/
 .env
+CLAUDE.md
 
 # Appium e2e (e2e-mobile)
 e2e-mobile/artifacts/
