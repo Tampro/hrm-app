@@ -44,3 +44,8 @@ app.*.map.json
 .claude/
 docs/
 .env
+
+# Appium e2e (e2e-mobile)
+e2e-mobile/artifacts/
+__pycache__/
+.pytest_cache/

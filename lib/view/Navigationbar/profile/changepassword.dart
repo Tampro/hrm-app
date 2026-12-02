@@ -1,86 +1,89 @@
+import 'package:attendance/core/network/api_exception.dart';
+import 'package:attendance/core/ui/app_theme.dart';
+import 'package:attendance/features/auth/session_controller.dart';
+import 'package:attendance/l10n/gen/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
-class changepassword extends StatelessWidget {
+/// `PUT /me/password`.
+class changepassword extends StatefulWidget {
   const changepassword({super.key});
 
   @override
+  State<changepassword> createState() => _changepasswordState();
+}
+
+class _changepasswordState extends State<changepassword> {
+  final _form = GlobalKey<FormState>();
+  final _current = TextEditingController();
+  final _next = TextEditingController();
+  final _confirm = TextEditingController();
+  bool _loading = false;
+
+  @override
+  void dispose() {
+    _current.dispose();
+    _next.dispose();
+    _confirm.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submit() async {
+    if (!_form.currentState!.validate()) return;
+    final l = AppLocalizations.of(context);
+    setState(() => _loading = true);
+    try {
+      await Get.find<SessionController>().changePassword(_current.text, _next.text);
+      Get.back();
+      showError(l.passwordChanged);
+    } on ApiException catch (e) {
+      showError(e.message);
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          "Change Password",
-          style: TextStyle(fontWeight: FontWeight.bold),
-        ),
+        title: Text(l.newPassword, style: const TextStyle(fontWeight: FontWeight.bold)),
         centerTitle: true,
       ),
-      body: Container(
-        padding: EdgeInsets.all(20),
-        child: Column(
-          children: [
-            SizedBox(
-              height: 25,
-            ),
-            TextFormField(
-              obscureText: true,
-              decoration: InputDecoration(
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.all(
-                      Radius.circular(6),
-                    ),
-                  ),
-                  labelText: "Password",
-                  hintText: 'Password'),
-            ),
-            SizedBox(
-              height: 20,
-            ),
-            TextFormField(
-              obscureText: true,
-              decoration: InputDecoration(
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.all(
-                      Radius.circular(6),
-                    ),
-                  ),
-                  labelText: "New Password",
-                  hintText: 'New Password'),
-            ),
-            SizedBox(
-              height: 20,
-            ),
-            TextFormField(
-              obscureText: true,
-              decoration: InputDecoration(
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.all(
-                      Radius.circular(6),
-                    ),
-                  ),
-                  labelText: 'Confirm Password',
-                  hintText: 'Confirm Password'),
-            ),
-            SizedBox(
-              height: 20,
-            ),
-            ElevatedButton(
-              onPressed: () {},
-              style: ElevatedButton.styleFrom(
-                  fixedSize: Size(MediaQuery.of(context).size.width, 60),
-                  backgroundColor: Color.fromARGB(255, 217, 195, 220),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  padding: EdgeInsets.all(16)),
-              child: Text(
-                "Update",
-                style: TextStyle(
-                  color: Colors.black,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 15,
-                ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(20),
+        child: Form(
+          key: _form,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const SizedBox(height: 25),
+              PasswordField(
+                controller: _current,
+                hint: l.currentPassword,
+                textInputAction: TextInputAction.next,
+                validator: (v) => (v == null || v.isEmpty) ? l.fieldRequired : null,
               ),
-            ),
-          ],
+              const SizedBox(height: 20),
+              PasswordField(
+                controller: _next,
+                hint: l.newPassword,
+                textInputAction: TextInputAction.next,
+                validator: (v) => (v == null || v.length < 8) ? l.passwordTooShort : null,
+              ),
+              const SizedBox(height: 20),
+              PasswordField(
+                controller: _confirm,
+                hint: l.confirmPassword,
+                textInputAction: TextInputAction.done,
+                onFieldSubmitted: (_) => _submit(),
+                validator: (v) => v != _next.text ? l.passwordMismatch : null,
+              ),
+              const SizedBox(height: 20),
+              PrimaryButton(label: l.save, loading: _loading, onPressed: _submit),
+            ],
+          ),
         ),
       ),
     );

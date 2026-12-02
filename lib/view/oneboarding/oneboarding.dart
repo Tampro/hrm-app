@@ -1,6 +1,7 @@
-import 'package:attendance/view/login&registration/login.dart';
-import 'package:attendance/view/login&registration/registration.dart';
+import 'package:attendance/features/auth/presentation/login_page.dart';
 import 'package:flutter/material.dart';
+import 'package:attendance/core/ui/app_theme.dart';
+import 'package:attendance/core/ui/test_ids.dart';
 
 import 'package:get/get.dart';
 import 'package:onboarding/onboarding.dart';
@@ -67,7 +68,7 @@ class _oneboardingState extends State<oneboarding> {
                   alignment: Alignment.center,
                   child: ElevatedButton(
                     onPressed: () {
-                      Get.off(registration());
+                      Get.off(() => const LoginPage());
                     },
                     style: ElevatedButton.styleFrom(
                       fixedSize: Size(Get.width, 50),
@@ -87,9 +88,9 @@ class _oneboardingState extends State<oneboarding> {
                 padding: EdgeInsets.symmetric(horizontal: 45.0, vertical: 10.0),
                 child: Align(
                   alignment: Alignment.center,
-                  child: ElevatedButton(
+                  child: TestId(TestIds.onboardingSignIn, child: ElevatedButton(
                     onPressed: () {
-                      Get.off(login());
+                      Get.off(() => const LoginPage());
                     },
                     style: ElevatedButton.styleFrom(
                       fixedSize: Size(Get.width, 50),
@@ -102,7 +103,7 @@ class _oneboardingState extends State<oneboarding> {
                         color: Colors.black,
                       ),
                     ),
-                  ),
+                  )),
                 ),
               )
             ],
@@ -161,7 +162,7 @@ class _oneboardingState extends State<oneboarding> {
                   alignment: Alignment.center,
                   child: ElevatedButton(
                     onPressed: () {
-                      Get.off(registration());
+                      Get.off(() => const LoginPage());
                     },
                     style: ElevatedButton.styleFrom(
                       fixedSize: Size(Get.width, 50),
@@ -181,9 +182,9 @@ class _oneboardingState extends State<oneboarding> {
                 padding: EdgeInsets.symmetric(horizontal: 45.0, vertical: 10.0),
                 child: Align(
                   alignment: Alignment.center,
-                  child: ElevatedButton(
+                  child: TestId(TestIds.onboardingSignIn, child: ElevatedButton(
                     onPressed: () {
-                      Get.off(login());
+                      Get.off(() => const LoginPage());
                     },
                     style: ElevatedButton.styleFrom(
                         fixedSize: Size(Get.width, 50),
@@ -195,7 +196,7 @@ class _oneboardingState extends State<oneboarding> {
                         color: Colors.black,
                       ),
                     ),
-                  ),
+                  )),
                 ),
               )
             ],
@@ -271,7 +272,7 @@ class _oneboardingState extends State<oneboarding> {
                 padding: EdgeInsets.symmetric(horizontal: 45.0, vertical: 10.0),
                 child: Align(
                   alignment: Alignment.center,
-                  child: ElevatedButton(
+                  child: TestId(TestIds.onboardingSignIn, child: ElevatedButton(
                       onPressed: () {},
                       style: ElevatedButton.styleFrom(
                           fixedSize: Size(Get.width, 50),
@@ -282,7 +283,7 @@ class _oneboardingState extends State<oneboarding> {
                           fontWeight: FontWeight.bold,
                           color: Colors.black,
                         ),
-                      )),
+                      ))),
                 ),
               )
             ],
@@ -324,14 +325,7 @@ class _oneboardingState extends State<oneboarding> {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'HRM',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-        visualDensity: VisualDensity.adaptivePlatformDensity,
-      ),
-      home: Scaffold(
+    return Scaffold(
         body: Onboarding(
           pages: onboardingPagesList,
           onPageChange: (int pageIndex) {
@@ -372,7 +366,6 @@ class _oneboardingState extends State<oneboarding> {
             );
           },
         ),
-      ),
     );
   }
 }

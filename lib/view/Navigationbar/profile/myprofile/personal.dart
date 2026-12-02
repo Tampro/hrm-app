@@ -1,3 +1,4 @@
+import 'package:attendance/features/employee/presentation/profile_fields.dart';
 import 'package:flutter/material.dart';
 
 class personal extends StatelessWidget {
@@ -6,69 +7,17 @@ class personal extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(
-        padding: EdgeInsets.all(15),
-        child: Column(
-          children: [
-            ListTile(
-              title: Text(
-                "Full Name",
-                style: TextStyle(color: Colors.grey, fontSize: 15),
-              ),
-              subtitle: Text(
-                "Tarikul Abir",
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 20,
-                ),
-              ),
-            ),
-            Divider(),
-            ListTile(
-              title: Text(
-                "Email Address",
-                style: TextStyle(color: Colors.grey, fontSize: 15),
-              ),
-              subtitle: Text(
-                "abcd@gmail.com",
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 20,
-                ),
-              ),
-            ),
-            Divider(),
-            ListTile(
-              title: Text(
-                "Phone number",
-                style: TextStyle(color: Colors.grey, fontSize: 15),
-              ),
-              subtitle: Text(
-                "(+88)01234568",
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 20,
-                ),
-              ),
-            ),
-            Divider(),
-            ListTile(
-              title: Text(
-                "Address",
-                style: TextStyle(color: Colors.grey, fontSize: 15),
-              ),
-              subtitle: Text(
-                "Dhaka Bangladesh",
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 20,
-                ),
-              ),
-            ),
-            Divider(),
-          ],
-        ),
-      ),
+      body: ProfileFields(rows: (l, s) {
+        final e = s.employee.value;
+        return [
+          (l.fullName, s.displayName),
+          (l.email, e?.email ?? s.user.value?.username),
+          (l.phone, e?.phone),
+          (l.dateOfBirth, e?.dateOfBirth),
+          (l.gender, e?.gender),
+          (l.address, e?.address),
+        ];
+      }),
     );
   }
 }

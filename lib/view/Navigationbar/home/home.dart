@@ -1,9 +1,11 @@
-import 'dart:ffi';
 import 'dart:math';
 
 import 'package:action_slider/action_slider.dart';
 import 'package:attendance/view/Navigationbar/leaveapplication/leaveapplication.dart';
 import 'package:attendance/view/notification/notifications.dart';
+import 'package:attendance/features/auth/session_controller.dart';
+import 'package:attendance/core/ui/app_theme.dart';
+import 'package:attendance/core/ui/test_ids.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -19,8 +21,16 @@ class home extends StatelessWidget {
           leading: CircleAvatar(
             child: Icon(Icons.person),
           ),
-          title: Text("Tarikul Abir"),
-          subtitle: Text("abcd@gmail.com"),
+          title: TestId(TestIds.homeUserName,
+              child: Obx(() => Text(Get.find<SessionController>().displayName))),
+          subtitle: TestId(TestIds.homeUserSubtitle, child: Obx(() {
+            final session = Get.find<SessionController>();
+            final e = session.employee.value;
+            return Text(e?.designation?.name ??
+                e?.email ??
+                session.user.value?.username ??
+                '');
+          })),
           trailing: InkWell(
             onTap: () {
               Get.to(notifications());
