@@ -1,12 +1,15 @@
 import 'package:attendance/view/Navigationbar/profile/changepassword.dart';
 import 'package:attendance/view/Navigationbar/profile/editprofile.dart';
 import 'package:attendance/view/Navigationbar/profile/myprofile/myprofile.dart';
-import 'package:attendance/view/login&registration/login.dart';
+import 'package:attendance/features/auth/presentation/login_page.dart';
+import 'package:attendance/features/auth/session_controller.dart';
+import 'package:attendance/l10n/gen/app_localizations.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_navigation/get_navigation.dart';
+import 'package:get/get.dart';
+import 'package:attendance/core/ui/app_theme.dart';
+import 'package:attendance/core/ui/test_ids.dart';
 
 class profile extends StatelessWidget {
   const profile({Key? key}) : super(key: key);
@@ -36,16 +39,21 @@ class profile extends StatelessWidget {
                 leading: CircleAvatar(
                     radius: 30,
                     child: Icon(Icons.person, size: 30)),
-                title: Text(
-                  "Tarikul Abir",
+                title: TestId(TestIds.profileName, child: Obx(() => Text(
+                  Get.find<SessionController>().displayName,
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
                   ),
-                ),
-                subtitle: Text("Software Engineer"),
+                ))),
+                subtitle: TestId(TestIds.profileDesignation, child: Obx(() => Text(Get.find<SessionController>()
+                        .employee
+                        .value
+                        ?.designation
+                        ?.name ??
+                    ''))),
                 trailing: Padding(
                   padding: const EdgeInsets.fromLTRB(75, 0, 0, 0),
-                  child: TextButton(
+                  child: TestId(TestIds.profileLogout, child: TextButton(
                     autofocus: false,
                     style: ButtonStyle(),
                     onPressed: () {
@@ -67,11 +75,10 @@ class profile extends StatelessWidget {
                                 ),
                                 ListTile(
                                   title: Text(
-                                    "Logout",
+                                    AppLocalizations.of(context).logoutConfirm,
                                     style:
                                         TextStyle(fontWeight: FontWeight.bold),
                                   ),
-                                  subtitle: Text(""),
                                 ),
                                 SizedBox(
                                   height: 10,
@@ -79,10 +86,12 @@ class profile extends StatelessWidget {
                                 SizedBox(
                                   height: 50,
                                   width: Get.width,
-                                  child: ElevatedButton(
+                                  child: TestId(TestIds.logoutConfirm, child: ElevatedButton(
                                     style: ButtonStyle(),
-                                    onPressed: () {
-                                      Get.offAll(login());
+                                    onPressed: () async {
+                                      await Get.find<SessionController>()
+                                          .logout();
+                                      Get.offAll(() => const LoginPage());
                                     },
                                     child: Text(
                                       "Logout",
@@ -92,7 +101,7 @@ class profile extends StatelessWidget {
                                         color: Colors.black,
                                       ),
                                     ),
-                                  ),
+                                  )),
                                 ),
                                 SizedBox(
                                   height: 15,
@@ -100,17 +109,17 @@ class profile extends StatelessWidget {
                                 SizedBox(
                                   height: 50,
                                   width: Get.width,
-                                  child: ElevatedButton(
+                                  child: TestId(TestIds.logoutCancel, child: ElevatedButton(
                                     style: ButtonStyle(),
-                                    onPressed: () {},
+                                    onPressed: () => Get.back(),
                                     child: Text(
-                                      "Cancel",
+                                      AppLocalizations.of(context).cancel,
                                       style: TextStyle(
                                         fontWeight: FontWeight.bold,
                                         fontSize: 15,
                                       ),
                                     ),
-                                  ),
+                                  )),
                                 ),
                               ],
                             ),
@@ -126,7 +135,7 @@ class profile extends StatelessWidget {
                         color: const Color.fromARGB(255, 171, 6, 6),
                       ),
                     ),
-                  ),
+                  )),
                 ),
               ),
             ),

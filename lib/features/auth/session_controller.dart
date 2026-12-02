@@ -1,0 +1,79 @@
+import 'package:get/get.dart';
+
+import '../../core/network/api_exception.dart';
+import '../employee/data/employee.dart';
+import '../employee/data/employee_repository.dart';
+import 'data/auth_models.dart';
+import 'data/auth_repository.dart';
+
+/// Who is signed in: the IAM user (`/me`) and their employee profile
+/// (`/employees/me`). Lives for the whole app.
+class SessionController extends GetxService {
+  SessionController(this._auth, this._employees);
+
+  final AuthRepository _auth;
+  final EmployeeRepository _employees;
+
+  final user = Rxn<CurrentUser>();
+  final employee = Rxn<Employee>();
+
+  /// Set when the account has no employee profile (404) or lacks
+  /// `EMPLOYEE_SELF` (403): the app still opens, with the IAM username only.
+  final employeeError = RxnString();
+
+  bool get isSignedIn => user.value != null;
+
+  /// Name to show in headers: the employee's full name, else the username.
+  String get displayName => employee.value?.fullName.isNotEmpty == true
+      ? employee.value!.fullName
+      : user.value?.username ?? '';
+
+  Future<bool> get hasStoredSession => _auth.hasSession;
+
+  Future<void> login(String username, String password) async {
+    await _auth.login(username, password);
+    await loadProfile();
+  }
+
+  Future<void> setInitialPassword({
+    required String username,
+    required String currentPassword,
+    required String newPassword,
+  }) async {
+    await _auth.setInitialPassword(
+      username: username,
+      currentPassword: currentPassword,
+      newPassword: newPassword,
+    );
+    await loadProfile();
+  }
+
+  Future<void> forgotPassword(String email) => _auth.forgotPassword(email);
+
+  Future<void> changePassword(String current, String next) =>
+      _auth.changePassword(current, next);
+
+  /// Loads `/me` (must succeed) and `/employees/me` (may be missing).
+  Future<void> loadProfile() async {
+    user.value = await _auth.me();
+    try {
+      employee.value = await _employees.me();
+      employeeError.value = null;
+    } on ApiException catch (e) {
+      if (e.isUnauthorized || e.isNetwork) rethrow;
+      employee.value = null;
+      employeeError.value = e.message;
+    }
+  }
+
+  Future<void> logout() async {
+    await _auth.logout();
+    clear();
+  }
+
+  void clear() {
+    user.value = null;
+    employee.value = null;
+    employeeError.value = null;
+  }
+}

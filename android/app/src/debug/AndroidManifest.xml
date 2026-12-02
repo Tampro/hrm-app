@@ -4,4 +4,6 @@
          to allow setting breakpoints, to provide hot reload, etc.
     -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Debug builds only: the local gateway (http://10.0.2.2:18080) has no TLS. -->
+    <application android:usesCleartextTraffic="true"/>
 </manifest>
