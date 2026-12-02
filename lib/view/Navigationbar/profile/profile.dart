@@ -145,14 +145,12 @@ class profile extends StatelessWidget {
           SizedBox(
             height: 10,
           ),
-          Container(
+          TestId(
+            TestIds.profileEdit,
             child: profilebutton(
-              name: "Edit Profile",
+              name: AppLocalizations.of(context).editContact,
               symble: CupertinoIcons.person,
-              myontap: () {
-                //Get.toNamed(RoutesName.usersmyorder);
-                Get.to(editprofile());
-              },
+              myontap: () => Get.to(() => const editprofile()),
             ),
           ),
           SizedBox(

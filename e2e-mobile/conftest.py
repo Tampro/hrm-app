@@ -149,6 +149,9 @@ def api(credentials):
         def delete(self, path):
             return _call("DELETE", path, token=token)
 
+        def put(self, path, body):
+            return _call("PUT", path, body, token=token)
+
         def require(self, path, what):
             """Skip when the backend does not serve the path yet (not deployed / permission not seeded)."""
             status, body = self.get(path)

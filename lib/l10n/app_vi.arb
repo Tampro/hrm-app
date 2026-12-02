@@ -242,5 +242,27 @@
     }
   },
   "unpaidHoliday": "Không hưởng lương",
-  "seeAll": "Xem tất cả"
+  "seeAll": "Xem tất cả",
+  "editContact": "Sửa thông tin liên hệ",
+  "addressLine1": "Địa chỉ",
+  "addressLine2": "Địa chỉ (dòng 2)",
+  "city": "Tỉnh/Thành phố",
+  "stateProvince": "Quận/Huyện",
+  "country": "Quốc gia",
+  "postalCode": "Mã bưu chính",
+  "emergencyContact": "Người liên hệ khẩn cấp",
+  "emergencyName": "Họ tên",
+  "emergencyRelationship": "Quan hệ",
+  "emergencyPhone": "Số điện thoại",
+  "contactSaved": "Đã lưu thông tin liên hệ",
+  "invalidPhone": "Số điện thoại không hợp lệ",
+  "tooLong": "Tối đa {max} ký tự",
+  "@tooLong": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "identityManagedByHr": "Họ tên, email, ngân hàng và vị trí công việc do HR quản lý."
 }

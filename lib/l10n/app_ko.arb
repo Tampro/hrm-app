@@ -156,5 +156,20 @@
   "noHolidays": "향후 12개월간 공휴일이 없습니다",
   "holidayDays": "{days}일",
   "unpaidHoliday": "무급",
-  "seeAll": "전체 보기"
+  "seeAll": "전체 보기",
+  "editContact": "연락처 수정",
+  "addressLine1": "주소",
+  "addressLine2": "상세 주소",
+  "city": "시/도",
+  "stateProvince": "구/군",
+  "country": "국가",
+  "postalCode": "우편번호",
+  "emergencyContact": "비상 연락처",
+  "emergencyName": "이름",
+  "emergencyRelationship": "관계",
+  "emergencyPhone": "전화번호",
+  "contactSaved": "연락처를 저장했습니다",
+  "invalidPhone": "잘못된 전화번호",
+  "tooLong": "최대 {max}자",
+  "identityManagedByHr": "이름, 이메일, 은행 정보, 직무는 인사팀이 관리합니다."
 }

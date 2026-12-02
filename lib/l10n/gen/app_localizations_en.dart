@@ -505,4 +505,52 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get seeAll => 'See all';
+
+  @override
+  String get editContact => 'Edit contact details';
+
+  @override
+  String get addressLine1 => 'Address';
+
+  @override
+  String get addressLine2 => 'Address line 2';
+
+  @override
+  String get city => 'City';
+
+  @override
+  String get stateProvince => 'District / State';
+
+  @override
+  String get country => 'Country';
+
+  @override
+  String get postalCode => 'Postal code';
+
+  @override
+  String get emergencyContact => 'Emergency contact';
+
+  @override
+  String get emergencyName => 'Name';
+
+  @override
+  String get emergencyRelationship => 'Relationship';
+
+  @override
+  String get emergencyPhone => 'Phone';
+
+  @override
+  String get contactSaved => 'Contact details saved';
+
+  @override
+  String get invalidPhone => 'Invalid phone number';
+
+  @override
+  String tooLong(String max) {
+    return 'At most $max characters';
+  }
+
+  @override
+  String get identityManagedByHr =>
+      'Name, email, bank details and job are managed by HR.';
 }

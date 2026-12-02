@@ -16,6 +16,11 @@ class personal extends StatelessWidget {
           (l.dateOfBirth, e?.dateOfBirth),
           (l.gender, e?.gender),
           (l.address, e?.address),
+          (l.emergencyContact, [
+            e?.contact.emergencyName,
+            e?.contact.emergencyRelationship,
+            e?.contact.emergencyPhone,
+          ].whereType<String>().where((v) => v.isNotEmpty).join(' · ')),
         ];
       }),
     );

@@ -10,6 +10,10 @@ class EmployeeRepository {
   Future<Employee> me() async =>
       Employee.fromJson(await _api.get<Map<String, dynamic>>('/employees/me'));
 
+  /// Replaces my contact block (APP-BE-12) and answers my updated profile.
+  Future<Employee> updateContact(ContactInfo contact) async => Employee.fromJson(
+      await _api.put<Map<String, dynamic>>('/employees/me/contact', body: contact.toJson()));
+
   /// My documents with time-limited view/download links (APP-BE-05).
   Future<List<EmployeeDocument>> myDocuments() async => [
         for (final d in await _api.get<List<dynamic>>('/employees/me/documents'))

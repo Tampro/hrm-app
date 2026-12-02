@@ -78,6 +78,11 @@ class TestIds {
   static String holidayItem(String id) => 'holiday_item_$id';
   static const holidaysEmpty = 'holidays_empty';
 
+  static String contactField(String name) => 'contact_$name';
+  static const contactSave = 'contact_save';
+  static const contactError = 'contact_error';
+  static const profileEdit = 'profile_edit';
+
   static const navHome = 'nav_home';
   static const navActivity = 'nav_activity';
   static const navReport = 'nav_report';

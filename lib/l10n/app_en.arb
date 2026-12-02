@@ -156,5 +156,20 @@
   "noHolidays": "No holidays in the next 12 months",
   "holidayDays": "{days} days",
   "unpaidHoliday": "Unpaid",
-  "seeAll": "See all"
+  "seeAll": "See all",
+  "editContact": "Edit contact details",
+  "addressLine1": "Address",
+  "addressLine2": "Address line 2",
+  "city": "City",
+  "stateProvince": "District / State",
+  "country": "Country",
+  "postalCode": "Postal code",
+  "emergencyContact": "Emergency contact",
+  "emergencyName": "Name",
+  "emergencyRelationship": "Relationship",
+  "emergencyPhone": "Phone",
+  "contactSaved": "Contact details saved",
+  "invalidPhone": "Invalid phone number",
+  "tooLong": "At most {max} characters",
+  "identityManagedByHr": "Name, email, bank details and job are managed by HR."
 }

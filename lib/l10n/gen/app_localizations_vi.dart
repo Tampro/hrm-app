@@ -505,4 +505,52 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get seeAll => 'Xem tất cả';
+
+  @override
+  String get editContact => 'Sửa thông tin liên hệ';
+
+  @override
+  String get addressLine1 => 'Địa chỉ';
+
+  @override
+  String get addressLine2 => 'Địa chỉ (dòng 2)';
+
+  @override
+  String get city => 'Tỉnh/Thành phố';
+
+  @override
+  String get stateProvince => 'Quận/Huyện';
+
+  @override
+  String get country => 'Quốc gia';
+
+  @override
+  String get postalCode => 'Mã bưu chính';
+
+  @override
+  String get emergencyContact => 'Người liên hệ khẩn cấp';
+
+  @override
+  String get emergencyName => 'Họ tên';
+
+  @override
+  String get emergencyRelationship => 'Quan hệ';
+
+  @override
+  String get emergencyPhone => 'Số điện thoại';
+
+  @override
+  String get contactSaved => 'Đã lưu thông tin liên hệ';
+
+  @override
+  String get invalidPhone => 'Số điện thoại không hợp lệ';
+
+  @override
+  String tooLong(String max) {
+    return 'Tối đa $max ký tự';
+  }
+
+  @override
+  String get identityManagedByHr =>
+      'Họ tên, email, ngân hàng và vị trí công việc do HR quản lý.';
 }
