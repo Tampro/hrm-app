@@ -146,4 +146,283 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get professional => '업무 정보';
+
+  @override
+  String get home => '홈';
+
+  @override
+  String get checkIn => '출근';
+
+  @override
+  String get checkOut => '퇴근';
+
+  @override
+  String get slideToCheckIn => '밀어서 출근';
+
+  @override
+  String get slideToCheckOut => '밀어서 퇴근';
+
+  @override
+  String checkedInAt(String time) {
+    return '$time에 출근했습니다';
+  }
+
+  @override
+  String checkedOutAt(String time) {
+    return '$time에 퇴근했습니다';
+  }
+
+  @override
+  String get shift => '근무조';
+
+  @override
+  String get noShift => '배정된 근무조가 없습니다. 인사팀에 문의하세요.';
+
+  @override
+  String get late => '지각';
+
+  @override
+  String get earlyDeparture => '조퇴';
+
+  @override
+  String get autoClockedOut => '시스템 자동 퇴근';
+
+  @override
+  String leaveBalance(String year) {
+    return '$year년 휴가 잔여';
+  }
+
+  @override
+  String daysOf(String available, String total) {
+    return '$available/$total일';
+  }
+
+  @override
+  String get noLeaveBalance => '휴가 잔여가 없습니다. 인사팀의 동기화가 필요합니다.';
+
+  @override
+  String pendingApplications(String count) {
+    return '대기 중인 신청: $count';
+  }
+
+  @override
+  String get applyLeave => '휴가 신청';
+
+  @override
+  String get recentApplications => '최근 휴가 신청';
+
+  @override
+  String get noApplications => '휴가 신청이 없습니다';
+
+  @override
+  String get statusPending => '대기';
+
+  @override
+  String get statusApproved => '승인';
+
+  @override
+  String get statusRejected => '반려';
+
+  @override
+  String get recordPresent => '출근';
+
+  @override
+  String get recordAbsent => '결근';
+
+  @override
+  String get recordHalfDay => '반차';
+
+  @override
+  String get recordOnLeave => '휴가';
+
+  @override
+  String get recordHoliday => '공휴일';
+
+  @override
+  String get attendanceReport => '근태';
+
+  @override
+  String get summaryPresent => '출근';
+
+  @override
+  String get summaryLate => '지각';
+
+  @override
+  String get summaryAbsent => '결근';
+
+  @override
+  String get summaryLeave => '휴가';
+
+  @override
+  String get summaryHours => '총 시간';
+
+  @override
+  String get noRecords => '이번 달 근태 기록이 없습니다';
+
+  @override
+  String get regularize => '정정 요청';
+
+  @override
+  String regularizeTitle(String date) {
+    return '$date 근태 정정';
+  }
+
+  @override
+  String get requestedClockIn => '요청 출근 시간';
+
+  @override
+  String get requestedClockOut => '요청 퇴근 시간';
+
+  @override
+  String get keepUnchanged => '비워 두면 변경 없음';
+
+  @override
+  String get reason => '사유';
+
+  @override
+  String get submit => '제출';
+
+  @override
+  String get regularizationSent => '정정 요청을 보냈습니다';
+
+  @override
+  String get regularizationSentBadge => '요청됨';
+
+  @override
+  String get myRequests => '내 정정 요청';
+
+  @override
+  String get cancelRequest => '요청 취소';
+
+  @override
+  String get timeFormatHint => 'HH:mm';
+
+  @override
+  String get invalidTime => '잘못된 시간 (HH:mm)';
+
+  @override
+  String get atLeastOneTime => '출근 또는 퇴근 시간을 입력하세요';
+
+  @override
+  String get previousMonth => '이전 달';
+
+  @override
+  String get nextMonth => '다음 달';
+
+  @override
+  String monthTitle(String month, String year) {
+    return '$year년 $month월';
+  }
+
+  @override
+  String get activity => '활동';
+
+  @override
+  String get upcoming => '예정';
+
+  @override
+  String get past => '지난';
+
+  @override
+  String get leaveType => '휴가 유형';
+
+  @override
+  String get startDate => '시작일';
+
+  @override
+  String get endDate => '종료일';
+
+  @override
+  String get dateHint => 'YYYY-MM-DD';
+
+  @override
+  String get invalidDate => '잘못된 날짜 (YYYY-MM-DD)';
+
+  @override
+  String get endBeforeStart => '종료일은 시작일 이후여야 합니다';
+
+  @override
+  String remainingDays(String days) {
+    return '$days일 남음';
+  }
+
+  @override
+  String get noBalanceSynced => '잔여 없음';
+
+  @override
+  String get autoApproved => '즉시 승인';
+
+  @override
+  String get leaveSent => '휴가 신청을 보냈습니다';
+
+  @override
+  String get leaveApproved => '휴가가 승인되었습니다';
+
+  @override
+  String get cancelLeave => '신청 취소';
+
+  @override
+  String get leaveCancelled => '휴가 신청을 취소했습니다';
+
+  @override
+  String get noLeaveTypes => '신청 가능한 휴가 유형이 없습니다. 인사팀에 문의하세요.';
+
+  @override
+  String get payslips => '급여 명세서';
+
+  @override
+  String get noPayslips => '급여 명세서가 없습니다';
+
+  @override
+  String get netPay => '실수령액';
+
+  @override
+  String get grossPay => '총 지급액';
+
+  @override
+  String get totalDeductions => '총 공제액';
+
+  @override
+  String get basicSalary => '기본급';
+
+  @override
+  String get workingDays => '근무일수';
+
+  @override
+  String get presentDays => '출근일수';
+
+  @override
+  String get paidLeaveDays => '유급 휴가';
+
+  @override
+  String get unpaidLeaveDays => '무급 휴가';
+
+  @override
+  String get overtime => '초과 근무';
+
+  @override
+  String get earnings => '지급 항목';
+
+  @override
+  String get deductions => '공제 항목';
+
+  @override
+  String get payDate => '지급일';
+
+  @override
+  String payPeriod(String month, String year) {
+    return '$year년 $month월 급여';
+  }
+
+  @override
+  String get lopDeduction => '결근 공제';
+
+  @override
+  String get unpaidLeaveDeduction => '무급 휴가 공제';
+
+  @override
+  String get loanDeduction => '대출 공제';
+
+  @override
+  String get myLeaveRequests => '내 휴가 신청';
 }

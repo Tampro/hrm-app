@@ -375,6 +375,528 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Công việc'**
   String get professional;
+
+  /// No description provided for @home.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trang chủ'**
+  String get home;
+
+  /// No description provided for @checkIn.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vào ca'**
+  String get checkIn;
+
+  /// No description provided for @checkOut.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ra ca'**
+  String get checkOut;
+
+  /// No description provided for @slideToCheckIn.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trượt để vào ca'**
+  String get slideToCheckIn;
+
+  /// No description provided for @slideToCheckOut.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trượt để ra ca'**
+  String get slideToCheckOut;
+
+  /// No description provided for @checkedInAt.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã vào ca lúc {time}'**
+  String checkedInAt(String time);
+
+  /// No description provided for @checkedOutAt.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã ra ca lúc {time}'**
+  String checkedOutAt(String time);
+
+  /// No description provided for @shift.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ca làm'**
+  String get shift;
+
+  /// No description provided for @noShift.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa được xếp ca. Liên hệ HR.'**
+  String get noShift;
+
+  /// No description provided for @late.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đi trễ'**
+  String get late;
+
+  /// No description provided for @earlyDeparture.
+  ///
+  /// In vi, this message translates to:
+  /// **'Về sớm'**
+  String get earlyDeparture;
+
+  /// No description provided for @autoClockedOut.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hệ thống tự ra ca'**
+  String get autoClockedOut;
+
+  /// No description provided for @leaveBalance.
+  ///
+  /// In vi, this message translates to:
+  /// **'Số dư phép {year}'**
+  String leaveBalance(String year);
+
+  /// No description provided for @daysOf.
+  ///
+  /// In vi, this message translates to:
+  /// **'{available}/{total} ngày'**
+  String daysOf(String available, String total);
+
+  /// No description provided for @noLeaveBalance.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có số dư phép. HR cần đồng bộ số dư.'**
+  String get noLeaveBalance;
+
+  /// No description provided for @pendingApplications.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đơn chờ duyệt: {count}'**
+  String pendingApplications(String count);
+
+  /// No description provided for @applyLeave.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xin nghỉ'**
+  String get applyLeave;
+
+  /// No description provided for @recentApplications.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đơn nghỉ gần đây'**
+  String get recentApplications;
+
+  /// No description provided for @noApplications.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có đơn nghỉ'**
+  String get noApplications;
+
+  /// No description provided for @statusPending.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chờ duyệt'**
+  String get statusPending;
+
+  /// No description provided for @statusApproved.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã duyệt'**
+  String get statusApproved;
+
+  /// No description provided for @statusRejected.
+  ///
+  /// In vi, this message translates to:
+  /// **'Từ chối'**
+  String get statusRejected;
+
+  /// No description provided for @recordPresent.
+  ///
+  /// In vi, this message translates to:
+  /// **'Có mặt'**
+  String get recordPresent;
+
+  /// No description provided for @recordAbsent.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vắng'**
+  String get recordAbsent;
+
+  /// No description provided for @recordHalfDay.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nửa ngày'**
+  String get recordHalfDay;
+
+  /// No description provided for @recordOnLeave.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nghỉ phép'**
+  String get recordOnLeave;
+
+  /// No description provided for @recordHoliday.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngày lễ'**
+  String get recordHoliday;
+
+  /// No description provided for @attendanceReport.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bảng công'**
+  String get attendanceReport;
+
+  /// No description provided for @summaryPresent.
+  ///
+  /// In vi, this message translates to:
+  /// **'Có mặt'**
+  String get summaryPresent;
+
+  /// No description provided for @summaryLate.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đi trễ'**
+  String get summaryLate;
+
+  /// No description provided for @summaryAbsent.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vắng'**
+  String get summaryAbsent;
+
+  /// No description provided for @summaryLeave.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nghỉ phép'**
+  String get summaryLeave;
+
+  /// No description provided for @summaryHours.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tổng giờ'**
+  String get summaryHours;
+
+  /// No description provided for @noRecords.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có dữ liệu chấm công trong tháng'**
+  String get noRecords;
+
+  /// No description provided for @regularize.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giải trình'**
+  String get regularize;
+
+  /// No description provided for @regularizeTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giải trình công ngày {date}'**
+  String regularizeTitle(String date);
+
+  /// No description provided for @requestedClockIn.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giờ vào đề nghị'**
+  String get requestedClockIn;
+
+  /// No description provided for @requestedClockOut.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giờ ra đề nghị'**
+  String get requestedClockOut;
+
+  /// No description provided for @keepUnchanged.
+  ///
+  /// In vi, this message translates to:
+  /// **'Để trống = giữ nguyên'**
+  String get keepUnchanged;
+
+  /// No description provided for @reason.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lý do'**
+  String get reason;
+
+  /// No description provided for @submit.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gửi'**
+  String get submit;
+
+  /// No description provided for @regularizationSent.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã gửi giải trình'**
+  String get regularizationSent;
+
+  /// No description provided for @regularizationSentBadge.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã gửi giải trình'**
+  String get regularizationSentBadge;
+
+  /// No description provided for @myRequests.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giải trình của tôi'**
+  String get myRequests;
+
+  /// No description provided for @cancelRequest.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hủy yêu cầu'**
+  String get cancelRequest;
+
+  /// No description provided for @timeFormatHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'HH:mm'**
+  String get timeFormatHint;
+
+  /// No description provided for @invalidTime.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giờ không hợp lệ (HH:mm)'**
+  String get invalidTime;
+
+  /// No description provided for @atLeastOneTime.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhập ít nhất giờ vào hoặc giờ ra'**
+  String get atLeastOneTime;
+
+  /// No description provided for @previousMonth.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tháng trước'**
+  String get previousMonth;
+
+  /// No description provided for @nextMonth.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tháng sau'**
+  String get nextMonth;
+
+  /// No description provided for @monthTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tháng {month}/{year}'**
+  String monthTitle(String month, String year);
+
+  /// No description provided for @activity.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hoạt động'**
+  String get activity;
+
+  /// No description provided for @upcoming.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sắp tới'**
+  String get upcoming;
+
+  /// No description provided for @past.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã qua'**
+  String get past;
+
+  /// No description provided for @leaveType.
+  ///
+  /// In vi, this message translates to:
+  /// **'Loại nghỉ'**
+  String get leaveType;
+
+  /// No description provided for @startDate.
+  ///
+  /// In vi, this message translates to:
+  /// **'Từ ngày'**
+  String get startDate;
+
+  /// No description provided for @endDate.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đến ngày'**
+  String get endDate;
+
+  /// No description provided for @dateHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'YYYY-MM-DD'**
+  String get dateHint;
+
+  /// No description provided for @invalidDate.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngày không hợp lệ (YYYY-MM-DD)'**
+  String get invalidDate;
+
+  /// No description provided for @endBeforeStart.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đến ngày phải sau hoặc bằng Từ ngày'**
+  String get endBeforeStart;
+
+  /// No description provided for @remainingDays.
+  ///
+  /// In vi, this message translates to:
+  /// **'Còn {days} ngày'**
+  String remainingDays(String days);
+
+  /// No description provided for @noBalanceSynced.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có số dư'**
+  String get noBalanceSynced;
+
+  /// No description provided for @autoApproved.
+  ///
+  /// In vi, this message translates to:
+  /// **'Duyệt ngay, không cần chờ'**
+  String get autoApproved;
+
+  /// No description provided for @leaveSent.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã gửi đơn nghỉ, chờ duyệt'**
+  String get leaveSent;
+
+  /// No description provided for @leaveApproved.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đơn nghỉ đã được duyệt'**
+  String get leaveApproved;
+
+  /// No description provided for @cancelLeave.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hủy đơn'**
+  String get cancelLeave;
+
+  /// No description provided for @leaveCancelled.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã hủy đơn nghỉ'**
+  String get leaveCancelled;
+
+  /// No description provided for @noLeaveTypes.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có loại nghỉ nào được mở. Liên hệ HR.'**
+  String get noLeaveTypes;
+
+  /// No description provided for @payslips.
+  ///
+  /// In vi, this message translates to:
+  /// **'Phiếu lương'**
+  String get payslips;
+
+  /// No description provided for @noPayslips.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có phiếu lương'**
+  String get noPayslips;
+
+  /// No description provided for @netPay.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thực nhận'**
+  String get netPay;
+
+  /// No description provided for @grossPay.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tổng thu nhập'**
+  String get grossPay;
+
+  /// No description provided for @totalDeductions.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tổng khấu trừ'**
+  String get totalDeductions;
+
+  /// No description provided for @basicSalary.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lương cơ bản'**
+  String get basicSalary;
+
+  /// No description provided for @workingDays.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngày công chuẩn'**
+  String get workingDays;
+
+  /// No description provided for @presentDays.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngày đi làm'**
+  String get presentDays;
+
+  /// No description provided for @paidLeaveDays.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nghỉ có lương'**
+  String get paidLeaveDays;
+
+  /// No description provided for @unpaidLeaveDays.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nghỉ không lương'**
+  String get unpaidLeaveDays;
+
+  /// No description provided for @overtime.
+  ///
+  /// In vi, this message translates to:
+  /// **'Làm thêm giờ'**
+  String get overtime;
+
+  /// No description provided for @earnings.
+  ///
+  /// In vi, this message translates to:
+  /// **'Các khoản thu nhập'**
+  String get earnings;
+
+  /// No description provided for @deductions.
+  ///
+  /// In vi, this message translates to:
+  /// **'Các khoản khấu trừ'**
+  String get deductions;
+
+  /// No description provided for @payDate.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngày trả lương'**
+  String get payDate;
+
+  /// No description provided for @payPeriod.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kỳ lương {month}/{year}'**
+  String payPeriod(String month, String year);
+
+  /// No description provided for @lopDeduction.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trừ ngày vắng'**
+  String get lopDeduction;
+
+  /// No description provided for @unpaidLeaveDeduction.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trừ nghỉ không lương'**
+  String get unpaidLeaveDeduction;
+
+  /// No description provided for @loanDeduction.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trừ khoản vay'**
+  String get loanDeduction;
+
+  /// No description provided for @myLeaveRequests.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đơn nghỉ của tôi'**
+  String get myLeaveRequests;
 }
 
 class _AppLocalizationsDelegate

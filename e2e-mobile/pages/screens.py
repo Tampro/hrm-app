@@ -34,6 +34,36 @@ class HomePage(BasePage):
     USER_NAME = "home_user_name"
     USER_SUBTITLE = "home_user_subtitle"
     NAV_PROFILE = "nav_profile"
+    NAV_REPORT = "nav_report"
+    SHIFT = "home_shift"
+    CHECK_IN_TIME = "home_check_in_time"
+    CHECK_OUT_TIME = "home_check_out_time"
+    CHECK_IN_SLIDER = "home_check_in_slider"
+    CHECK_OUT_SLIDER = "home_check_out_slider"
+    LEAVE_BALANCES = "home_leave_balances"
+    APPLY_LEAVE = "home_apply_leave"
+
+    def shift_text(self) -> str:
+        return self.all_text(self.SHIFT)
+
+    def check_in_time(self) -> str:
+        return self.text_of(self.CHECK_IN_TIME)
+
+    def leave_text(self) -> str:
+        return self.all_text(self.LEAVE_BALANCES)
+
+    def slide(self, test_id: str) -> None:
+        """ActionSlider: drag the knob from the left edge to the right edge."""
+        rect = self.el(test_id).rect
+        y = rect["y"] + rect["height"] // 2
+        self.driver.swipe(rect["x"] + 25, y, rect["x"] + rect["width"] - 8, y, 600)
+
+    def check_in(self) -> None:
+        self.slide(self.CHECK_IN_SLIDER)
+
+    def open_report(self) -> "ReportPage":
+        self.tap(self.NAV_REPORT)
+        return ReportPage(self.driver)
 
     def is_open(self, timeout: float = 30) -> bool:
         return self.is_shown(self.USER_NAME, timeout)
@@ -48,6 +78,10 @@ class HomePage(BasePage):
         self.tap(self.NAV_PROFILE)
         return ProfilePage(self.driver)
 
+    def open_apply_leave(self) -> "LeaveApplyPage":
+        self.tap(self.APPLY_LEAVE)
+        return LeaveApplyPage(self.driver)
+
 
 class ProfilePage(BasePage):
     NAME = "profile_name"
@@ -61,7 +95,82 @@ class ProfilePage(BasePage):
     def designation(self) -> str:
         return self.text_of(self.DESIGNATION)
 
+    def open_payslips(self) -> "PayslipsPage":
+        self.tap("profile_payslips")
+        return PayslipsPage(self.driver)
+
     def logout(self) -> LoginPage:
         self.tap(self.LOGOUT)
         self.tap(self.LOGOUT_CONFIRM)
         return LoginPage(self.driver)
+
+
+class ReportPage(BasePage):
+    MONTH_TITLE = "report_month_title"
+    SUMMARY = "report_summary"
+    ERROR = "report_error"
+
+    def month_title(self) -> str:
+        return self.text_of(self.MONTH_TITLE)
+
+    def wait_loaded(self, timeout: float = 20) -> str:
+        """'summary' when the month loaded, 'error' when the API refused."""
+        def done(_):
+            if self.driver.find_elements("id", self.SUMMARY):
+                return "summary"
+            if self.driver.find_elements("id", self.ERROR):
+                return "error"
+            return False
+        return self.wait(timeout).until(done)
+
+    # Corrections (APP-BE-02)
+    REG_IN = "regularize_clock_in"
+    REG_REASON = "regularize_reason"
+    REG_SUBMIT = "regularize_submit"
+
+    def regularize(self, date: str, clock_in: str, reason: str) -> None:
+        self.tap(f"report_regularize_{date}")
+        self.type(self.REG_IN, clock_in)
+        self.type(self.REG_REASON, reason)
+        self.tap(self.REG_SUBMIT)
+
+    def has_pending_request(self, date: str, timeout: float = 20) -> bool:
+        return self.is_shown(f"regularization_cancel_{date}", timeout)
+
+    def cancel_request(self, date: str) -> None:
+        self.tap(f"regularization_cancel_{date}")
+
+
+class PayslipsPage(BasePage):
+    EMPTY = "payslips_empty"
+    NET_PAY = "payslip_net_pay"
+
+    def first_item_or_empty(self, timeout: float = 20):
+        """The first payslip element, or the string 'empty'."""
+        def done(drv):
+            items = drv.find_elements(
+                "-android uiautomator", 'new UiSelector().resourceIdMatches("payslip_item_.*")')
+            if items:
+                return items[0]
+            if drv.find_elements("id", self.EMPTY):
+                return "empty"
+            return False
+        return self.wait(timeout).until(done)
+
+
+class LeaveApplyPage(BasePage):
+    TYPE = "leave_type"
+    START = "leave_start"
+    END = "leave_end"
+    REASON = "leave_reason"
+    SUBMIT = "leave_submit"
+    ERROR = "leave_form_error"
+
+    def fill(self, start: str, end: str, reason: str) -> None:
+        self.el(self.TYPE)  # types loaded
+        self.type(self.START, start)
+        self.type(self.END, end)
+        self.type(self.REASON, reason)
+
+    def submit(self) -> None:
+        self.tap(self.SUBMIT)
