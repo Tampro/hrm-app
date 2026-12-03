@@ -2,6 +2,7 @@ import 'package:action_slider/action_slider.dart';
 import 'package:attendance/core/device/location_service.dart';
 import 'package:attendance/features/approvals/presentation/approvals_page.dart';
 import 'package:attendance/features/overtime/presentation/overtime_page.dart';
+import 'package:attendance/features/ai_chat/presentation/ai_chat_page.dart';
 import 'package:attendance/core/ui/app_theme.dart';
 import 'package:attendance/core/ui/test_ids.dart';
 import 'package:attendance/features/attendance/data/attendance_models.dart';
@@ -132,6 +133,19 @@ class _HomePageState extends State<HomePage> {
                   ),
                 ),
               ),
+              if (Get.find<SessionController>().user.value?.can('AI_KNOWLEDGE_USE') ?? false)
+                TestId(
+                  TestIds.homeAi,
+                  child: Card(
+                    child: ListTile(
+                      leading: const Icon(Icons.smart_toy_outlined),
+                      title: Text(l.aiAssistant),
+                      subtitle: Text(l.aiSubtitle),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => Get.to(() => const AiChatPage()),
+                    ),
+                  ),
+                ),
               if (canApproveTeam(Get.find<SessionController>()))
                 TestId(
                   TestIds.homeApprovals,

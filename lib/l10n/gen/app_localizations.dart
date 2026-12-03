@@ -1425,6 +1425,120 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Đã cập nhật đơn nghỉ'**
   String get leaveUpdated;
+
+  /// No description provided for @aiAssistant.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trợ lý AI'**
+  String get aiAssistant;
+
+  /// No description provided for @aiSubtitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hỏi về quy định, quy trình, hướng dẫn nội bộ'**
+  String get aiSubtitle;
+
+  /// No description provided for @aiPrivacyNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không nhập thông tin cá nhân hay dữ liệu mật.'**
+  String get aiPrivacyNote;
+
+  /// No description provided for @aiAttachWarning.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tài liệu được gửi tới dịch vụ AI bên ngoài (OpenAI). Không đính kèm tài liệu chứa dữ liệu cá nhân hay mật.'**
+  String get aiAttachWarning;
+
+  /// No description provided for @aiAskHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhập câu hỏi…'**
+  String get aiAskHint;
+
+  /// No description provided for @aiAnswering.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang trả lời…'**
+  String get aiAnswering;
+
+  /// No description provided for @aiNewConversation.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cuộc trò chuyện mới'**
+  String get aiNewConversation;
+
+  /// No description provided for @aiStop.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dừng'**
+  String get aiStop;
+
+  /// No description provided for @aiSend.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gửi'**
+  String get aiSend;
+
+  /// No description provided for @aiRetry.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hỏi lại'**
+  String get aiRetry;
+
+  /// No description provided for @aiUnavailable.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trợ lý AI chưa sẵn sàng. Vui lòng thử lại sau.'**
+  String get aiUnavailable;
+
+  /// No description provided for @aiNoErpData.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trợ lý không đọc dữ liệu chấm công hay hồ sơ của bạn.'**
+  String get aiNoErpData;
+
+  /// No description provided for @aiSuggestion1.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quy trình xin nghỉ phép năm như thế nào?'**
+  String get aiSuggestion1;
+
+  /// No description provided for @aiSuggestion2.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quy định làm thêm giờ của công ty?'**
+  String get aiSuggestion2;
+
+  /// No description provided for @aiSuggestion3.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khi quên chấm công thì phải làm gì?'**
+  String get aiSuggestion3;
+
+  /// No description provided for @aiTooManyFiles.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tối đa 6 tệp cho một câu hỏi'**
+  String get aiTooManyFiles;
+
+  /// No description provided for @aiFileType.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ nhận ảnh png/jpg/webp và tài liệu xlsx/docx/sql/csv/json/md (không nhận PDF)'**
+  String get aiFileType;
+
+  /// No description provided for @aiFileSize.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ảnh tối đa 5 MB, tài liệu tối đa 25 MB'**
+  String get aiFileSize;
+
+  /// No description provided for @aiStopped.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã dừng'**
+  String get aiStopped;
 }
 
 class _AppLocalizationsDelegate

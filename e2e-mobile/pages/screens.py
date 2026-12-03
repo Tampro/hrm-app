@@ -279,3 +279,25 @@ class ApprovalsPage(BasePage):
         if comments:
             self.type("decision_comments", comments)
         self.tap("decision_confirm")
+
+
+class AiChatPage(BasePage):
+    INPUT = "ai_input"
+    SEND = "ai_send"
+    NOTE = "ai_privacy_note"
+
+    def ask(self, question: str) -> None:
+        self.type(self.INPUT, question)
+        self.tap(self.SEND)
+
+    def wait_reply(self, index: int, timeout: float = 180):
+        """'answer' or 'error' for the assistant bubble at [index]."""
+        def done(drv):
+            if drv.find_elements("id", f"ai_error_{index}"):
+                return "error"
+            if drv.find_elements("id", f"ai_message_{index}") and not drv.find_elements(
+                    "-android uiautomator", 'new UiSelector().descriptionContains("Answering")') and not drv.find_elements(
+                    "-android uiautomator", 'new UiSelector().descriptionContains("Đang trả lời")'):
+                return "answer"
+            return False
+        return self.wait(timeout).until(done)
