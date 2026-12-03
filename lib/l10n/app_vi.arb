@@ -1,6 +1,6 @@
 {
   "@@locale": "vi",
-  "appName": "HRM",
+  "appName": "T-ERP",
   "login": "Đăng nhập",
   "welcomeBack": "Chào mừng trở lại",
   "loginSubtitle": "Đăng nhập bằng tài khoản công ty cấp",
@@ -362,5 +362,9 @@
   "aiFileSize": "Ảnh tối đa 5 MB, tài liệu tối đa 25 MB",
   "aiStopped": "Đã dừng",
   "language": "Ngôn ngữ",
-  "languageSystem": "Theo ngôn ngữ của máy"
+  "languageSystem": "Theo ngôn ngữ của máy",
+  "aiConsentTitle": "Gửi câu hỏi cho dịch vụ AI bên ngoài?",
+  "aiConsentBody": "Câu hỏi và tệp bạn đính kèm sẽ được gửi tới dịch vụ AI bên thứ ba (OpenAI, qua Specom AI) để tạo câu trả lời. Trợ lý không đọc dữ liệu chấm công hay hồ sơ của bạn. Đừng nhập thông tin cá nhân hay dữ liệu mật.",
+  "aiConsentAccept": "Đồng ý",
+  "privacyPolicy": "Chính sách quyền riêng tư"
 }

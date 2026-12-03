@@ -285,10 +285,14 @@ class AiChatPage(BasePage):
     INPUT = "ai_input"
     SEND = "ai_send"
     NOTE = "ai_privacy_note"
+    CONSENT_ACCEPT = "ai_consent_accept"
 
     def ask(self, question: str) -> None:
         self.type(self.INPUT, question)
         self.tap(self.SEND)
+        # Asked once per install before the first question leaves the device.
+        if self.is_shown(self.CONSENT_ACCEPT, 3):
+            self.tap(self.CONSENT_ACCEPT)
 
     def wait_reply(self, index: int, timeout: float = 180):
         """'answer' or 'error' for the assistant bubble at [index]."""

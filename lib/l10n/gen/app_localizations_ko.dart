@@ -9,7 +9,7 @@ class AppLocalizationsKo extends AppLocalizations {
   AppLocalizationsKo([String locale = 'ko']) : super(locale);
 
   @override
-  String get appName => 'HRM';
+  String get appName => 'T-ERP';
 
   @override
   String get login => '로그인';
@@ -768,4 +768,17 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get languageSystem => '기기 언어 사용';
+
+  @override
+  String get aiConsentTitle => '외부 AI 서비스로 질문을 보낼까요?';
+
+  @override
+  String get aiConsentBody =>
+      '질문과 첨부 파일은 답변 생성을 위해 외부 AI 서비스(Specom AI를 통한 OpenAI)로 전송됩니다. 도우미는 근태나 프로필 데이터를 읽지 않습니다. 개인정보나 기밀 데이터를 입력하지 마세요.';
+
+  @override
+  String get aiConsentAccept => '동의';
+
+  @override
+  String get privacyPolicy => '개인정보 처리방침';
 }

@@ -118,6 +118,10 @@ class TestIds {
   static const aiAttach = 'ai_attach';
   static const aiNew = 'ai_new';
   static const aiPrivacyNote = 'ai_privacy_note';
+  static const aiConsentAccept = 'ai_consent_accept';
+  static const aiConsentCancel = 'ai_consent_cancel';
+  static const privacyPolicyLink = 'privacy_policy_link';
+  static const profilePrivacy = 'profile_privacy';
   static String aiMessage(int index) => 'ai_message_$index';
   static String aiError(int index) => 'ai_error_$index';
 

@@ -103,7 +103,7 @@ abstract class AppLocalizations {
   /// No description provided for @appName.
   ///
   /// In vi, this message translates to:
-  /// **'HRM'**
+  /// **'T-ERP'**
   String get appName;
 
   /// No description provided for @login.
@@ -1551,6 +1551,30 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Theo ngôn ngữ của máy'**
   String get languageSystem;
+
+  /// No description provided for @aiConsentTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gửi câu hỏi cho dịch vụ AI bên ngoài?'**
+  String get aiConsentTitle;
+
+  /// No description provided for @aiConsentBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Câu hỏi và tệp bạn đính kèm sẽ được gửi tới dịch vụ AI bên thứ ba (OpenAI, qua Specom AI) để tạo câu trả lời. Trợ lý không đọc dữ liệu chấm công hay hồ sơ của bạn. Đừng nhập thông tin cá nhân hay dữ liệu mật.'**
+  String get aiConsentBody;
+
+  /// No description provided for @aiConsentAccept.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đồng ý'**
+  String get aiConsentAccept;
+
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chính sách quyền riêng tư'**
+  String get privacyPolicy;
 }
 
 class _AppLocalizationsDelegate

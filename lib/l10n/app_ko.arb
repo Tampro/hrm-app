@@ -1,6 +1,6 @@
 {
   "@@locale": "ko",
-  "appName": "HRM",
+  "appName": "T-ERP",
   "login": "로그인",
   "welcomeBack": "다시 오신 것을 환영합니다",
   "loginSubtitle": "회사에서 발급한 계정으로 로그인하세요",
@@ -241,5 +241,9 @@
   "aiFileSize": "이미지 5MB, 문서 25MB 이하",
   "aiStopped": "중지됨",
   "language": "언어",
-  "languageSystem": "기기 언어 사용"
+  "languageSystem": "기기 언어 사용",
+  "aiConsentTitle": "외부 AI 서비스로 질문을 보낼까요?",
+  "aiConsentBody": "질문과 첨부 파일은 답변 생성을 위해 외부 AI 서비스(Specom AI를 통한 OpenAI)로 전송됩니다. 도우미는 근태나 프로필 데이터를 읽지 않습니다. 개인정보나 기밀 데이터를 입력하지 마세요.",
+  "aiConsentAccept": "동의",
+  "privacyPolicy": "개인정보 처리방침"
 }

@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appName": "HRM",
+  "appName": "T-ERP",
   "login": "Log in",
   "welcomeBack": "Welcome back",
   "loginSubtitle": "Log in with the account your company gave you",
@@ -241,5 +241,9 @@
   "aiFileSize": "Images up to 5 MB, documents up to 25 MB",
   "aiStopped": "Stopped",
   "language": "Language",
-  "languageSystem": "Same as the device"
+  "languageSystem": "Same as the device",
+  "aiConsentTitle": "Send questions to an external AI service?",
+  "aiConsentBody": "Your questions and attached files are sent to a third-party AI service (OpenAI, through Specom AI) to produce the answer. The assistant does not read your attendance or profile data. Do not enter personal information or confidential data.",
+  "aiConsentAccept": "Agree",
+  "privacyPolicy": "Privacy policy"
 }
