@@ -89,6 +89,25 @@ class TestIds {
   static const leaveAttach = 'leave_attach';
   static const leaveAttachmentName = 'leave_attachment_name';
 
+  static const homeOvertime = 'home_overtime';
+  static const homeApprovals = 'home_approvals';
+  static const profileApprovals = 'profile_approvals';
+  static const overtimeRegister = 'overtime_register';
+  static const overtimeRate = 'overtime_rate';
+  static const overtimeDate = 'overtime_date';
+  static const overtimeHours = 'overtime_hours';
+  static const overtimeReason = 'overtime_reason';
+  static const overtimeSubmit = 'overtime_submit';
+  static const overtimeError = 'overtime_error';
+  static String overtimeItem(String id) => 'overtime_item_$id';
+  static String overtimeCancel(String id) => 'overtime_cancel_$id';
+  static const approvalsLeaveTab = 'approvals_leave_tab';
+  static const approvalsOvertimeTab = 'approvals_overtime_tab';
+  static String approveButton(String id) => 'approve_$id';
+  static String rejectButton(String id) => 'reject_$id';
+  static const decisionComments = 'decision_comments';
+  static const decisionConfirm = 'decision_confirm';
+
   static const navHome = 'nav_home';
   static const navActivity = 'nav_activity';
   static const navReport = 'nav_report';

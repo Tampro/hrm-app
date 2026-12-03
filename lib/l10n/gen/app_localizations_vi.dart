@@ -402,7 +402,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get unpaidLeaveDays => 'Nghỉ không lương';
 
   @override
-  String get overtime => 'Làm thêm giờ';
+  String get overtime => 'Tăng ca';
 
   @override
   String get earnings => 'Các khoản thu nhập';
@@ -630,4 +630,71 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get tooManyRequests =>
       'Thao tác quá nhanh, vui lòng thử lại sau ít phút';
+
+  @override
+  String get myOvertime => 'Tăng ca của tôi';
+
+  @override
+  String get registerOvertime => 'Đăng ký tăng ca';
+
+  @override
+  String get overtimeRate => 'Hệ số';
+
+  @override
+  String get workDate => 'Ngày làm';
+
+  @override
+  String get plannedHours => 'Số giờ dự kiến';
+
+  @override
+  String get actualHours => 'Số giờ thực tế';
+
+  @override
+  String get confirmActualHours => 'Xác nhận giờ thực tế';
+
+  @override
+  String get hoursRange => 'Từ 0,25 đến 24 giờ';
+
+  @override
+  String hoursShort(String hours) {
+    return '$hours giờ';
+  }
+
+  @override
+  String get noOvertime => 'Chưa có đơn tăng ca';
+
+  @override
+  String get noOvertimeRates => 'Chưa có hệ số tăng ca nào. Liên hệ HR.';
+
+  @override
+  String get overtimeSent => 'Đã gửi đơn tăng ca, chờ quản lý duyệt';
+
+  @override
+  String get overtimeCancelled => 'Đã hủy đơn tăng ca';
+
+  @override
+  String get approvals => 'Duyệt đơn';
+
+  @override
+  String pendingForMe(String count) {
+    return 'Đơn chờ tôi duyệt: $count';
+  }
+
+  @override
+  String get noPendingApprovals => 'Không có đơn nào chờ duyệt';
+
+  @override
+  String get approve => 'Duyệt';
+
+  @override
+  String get reject => 'Từ chối';
+
+  @override
+  String get commentsOptional => 'Ghi chú (không bắt buộc)';
+
+  @override
+  String get approvedDone => 'Đã duyệt';
+
+  @override
+  String get rejectedDone => 'Đã từ chối';
 }

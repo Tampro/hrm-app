@@ -186,7 +186,7 @@
   "presentDays": "Ngày đi làm",
   "paidLeaveDays": "Nghỉ có lương",
   "unpaidLeaveDays": "Nghỉ không lương",
-  "overtime": "Làm thêm giờ",
+  "overtime": "Tăng ca",
   "earnings": "Các khoản thu nhập",
   "deductions": "Các khoản khấu trừ",
   "payDate": "Ngày trả lương",
@@ -301,5 +301,40 @@
   "fileTooLarge": "Tệp lớn hơn 5 MB",
   "fileTypeNotAllowed": "Chỉ nhận JPEG, PNG hoặc PDF",
   "uploading": "Đang tải lên…",
-  "tooManyRequests": "Thao tác quá nhanh, vui lòng thử lại sau ít phút"
+  "tooManyRequests": "Thao tác quá nhanh, vui lòng thử lại sau ít phút",
+  "myOvertime": "Tăng ca của tôi",
+  "registerOvertime": "Đăng ký tăng ca",
+  "overtimeRate": "Hệ số",
+  "workDate": "Ngày làm",
+  "plannedHours": "Số giờ dự kiến",
+  "actualHours": "Số giờ thực tế",
+  "confirmActualHours": "Xác nhận giờ thực tế",
+  "hoursRange": "Từ 0,25 đến 24 giờ",
+  "hoursShort": "{hours} giờ",
+  "@hoursShort": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "noOvertime": "Chưa có đơn tăng ca",
+  "noOvertimeRates": "Chưa có hệ số tăng ca nào. Liên hệ HR.",
+  "overtimeSent": "Đã gửi đơn tăng ca, chờ quản lý duyệt",
+  "overtimeCancelled": "Đã hủy đơn tăng ca",
+  "approvals": "Duyệt đơn",
+  "pendingForMe": "Đơn chờ tôi duyệt: {count}",
+  "@pendingForMe": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "noPendingApprovals": "Không có đơn nào chờ duyệt",
+  "approve": "Duyệt",
+  "reject": "Từ chối",
+  "commentsOptional": "Ghi chú (không bắt buộc)",
+  "approvedDone": "Đã duyệt",
+  "rejectedDone": "Đã từ chối"
 }

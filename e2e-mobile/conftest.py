@@ -82,6 +82,10 @@ def _options(no_reset: bool) -> UiAutomator2Options:
         "appium:disableIdLocatorAutocompletion": True,
         # A busy emulator can take >20 s (default) to answer `dumpsys window`.
         "appium:adbExecTimeout": 60000,
+        # Cold or busy emulators (Docker stack on the same machine) need more time.
+        "appium:uiautomator2ServerInstallTimeout": 120000,
+        "appium:uiautomator2ServerLaunchTimeout": 120000,
+        "appium:androidInstallTimeout": 180000,
         # Location for clock-in GPS (APP-BE-06): no runtime permission dialog.
         "appium:autoGrantPermissions": True,
     }
@@ -139,9 +143,27 @@ def _call(method, path, body=None, token=None):
 
 
 @pytest.fixture(scope="session")
+def manager_credentials():
+    user = os.environ.get("APP_MANAGER_USER")
+    password = os.environ.get("APP_MANAGER_PASSWORD")
+    if not user or not password:
+        pytest.skip("APP_MANAGER_USER / APP_MANAGER_PASSWORD are not set (manager of the test employee)")
+    return user, password
+
+
+@pytest.fixture(scope="session")
+def manager_api(manager_credentials):
+    return _make_api(manager_credentials)
+
+
+@pytest.fixture(scope="session")
 def api(credentials):
-    """Direct gateway access as the test user, for preconditions and cleanup
-    only (the behaviour under test always goes through the UI)."""
+    return _make_api(credentials)
+
+
+def _make_api(credentials):
+    """Direct gateway access as a user, for preconditions and cleanup only
+    (the behaviour under test always goes through the UI)."""
     status, body = _call("POST", "/auth/login", {"username": credentials[0], "password": credentials[1]})
     assert status == 200, body
     token = body["data"]["accessToken"]
@@ -155,6 +177,9 @@ def api(credentials):
 
         def put(self, path, body):
             return _call("PUT", path, body, token=token)
+
+        def post(self, path, body):
+            return _call("POST", path, body, token=token)
 
         def require(self, path, what):
             """Skip when the backend does not serve the path yet (not deployed / permission not seeded)."""
