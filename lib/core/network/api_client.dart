@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
+import 'package:uuid/uuid.dart';
 
 import '../storage/token_storage.dart';
 import 'api_exception.dart';
@@ -111,8 +112,50 @@ class ApiClient {
   Future<T> get<T>(String path, {Map<String, dynamic>? query}) =>
       _send(() => dio.get(path, queryParameters: query));
 
-  Future<T> post<T>(String path, {Object? body, Map<String, dynamic>? headers}) =>
-      _send(() => dio.post(path, data: body, options: Options(headers: headers)));
+  /// POST. Self-service creates (`/…/me/…`, APP-BE-16) carry an
+  /// `Idempotency-Key`: on a network failure the call is sent again with the
+  /// SAME key, and on 409 COMMON_008 (first try still running) it waits and
+  /// retries, so a flaky network never creates a second record.
+  Future<T> post<T>(String path, {Object? body, Map<String, dynamic>? headers}) {
+    if (!isSelfService(path)) {
+      return _send(() => dio.post(path, data: body, options: Options(headers: headers)));
+    }
+    final key = newIdempotencyKey();
+    return _withRetry(() => _send(() => dio.post(path,
+        data: body, options: Options(headers: {...?headers, 'Idempotency-Key': key}))));
+  }
+
+  /// Paths under a `me` segment, e.g. `/attendance/me/clock-in`, `/media/me/files`.
+  static bool isSelfService(String path) => path.split('/').contains('me');
+
+  /// Overridable in tests.
+  String Function() newIdempotencyKey = () => const Uuid().v4();
+
+  /// Delays between attempts; overridable in tests.
+  List<Duration> retryDelays = const [Duration(seconds: 1), Duration(seconds: 2)];
+
+  Future<T> _withRetry<T>(Future<T> Function() call) async {
+    for (var attempt = 0;; attempt++) {
+      try {
+        return await call();
+      } on ApiException catch (e) {
+        final retriable = e.isNetwork || e.code == inProgressCode;
+        if (!retriable || attempt >= retryDelays.length) rethrow;
+        await Future<void>.delayed(retryDelays[attempt]);
+      }
+    }
+  }
+
+  /// 409: a request with the same Idempotency-Key is still being processed.
+  static const inProgressCode = 'COMMON_008';
+
+  /// multipart/form-data upload (e.g. `/media/me/files`, part `file`).
+  Future<T> upload<T>(String path, {required List<int> bytes, required String fileName, String field = 'file'}) {
+    final key = newIdempotencyKey();
+    return _withRetry(() => _send(() => dio.post(path,
+        data: FormData.fromMap({field: MultipartFile.fromBytes(bytes, filename: fileName)}),
+        options: Options(headers: {'Idempotency-Key': key}, contentType: 'multipart/form-data'))));
+  }
 
   Future<T> put<T>(String path, {Object? body}) =>
       _send(() => dio.put(path, data: body));

@@ -41,3 +41,15 @@ def test_report_opens_on_the_current_month(home):
     assert re.search(r"\d+", report.month_title())
     # /attendance/me/records (APP-BE-03) is deployed: the month must load.
     assert state == "summary"
+
+
+def test_break_start_and_end(home, api):
+    _, today = api.get("/attendance/me/today")
+    record = today["data"]["record"]
+    if not record or not record["clockIn"] or record["clockOut"]:
+        pytest.skip("break needs an open clock-in today (the test employee is not clocked in, or already out)")
+    on_break = record.get("breakStart") is not None
+    home.toggle_break()
+    home.wait().until(lambda _: (api.get("/attendance/me/today")[1]["data"]["record"].get("breakStart") is not None) != on_break)
+    home.toggle_break()  # back to the original state
+    home.wait().until(lambda _: (api.get("/attendance/me/today")[1]["data"]["record"].get("breakStart") is not None) == on_break)

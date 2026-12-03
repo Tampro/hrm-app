@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 
+import '../../core/device/location_service.dart';
 import '../../core/network/api_exception.dart';
 import '../leave/data/leave_models.dart';
 import '../leave/data/leave_repository.dart';
@@ -13,12 +14,16 @@ import 'data/attendance_repository.dart';
 /// Home tab: today's attendance (clock in/out) and my leave balances.
 /// Created by the Home page and deleted with it (no data kept across users).
 class HomeController extends GetxController {
-  HomeController(this._attendance, this._leave, [this._notifications, this._holidays]);
+  HomeController(this._attendance, this._leave, [this._notifications, this._holidays, this._location]);
 
   final AttendanceRepository _attendance;
   final LeaveRepository _leave;
   final NotificationRepository? _notifications;
   final HolidayRepository? _holidays;
+  final LocationService? _location;
+
+  /// True while a break start/end is being sent.
+  final breaking = false.obs;
 
   /// The next holiday within 12 months (secondary: null on error).
   final nextHoliday = Rxn<Holiday>();
@@ -85,15 +90,17 @@ class HomeController extends GetxController {
   }
 
   /// Returns true when the server accepted the punch.
-  Future<bool> clockIn() => _clock(() => _attendance.clockIn());
+  /// The position is attached when available (GPS); otherwise MANUAL.
+  Future<bool> clockIn() => _clock((loc) => _attendance.clockIn(location: loc));
 
-  Future<bool> clockOut() => _clock(() => _attendance.clockOut());
+  Future<bool> clockOut() => _clock((loc) => _attendance.clockOut(location: loc));
 
-  Future<bool> _clock(Future<AttendanceRecord> Function() call) async {
+  Future<bool> _clock(Future<AttendanceRecord> Function(ClockLocation?) call) async {
     if (clocking.value) return false;
     clocking.value = true;
     try {
-      await call();
+      final location = await _location?.current();
+      await call(location);
       // Re-read: canClockIn/canClockOut and the record come from the server.
       today.value = await _attendance.today();
       return true;
@@ -102,6 +109,23 @@ class HomeController extends GetxController {
       return false;
     } finally {
       clocking.value = false;
+    }
+  }
+
+  /// Start or end the break depending on the current record (APP-BE-07).
+  Future<bool> toggleBreak() async {
+    final record = today.value?.record;
+    if (breaking.value || record == null || !record.isOpen) return false;
+    breaking.value = true;
+    try {
+      record.onBreak ? await _attendance.breakEnd() : await _attendance.breakStart();
+      today.value = await _attendance.today();
+      return true;
+    } on ApiException catch (e) {
+      showMessage?.call(e.message);
+      return false;
+    } finally {
+      breaking.value = false;
     }
   }
 }

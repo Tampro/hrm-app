@@ -49,6 +49,8 @@ def device_without_autofill():
     def shell(*args):
         return subprocess.run([adb, *serial, "shell", *args], capture_output=True, text=True).stdout.strip()
 
+    # A fixed GPS position for clock-in/out (HCMC); emulator only.
+    subprocess.run([adb, *serial, "emu", "geo", "fix", "106.7009", "10.7769"], capture_output=True)
     before = shell("settings", "get", "secure", "autofill_service")
     shell("settings", "put", "secure", "autofill_service", "null")
     yield
@@ -80,6 +82,8 @@ def _options(no_reset: bool) -> UiAutomator2Options:
         "appium:disableIdLocatorAutocompletion": True,
         # A busy emulator can take >20 s (default) to answer `dumpsys window`.
         "appium:adbExecTimeout": 60000,
+        # Location for clock-in GPS (APP-BE-06): no runtime permission dialog.
+        "appium:autoGrantPermissions": True,
     }
     if os.environ.get("APP_INSTALL", "1") == "1" and pathlib.Path(apk).exists():
         caps["appium:app"] = apk

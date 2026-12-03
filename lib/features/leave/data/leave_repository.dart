@@ -35,6 +35,7 @@ class LeaveRepository {
     required String startDate,
     required String endDate,
     required String reason,
+    String? attachmentFileId,
   }) async =>
       LeaveApplication.fromJson(await _api.post<Map<String, dynamic>>(
           '/attendance/me/leave/applications',
@@ -43,6 +44,7 @@ class LeaveRepository {
             'startDate': startDate,
             'endDate': endDate,
             'reason': reason,
+            if (attachmentFileId != null) 'attachmentFileId': int.parse(attachmentFileId),
           }));
 
   /// Only while PENDING; releases the held days.

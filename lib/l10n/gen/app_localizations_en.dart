@@ -589,4 +589,45 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get onboarding3Body =>
       'See your payslips, documents and company news anytime.';
+
+  @override
+  String get breakTime => 'Break';
+
+  @override
+  String get startBreak => 'Start break';
+
+  @override
+  String get endBreak => 'End break';
+
+  @override
+  String onBreakSince(String time) {
+    return 'On break since $time';
+  }
+
+  @override
+  String breakTotal(String hours) {
+    return '$hours h of break';
+  }
+
+  @override
+  String get attachment => 'Attachment';
+
+  @override
+  String get addAttachment => 'Attach image/PDF (≤ 5 MB)';
+
+  @override
+  String get removeAttachment => 'Remove file';
+
+  @override
+  String get fileTooLarge => 'The file is larger than 5 MB';
+
+  @override
+  String get fileTypeNotAllowed => 'Only JPEG, PNG or PDF';
+
+  @override
+  String get uploading => 'Uploading…';
+
+  @override
+  String get tooManyRequests =>
+      'Too many attempts, please try again in a few minutes';
 }

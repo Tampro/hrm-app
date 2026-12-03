@@ -11,15 +11,33 @@ class AttendanceRepository {
   Future<TodayAttendance> today() async => TodayAttendance.fromJson(
       await _api.get<Map<String, dynamic>>('/attendance/me/today'));
 
-  /// Once per day, at the company's current time.
-  /// APP-BE-06 (GPS/QR, Idempotency-Key) is not available yet: notes only.
-  Future<AttendanceRecord> clockIn({String? notes}) async => AttendanceRecord.fromJson(
-      await _api.post<Map<String, dynamic>>('/attendance/me/clock-in',
-          body: {if (notes != null) 'notes': notes}));
+  /// Once per day, at the company's current time. With a [location] the
+  /// punch is recorded as GPS, otherwise MANUAL (APP-BE-06).
+  Future<AttendanceRecord> clockIn({String? notes, ClockLocation? location}) async =>
+      AttendanceRecord.fromJson(await _api.post<Map<String, dynamic>>('/attendance/me/clock-in',
+          body: clockBody(notes: notes, location: location)));
 
-  Future<AttendanceRecord> clockOut({String? notes}) async => AttendanceRecord.fromJson(
-      await _api.post<Map<String, dynamic>>('/attendance/me/clock-out',
-          body: {if (notes != null) 'notes': notes}));
+  Future<AttendanceRecord> clockOut({String? notes, ClockLocation? location}) async =>
+      AttendanceRecord.fromJson(await _api.post<Map<String, dynamic>>('/attendance/me/clock-out',
+          body: clockBody(notes: notes, location: location)));
+
+  static Map<String, dynamic> clockBody({String? notes, ClockLocation? location}) => {
+        if (notes != null) 'notes': notes,
+        'method': location == null ? 'MANUAL' : 'GPS',
+        if (location != null) ...{
+          'latitude': location.latitude,
+          'longitude': location.longitude,
+          if (location.accuracyM != null) 'accuracyM': location.accuracyM,
+        },
+      };
+
+  /// Needs an open clock-in (ATT_056); one break at a time (ATT_066).
+  Future<AttendanceRecord> breakStart() async =>
+      AttendanceRecord.fromJson(await _api.post<Map<String, dynamic>>('/attendance/me/break-start'));
+
+  /// ATT_067 when no break is open.
+  Future<AttendanceRecord> breakEnd() async =>
+      AttendanceRecord.fromJson(await _api.post<Map<String, dynamic>>('/attendance/me/break-end'));
 
   /// [month] is `YYYY-MM`; null = the current month (APP-BE-03).
   Future<MyMonth> myMonth({String? month}) async => MyMonth.fromJson(

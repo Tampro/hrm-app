@@ -182,5 +182,17 @@
   "onboarding2Title": "휴가·정정 요청을 간편하게",
   "onboarding2Body": "휴가와 근태 정정을 신청하고 승인 상태를 확인하세요.",
   "onboarding3Title": "급여 명세서와 서류",
-  "onboarding3Body": "급여 명세서, 서류, 회사 소식을 언제든 확인하세요."
+  "onboarding3Body": "급여 명세서, 서류, 회사 소식을 언제든 확인하세요.",
+  "breakTime": "휴게",
+  "startBreak": "휴게 시작",
+  "endBreak": "휴게 종료",
+  "onBreakSince": "{time}부터 휴게 중",
+  "breakTotal": "휴게 {hours}시간",
+  "attachment": "첨부 파일",
+  "addAttachment": "이미지/PDF 첨부 (5MB 이하)",
+  "removeAttachment": "파일 제거",
+  "fileTooLarge": "파일이 5MB를 초과합니다",
+  "fileTypeNotAllowed": "JPEG, PNG, PDF만 가능합니다",
+  "uploading": "업로드 중…",
+  "tooManyRequests": "요청이 너무 많습니다. 잠시 후 다시 시도하세요"
 }

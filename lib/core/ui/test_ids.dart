@@ -84,6 +84,11 @@ class TestIds {
   static const contactError = 'contact_error';
   static const profileEdit = 'profile_edit';
 
+  static const homeBreak = 'home_break';
+  static const homeBreakButton = 'home_break_button';
+  static const leaveAttach = 'leave_attach';
+  static const leaveAttachmentName = 'leave_attachment_name';
+
   static const navHome = 'nav_home';
   static const navActivity = 'nav_activity';
   static const navReport = 'nav_report';
