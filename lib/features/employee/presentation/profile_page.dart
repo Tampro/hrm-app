@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 
+import '../../../core/config/env.dart';
+import '../../../core/ui/open_link.dart';
 import '../../../core/ui/test_ids.dart';
 import '../../../core/ui/app_theme.dart';
 import '../../../l10n/gen/app_localizations.dart';
@@ -65,6 +67,16 @@ class ProfilePage extends StatelessWidget {
             item(TestIds.profileApprovals, l.approvals, Icons.fact_check, () => const ApprovalsPage()),
           item(TestIds.profileChangePassword, l.changePassword, Icons.lock, () => const ChangePasswordPage()),
           item(TestIds.profileLanguage, l.language, Icons.language, () => const LanguagePage()),
+          if (Env.privacyPolicyUrl.isNotEmpty)
+            TestId(
+              TestIds.profilePrivacy,
+              child: ListTile(
+                leading: const Icon(Icons.privacy_tip_outlined, color: AppColors.accent),
+                title: Text(l.privacyPolicy, style: const TextStyle(fontWeight: FontWeight.bold)),
+                trailing: const Icon(Icons.open_in_new, color: Colors.grey),
+                onTap: () => openLink(Env.privacyPolicyUrl),
+              ),
+            ),
         ],
       ),
     );

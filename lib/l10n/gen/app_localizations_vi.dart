@@ -9,7 +9,7 @@ class AppLocalizationsVi extends AppLocalizations {
   AppLocalizationsVi([String locale = 'vi']) : super(locale);
 
   @override
-  String get appName => 'HRM';
+  String get appName => 'T-ERP';
 
   @override
   String get login => 'Đăng nhập';
@@ -778,4 +778,17 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get languageSystem => 'Theo ngôn ngữ của máy';
+
+  @override
+  String get aiConsentTitle => 'Gửi câu hỏi cho dịch vụ AI bên ngoài?';
+
+  @override
+  String get aiConsentBody =>
+      'Câu hỏi và tệp bạn đính kèm sẽ được gửi tới dịch vụ AI bên thứ ba (OpenAI, qua Specom AI) để tạo câu trả lời. Trợ lý không đọc dữ liệu chấm công hay hồ sơ của bạn. Đừng nhập thông tin cá nhân hay dữ liệu mật.';
+
+  @override
+  String get aiConsentAccept => 'Đồng ý';
+
+  @override
+  String get privacyPolicy => 'Chính sách quyền riêng tư';
 }

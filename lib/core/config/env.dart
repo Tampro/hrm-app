@@ -10,6 +10,10 @@ class Env {
 
   static const String _apiBaseUrl = String.fromEnvironment('API_BASE_URL');
 
+  /// Public privacy policy page (required by both stores). Empty = the
+  /// Profile link and the AI consent link are hidden.
+  static const String privacyPolicyUrl = String.fromEnvironment('PRIVACY_POLICY_URL');
+
   /// Base URL of the ERP gateway, including `/api/v1`.
   ///
   /// Without `API_BASE_URL`, the local gateway is used: the Android emulator

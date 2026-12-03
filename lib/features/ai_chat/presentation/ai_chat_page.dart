@@ -3,6 +3,9 @@ import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/config/env.dart';
+import '../../../core/ui/open_link.dart';
+import '../ai_consent.dart';
 import '../../../core/ui/app_theme.dart';
 import '../../../core/ui/test_ids.dart';
 import '../../../l10n/gen/app_localizations.dart';
@@ -49,13 +52,50 @@ class _AiChatPageState extends State<AiChatPage> {
     final question = text ?? _input.text;
     final files = List<AiAttachment>.of(_files);
     if (question.trim().isEmpty && files.isEmpty) return;
+    if (!await _consent(AppLocalizations.of(context))) return;
     _input.clear();
     setState(_files.clear);
     await c.ask(question, files: files);
     _toBottom();
   }
 
+  /// Asked once, before anything leaves the device for the third-party AI.
+  Future<bool> _consent(AppLocalizations l) async {
+    final consent = Get.find<AiConsent>();
+    if (await consent.given) return true;
+    if (!mounted) return false;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        icon: const Icon(Icons.privacy_tip_outlined),
+        title: Text(l.aiConsentTitle),
+        content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(l.aiConsentBody),
+          if (Env.privacyPolicyUrl.isNotEmpty)
+            TestId(
+              TestIds.privacyPolicyLink,
+              child: TextButton(
+                style: TextButton.styleFrom(padding: EdgeInsets.zero),
+                onPressed: () => openLink(Env.privacyPolicyUrl),
+                child: Text(l.privacyPolicy),
+              ),
+            ),
+        ]),
+        actions: [
+          TestId(TestIds.aiConsentCancel,
+              child: TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.cancel))),
+          TestId(TestIds.aiConsentAccept,
+              child: FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.aiConsentAccept))),
+        ],
+      ),
+    );
+    if (ok != true) return false;
+    await consent.grant();
+    return true;
+  }
+
   Future<void> _attach(AppLocalizations l) async {
+    if (!await _consent(l) || !mounted) return;
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(

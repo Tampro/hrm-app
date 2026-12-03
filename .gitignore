@@ -53,3 +53,4 @@ __pycache__/
 
 # Firebase client config (per environment; kept out of git)
 android/app/google-services.json
+ios/Runner/GoogleService-Info.plist

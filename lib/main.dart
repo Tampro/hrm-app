@@ -9,6 +9,7 @@ import 'core/network/api_client.dart';
 import 'core/storage/token_storage.dart';
 import 'core/ui/app_theme.dart';
 import 'features/ai_chat/ai_chat_controller.dart';
+import 'features/ai_chat/ai_consent.dart';
 import 'features/ai_chat/data/ai_chat_repository.dart';
 import 'features/approvals/data/team_leave_repository.dart';
 import 'features/approvals/data/team_regularization_repository.dart';
@@ -55,6 +56,7 @@ void registerDependencies({
   ApiClient? api,
   bool push = false,
   LocaleStore? localeStore,
+  AiConsent? aiConsent,
 }) {
   final client = api ??
       ApiClient(
@@ -93,6 +95,7 @@ void registerDependencies({
     client.languageCode = code;
     if (Get.isRegistered<SessionController>()) Get.find<SessionController>().languageChanged(code);
   };
+  Get.put(aiConsent ?? AiConsent(), permanent: true);
   Get.put(AiChatController(AiChatRepository(client), Get.find<SessionController>()), permanent: true);
 }
 

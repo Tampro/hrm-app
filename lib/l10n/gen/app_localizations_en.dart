@@ -9,7 +9,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appName => 'HRM';
+  String get appName => 'T-ERP';
 
   @override
   String get login => 'Log in';
@@ -781,4 +781,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get languageSystem => 'Same as the device';
+
+  @override
+  String get aiConsentTitle => 'Send questions to an external AI service?';
+
+  @override
+  String get aiConsentBody =>
+      'Your questions and attached files are sent to a third-party AI service (OpenAI, through Specom AI) to produce the answer. The assistant does not read your attendance or profile data. Do not enter personal information or confidential data.';
+
+  @override
+  String get aiConsentAccept => 'Agree';
+
+  @override
+  String get privacyPolicy => 'Privacy policy';
 }

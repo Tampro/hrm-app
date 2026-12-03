@@ -6,6 +6,10 @@ import 'package:attendance/core/network/api_client.dart';
 import 'package:attendance/core/network/api_exception.dart';
 import 'package:attendance/core/storage/token_storage.dart';
 import 'package:attendance/features/ai_chat/ai_chat_controller.dart';
+import 'package:attendance/features/ai_chat/ai_consent.dart';
+import 'package:attendance/features/ai_chat/presentation/ai_chat_page.dart';
+import 'package:attendance/l10n/gen/app_localizations.dart';
+import 'package:material_ui/material_ui.dart' hide Gradient;
 import 'package:attendance/features/ai_chat/data/ai_chat_models.dart';
 import 'package:attendance/features/ai_chat/data/ai_chat_repository.dart';
 import 'package:attendance/features/auth/data/auth_models.dart';
@@ -162,5 +166,39 @@ void main() {
     s.user.value = null;
     await Future<void>.delayed(Duration.zero);
     expect(c.messages, isEmpty);
+  });
+
+  testWidgets('nothing is sent before the user agrees to the third-party AI; asked only once', (tester) async {
+    Get.reset();
+    final repo = _FakeRepo([const AiChatToken('ok')]);
+    Get.put(AiChatController(repo, _session()));
+    Get.put(AiConsent.memory());
+    await tester.pumpWidget(const MaterialApp(
+      locale: Locale('en'),
+      localizationsDelegates: [AppLocalizations.delegate, ...GlobalMaterialLocalizations.delegates],
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: AiChatPage(),
+    ));
+    Future<void> ask(String q) async {
+      await tester.enterText(find.byType(TextField), q);
+      await tester.tap(find.byTooltip('Send'));
+      await tester.pumpAndSettle();
+    }
+
+    await ask('first');
+    expect(find.text('Send questions to an external AI service?'), findsOneWidget);
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+    expect(repo.asked, isEmpty, reason: 'declined: nothing leaves the device');
+
+    await ask('second');
+    await tester.tap(find.text('Agree'));
+    await tester.pumpAndSettle();
+    expect(repo.asked.single.$1, 'second');
+
+    await ask('third');
+    expect(find.text('Send questions to an external AI service?'), findsNothing);
+    expect(repo.asked.length, 2);
+    Get.reset();
   });
 }

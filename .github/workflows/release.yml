@@ -1,0 +1,136 @@
+name: Release builds
+
+# No Mac on the team: iOS is built here on GitHub's macOS runners.
+# - Pull requests and main: an unsigned iOS build, so Info.plist / Podfile /
+#   plugin problems show up without a Mac.
+# - Tag v* (or manual run): a signed Android App Bundle and an iOS archive
+#   uploaded to TestFlight. Needs the secrets listed in
+#   docs/core/analysis/app/02-KeHoachPhatHanhStore.md (appendix A and C);
+#   a platform whose secrets are missing is skipped.
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: 3.50.1
+
+jobs:
+  ios-unsigned:
+    if: ${{ !startsWith(github.ref, 'refs/tags/') }}
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: flutter pub get && flutter gen-l10n
+      - name: Build iOS (no code signing)
+        run: flutter build ios --release --no-codesign --dart-define-from-file=env/prod.json
+
+  android-release:
+    if: ${{ startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Signing secrets present?
+        id: has
+        run: echo "ok=$([ -n "$KEYSTORE" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-java@v4
+        if: steps.has.outputs.ok == 'true'
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: subosito/flutter-action@v2
+        if: steps.has.outputs.ok == 'true'
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - name: Keystore and Firebase config
+        if: steps.has.outputs.ok == 'true'
+        env:
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          GOOGLE_SERVICES: ${{ secrets.GOOGLE_SERVICES_JSON_BASE64 }}
+        run: |
+          echo "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          printf 'storeFile=%s\nstorePassword=%s\nkeyAlias=upload\nkeyPassword=%s\n' \
+            "$RUNNER_TEMP/upload.jks" "$KEY_PASSWORD" "$KEY_PASSWORD" > android/key.properties
+          if [ -n "$GOOGLE_SERVICES" ]; then echo "$GOOGLE_SERVICES" | base64 -d > android/app/google-services.json; fi
+      - name: Build App Bundle
+        if: steps.has.outputs.ok == 'true'
+        run: |
+          flutter pub get && flutter gen-l10n
+          flutter build appbundle --release --obfuscate --split-debug-info=build/symbols \
+            --build-number=${{ github.run_number }} --dart-define-from-file=env/prod.json
+      - uses: actions/upload-artifact@v4
+        if: steps.has.outputs.ok == 'true'
+        with:
+          name: android-release
+          path: |
+            build/app/outputs/bundle/release/app-release.aab
+            build/symbols
+      - name: Skipped
+        if: steps.has.outputs.ok != 'true'
+        run: echo "::warning::ANDROID_KEYSTORE_BASE64 is not set; Android release skipped"
+
+  ios-release:
+    if: ${{ startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch' }}
+    runs-on: macos-latest
+    timeout-minutes: 60
+    env:
+      ASC_KEY: ${{ secrets.ASC_KEY_P8_BASE64 }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apple secrets present?
+        id: has
+        run: echo "ok=$([ -n "$ASC_KEY" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+      - uses: subosito/flutter-action@v2
+        if: steps.has.outputs.ok == 'true'
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - name: App Store Connect key and Firebase config
+        if: steps.has.outputs.ok == 'true'
+        env:
+          GOOGLE_SERVICE_INFO: ${{ secrets.GOOGLE_SERVICE_INFO_PLIST_BASE64 }}
+        run: |
+          echo "$ASC_KEY" | base64 -d > "$RUNNER_TEMP/asc.p8"
+          if [ -n "$GOOGLE_SERVICE_INFO" ]; then echo "$GOOGLE_SERVICE_INFO" | base64 -d > ios/Runner/GoogleService-Info.plist; fi
+      - name: Build, archive and upload to TestFlight
+        if: steps.has.outputs.ok == 'true'
+        env:
+          TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          flutter pub get && flutter gen-l10n
+          flutter build ios --release --no-codesign --obfuscate --split-debug-info=build/symbols \
+            --build-number=${{ github.run_number }} --dart-define-from-file=env/prod.json
+          AUTH="-allowProvisioningUpdates -authenticationKeyPath $RUNNER_TEMP/asc.p8 -authenticationKeyID $KEY_ID -authenticationKeyIssuerID $ISSUER_ID"
+          xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Release \
+            -archivePath build/Runner.xcarchive archive $AUTH \
+            DEVELOPMENT_TEAM="$TEAM_ID" CODE_SIGN_STYLE=Automatic
+          xcodebuild -exportArchive -archivePath build/Runner.xcarchive \
+            -exportOptionsPlist ios/ExportOptions.plist -exportPath build/ipa $AUTH
+      - uses: actions/upload-artifact@v4
+        if: steps.has.outputs.ok == 'true'
+        with:
+          name: ios-symbols
+          path: build/symbols
+      - name: Skipped
+        if: steps.has.outputs.ok != 'true'
+        run: echo "::warning::ASC_KEY_P8_BASE64 is not set; iOS release skipped"
