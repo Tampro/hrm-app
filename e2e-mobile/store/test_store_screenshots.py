@@ -50,9 +50,19 @@ def clean_status_bar():
     demo("-e", "command", "exit")
 
 
+@pytest.fixture(scope="module")
+def store_credentials():
+    """The clean demo employee made by seed_demo.py (STORE_DEMO_* in .env)."""
+    import os
+    user, password = os.environ.get("STORE_DEMO_USER"), os.environ.get("STORE_DEMO_PASSWORD")
+    if not user or not password:
+        pytest.skip("STORE_DEMO_USER / STORE_DEMO_PASSWORD not set: run store/seed_demo.py first")
+    return user, password
+
+
 @pytest.mark.parametrize("lang", ["vi", "en", "ko"])
-def test_store_screenshots(driver, credentials, lang):
-    OnboardingPage(driver).go_to_login().login(*credentials)
+def test_store_screenshots(driver, store_credentials, lang):
+    OnboardingPage(driver).go_to_login().login(*store_credentials)
     home = HomePage(driver)
     assert home.is_open(60)
 
@@ -68,6 +78,8 @@ def test_store_screenshots(driver, credentials, lang):
 
     home.tap(NAV_REPORT)
     _settle(home, "report_summary")
+    home.tap("report_prev_month")  # last full month reads better than a few days
+    _settle(home, "report_summary")
     _shot(driver, lang, "02_attendance")
 
     home.tap(NAV_ACTIVITY)
@@ -76,8 +88,9 @@ def test_store_screenshots(driver, credentials, lang):
 
     home.tap(NAV_HOME)
     home.tap("home_bell")
-    _settle(home, "tab_notifications")
-    _shot(driver, lang, "04_notifications")
+    home.tap("tab_news")  # company news; the demo inbox has no notifications
+    _settle(home, "tab_news")
+    _shot(driver, lang, "04_news")
     driver.back()
 
     home.tap("home_ai")
@@ -85,16 +98,8 @@ def test_store_screenshots(driver, credentials, lang):
     _shot(driver, lang, "05_ai_assistant")
     driver.back()
 
-    profile = home.open_profile()
-    payslips = profile.open_payslips()
-    first = payslips.first_item_or_empty()
-    if first != "empty":
-        first.click()
-        _settle(home, payslips.NET_PAY)
-        _shot(driver, lang, "06_payslip")
-        driver.back()
-    driver.back()
+    # No payslip shot: the payslip screens set FLAG_SECURE, so captures are black.
 
     home.tap(NAV_PROFILE)
     _settle(home, "profile_name")
-    _shot(driver, lang, "07_profile")
+    _shot(driver, lang, "06_profile")
