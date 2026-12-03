@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 
 import '../../../core/ui/test_ids.dart';
@@ -66,8 +66,9 @@ class ProfilePage extends StatelessWidget {
   }
 
   void _confirmLogout(BuildContext context, AppLocalizations l, SessionController session) {
-    Get.bottomSheet(
-      Material(
+    showModalBottomSheet<void>(
+      context: context,
+      builder: (_) => Material(
         borderRadius: const BorderRadius.vertical(top: Radius.circular(25)),
         child: SafeArea(
           child: Padding(
@@ -94,7 +95,7 @@ class ProfilePage extends StatelessWidget {
                   TestIds.logoutCancel,
                   child: OutlinedButton(
                     style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(50)),
-                    onPressed: Get.back,
+                    onPressed: () => Navigator.of(context).pop(),
                     child: Text(l.cancel),
                   ),
                 ),

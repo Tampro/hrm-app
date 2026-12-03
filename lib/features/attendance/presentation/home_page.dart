@@ -13,7 +13,7 @@ import 'package:attendance/features/leave/data/leave_repository.dart';
 import 'package:attendance/features/leave/presentation/leave_apply_page.dart';
 import 'package:attendance/l10n/gen/app_localizations.dart';
 import 'package:attendance/features/notifications/presentation/notifications_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 
 /// Home tab: who I am, today's shift, clock in/out, leave balances.
