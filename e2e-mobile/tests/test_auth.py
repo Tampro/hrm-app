@@ -8,7 +8,7 @@ import os
 from pages.screens import HomePage, LoginPage, OnboardingPage
 
 EXPECTED_NAME = os.environ.get("APP_TEST_NAME", "APP TEST Nguyễn Văn Nam")
-EXPECTED_DESIGNATION = os.environ.get("APP_TEST_DESIGNATION", "DEMO Kế toán viên")
+EXPECTED_DESIGNATION = os.environ.get("APP_TEST_DESIGNATION", "Kế toán viên")
 
 
 def open_login(driver) -> LoginPage:

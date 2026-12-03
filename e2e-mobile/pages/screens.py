@@ -10,9 +10,12 @@ class OnboardingPage(BasePage):
         return self.is_shown(self.SIGN_IN, timeout=90)
 
     def go_to_login(self) -> "LoginPage":
-        self.is_open()
-        self.tap(self.SIGN_IN)
-        return LoginPage(self.driver)
+        """Onboarding on first launch; after a logout the app opens Login directly."""
+        login = LoginPage(self.driver)
+        self.wait(90).until(lambda _: self.is_shown(self.SIGN_IN, 1) or login.is_open(1))
+        if self.is_shown(self.SIGN_IN, 1):
+            self.tap(self.SIGN_IN)
+        return login
 
 
 class LoginPage(BasePage):
