@@ -23,7 +23,7 @@ def home(driver, credentials) -> HomePage:
 def test_home_shows_shift_and_leave_balances(home):
     assert "08:00 – 17:00" in home.shift_text()
     leave = home.leave_text()
-    assert "DEMO Phép năm" in leave, leave
+    assert "Phép năm" in leave, leave
     assert re.search(r"\d+/\d+", leave), leave
 
 

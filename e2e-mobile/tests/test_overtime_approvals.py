@@ -4,6 +4,7 @@ Two accounts on one device: employee (APP_TEST_*) and their manager
 (APP_MANAGER_*, the employee's reportsTo). Decisions are checked through the API.
 """
 import datetime as dt
+import time
 
 import pytest
 
@@ -31,10 +32,23 @@ def test_overtime_registered_by_employee_then_approved_by_manager(
         pytest.skip("HR has not created an overtime rate")
     work_date = _future_weekday(9)
 
+    # Leftovers of an earlier failed run would make the count below ambiguous.
+    _, pending = api.get("/attendance/me/overtime/requests?status=PENDING")
+    for r in pending["data"]["content"]:
+        if r["workDate"] == work_date:
+            api.delete(f"/attendance/me/overtime/requests/{r['id']}")
+
     home = _login(driver, credentials)
     home.open_overtime().register(work_date, "2,5", "Appium e2e - release night")
-    _, mine = api.get("/attendance/me/overtime/requests?status=PENDING")
-    created = [r for r in mine["data"]["content"] if r["workDate"] == work_date]
+    created, mine = [], None
+    for _ in range(10):  # the submit is async: poll instead of reading once
+        _, mine = api.get("/attendance/me/overtime/requests?status=PENDING")
+        created = [r for r in mine["data"]["content"] if r["workDate"] == work_date]
+        if created:
+            break
+        time.sleep(1)
+    if not created:
+        driver.get_screenshot_as_file("reports/overtime_submit_failed.png")
     assert len(created) == 1 and created[0]["plannedHours"] == 2.5, mine
     request_id = created[0]["id"]
 
