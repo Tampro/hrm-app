@@ -28,15 +28,19 @@ class FakeAttendance implements AttendanceRepository {
   TodayAttendance current = TodayAttendance.fromJson(todayJson);
   ApiException? clockError;
   int clockIns = 0;
+  ClockLocation? lastLocation;
+  int breakStarts = 0;
+  int breakEnds = 0;
   final months = <String?>[];
 
   @override
   Future<TodayAttendance> today() async => current;
 
   @override
-  Future<AttendanceRecord> clockIn({String? notes}) async {
+  Future<AttendanceRecord> clockIn({String? notes, ClockLocation? location}) async {
     if (clockError != null) throw clockError!;
     clockIns++;
+    lastLocation = location;
     final record = AttendanceRecord(id: '1', date: '2026-12-02', clockIn: '08:12:30', late: true);
     current = TodayAttendance(
         date: '2026-12-02', record: record, shift: current.shift, canClockOut: true);
@@ -44,7 +48,25 @@ class FakeAttendance implements AttendanceRepository {
   }
 
   @override
-  Future<AttendanceRecord> clockOut({String? notes}) async => throw UnimplementedError();
+  Future<AttendanceRecord> clockOut({String? notes, ClockLocation? location}) async => throw UnimplementedError();
+
+  @override
+  Future<AttendanceRecord> breakStart() async {
+    breakStarts++;
+    final r = current.record!;
+    final record = AttendanceRecord(id: r.id, date: r.date, clockIn: r.clockIn, breakStart: '10:00:00');
+    current = TodayAttendance(date: current.date, record: record, shift: current.shift, canClockOut: true);
+    return record;
+  }
+
+  @override
+  Future<AttendanceRecord> breakEnd() async {
+    breakEnds++;
+    final r = current.record!;
+    final record = AttendanceRecord(id: r.id, date: r.date, clockIn: r.clockIn, breakHours: 0.5);
+    current = TodayAttendance(date: current.date, record: record, shift: current.shift, canClockOut: true);
+    return record;
+  }
 
   @override
   Future<MyMonth> myMonth({String? month}) async {

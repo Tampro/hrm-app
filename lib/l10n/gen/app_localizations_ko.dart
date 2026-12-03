@@ -581,4 +581,44 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get onboarding3Body => '급여 명세서, 서류, 회사 소식을 언제든 확인하세요.';
+
+  @override
+  String get breakTime => '휴게';
+
+  @override
+  String get startBreak => '휴게 시작';
+
+  @override
+  String get endBreak => '휴게 종료';
+
+  @override
+  String onBreakSince(String time) {
+    return '$time부터 휴게 중';
+  }
+
+  @override
+  String breakTotal(String hours) {
+    return '휴게 $hours시간';
+  }
+
+  @override
+  String get attachment => '첨부 파일';
+
+  @override
+  String get addAttachment => '이미지/PDF 첨부 (5MB 이하)';
+
+  @override
+  String get removeAttachment => '파일 제거';
+
+  @override
+  String get fileTooLarge => '파일이 5MB를 초과합니다';
+
+  @override
+  String get fileTypeNotAllowed => 'JPEG, PNG, PDF만 가능합니다';
+
+  @override
+  String get uploading => '업로드 중…';
+
+  @override
+  String get tooManyRequests => '요청이 너무 많습니다. 잠시 후 다시 시도하세요';
 }

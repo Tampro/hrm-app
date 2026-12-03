@@ -275,5 +275,31 @@
   "onboarding2Title": "Xin nghỉ, giải trình nhanh",
   "onboarding2Body": "Gửi đơn nghỉ, giải trình công và theo dõi trạng thái duyệt.",
   "onboarding3Title": "Phiếu lương và giấy tờ",
-  "onboarding3Body": "Xem phiếu lương, giấy tờ và tin công ty mọi lúc."
+  "onboarding3Body": "Xem phiếu lương, giấy tờ và tin công ty mọi lúc.",
+  "breakTime": "Nghỉ giữa ca",
+  "startBreak": "Bắt đầu nghỉ",
+  "endBreak": "Kết thúc nghỉ",
+  "onBreakSince": "Đang nghỉ từ {time}",
+  "@onBreakSince": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "breakTotal": "Đã nghỉ {hours} giờ",
+  "@breakTotal": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "attachment": "Tệp đính kèm",
+  "addAttachment": "Đính kèm ảnh/PDF (≤ 5 MB)",
+  "removeAttachment": "Bỏ tệp",
+  "fileTooLarge": "Tệp lớn hơn 5 MB",
+  "fileTypeNotAllowed": "Chỉ nhận JPEG, PNG hoặc PDF",
+  "uploading": "Đang tải lên…",
+  "tooManyRequests": "Thao tác quá nhanh, vui lòng thử lại sau ít phút"
 }

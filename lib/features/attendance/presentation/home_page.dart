@@ -1,4 +1,5 @@
 import 'package:action_slider/action_slider.dart';
+import 'package:attendance/core/device/location_service.dart';
 import 'package:attendance/core/ui/app_theme.dart';
 import 'package:attendance/core/ui/test_ids.dart';
 import 'package:attendance/features/attendance/data/attendance_models.dart';
@@ -35,6 +36,7 @@ class _HomePageState extends State<HomePage> {
       Get.find<LeaveRepository>(),
       Get.find<NotificationRepository>(),
       Get.find<HolidayRepository>(),
+      Get.find<LocationService>(),
     ))
       ..showMessage = showError;
   }
@@ -114,6 +116,8 @@ class _HomePageState extends State<HomePage> {
                   Expanded(child: _clockCard(context, l, today, checkIn: false)),
                 ],
               ),
+              if (today.record != null && (today.record!.isOpen || today.record!.breakHours > 0))
+                Padding(padding: const EdgeInsets.only(top: 10), child: _breakCard(l, today.record!)),
               const SizedBox(height: 16),
               _LeaveSection(leave: c.leave.value, l: l),
               const SizedBox(height: 80),
@@ -131,6 +135,32 @@ class _HomePageState extends State<HomePage> {
           backgroundColor: const Color.fromARGB(255, 146, 122, 149),
           label: Text(l.applyLeave,
               style: const TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
+        ),
+      ),
+    );
+  }
+
+  /// Break (APP-BE-07): start/end while clocked in; total of the day.
+  Widget _breakCard(AppLocalizations l, AttendanceRecord record) {
+    String hours(double h) => h == h.roundToDouble() ? h.toInt().toString() : h.toStringAsFixed(2);
+    return TestId(
+      TestIds.homeBreak,
+      child: Card(
+        child: ListTile(
+          leading: Icon(record.onBreak ? Icons.free_breakfast : Icons.coffee_outlined),
+          title: Text(l.breakTime),
+          subtitle: Text(record.onBreak
+              ? l.onBreakSince(shortTime(record.breakStart) ?? '')
+              : l.breakTotal(hours(record.breakHours))),
+          trailing: record.isOpen
+              ? TestId(
+                  TestIds.homeBreakButton,
+                  child: Obx(() => FilledButton.tonal(
+                        onPressed: c.breaking.value ? null : c.toggleBreak,
+                        child: Text(record.onBreak ? l.endBreak : l.startBreak),
+                      )),
+                )
+              : null,
         ),
       ),
     );

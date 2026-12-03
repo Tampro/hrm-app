@@ -1,3 +1,4 @@
+import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 
@@ -6,6 +7,7 @@ import '../../../core/ui/app_theme.dart';
 import '../../../core/ui/test_ids.dart';
 import '../../../l10n/gen/app_localizations.dart';
 import '../data/leave_models.dart';
+import '../../media/data/media_repository.dart';
 import '../data/leave_repository.dart';
 
 final _datePattern = RegExp(r'^\d{4}-\d{2}-\d{2}$');
@@ -42,6 +44,38 @@ class _LeaveApplyPageState extends State<LeaveApplyPage> {
   String? _loadError;
   String? _error;
   bool _sending = false;
+
+  /// Uploaded attachment (APP-BE-14); its id goes with the request.
+  MediaFile? _attachment;
+  bool _uploading = false;
+
+  /// Checks type and size locally (JPEG/PNG/PDF, ≤ 5 MB), then uploads.
+  Future<void> _pickAttachment(AppLocalizations l) async {
+    final files = await FilePicker.pickFiles(
+      type: FileType.custom,
+      allowedExtensions: MediaRepository.allowedExtensions,
+    );
+    if (files.isEmpty) return;
+    final file = files.first;
+    final ext = (file.extension ?? '').replaceFirst('.', '').toLowerCase();
+    if (!MediaRepository.allowedExtensions.contains(ext)) {
+      showError(l.fileTypeNotAllowed);
+      return;
+    }
+    if ((await file.length() ?? 0) > MediaRepository.maxBytes) {
+      showError(l.fileTooLarge);
+      return;
+    }
+    setState(() => _uploading = true);
+    try {
+      final uploaded = await Get.find<MediaRepository>().upload(await file.readAsBytes(), file.name);
+      if (mounted) setState(() => _attachment = uploaded);
+    } on ApiException catch (e) {
+      showError(e.message);
+    } finally {
+      if (mounted) setState(() => _uploading = false);
+    }
+  }
 
   @override
   void initState() {
@@ -93,6 +127,7 @@ class _LeaveApplyPageState extends State<LeaveApplyPage> {
         startDate: _start.text.trim(),
         endDate: _end.text.trim(),
         reason: _reason.text.trim(),
+        attachmentFileId: _attachment?.id,
       );
       showError(created.status == 'APPROVED' ? l.leaveApproved : l.leaveSent);
       if (mounted) Navigator.of(context).pop(true);
@@ -200,6 +235,28 @@ class _LeaveApplyPageState extends State<LeaveApplyPage> {
             Padding(
               padding: const EdgeInsets.only(top: 4, left: 4),
               child: Text(l.dateHint, style: const TextStyle(color: Colors.grey, fontSize: 12)),
+            ),
+            const SizedBox(height: 16),
+            TestId(
+              TestIds.leaveAttach,
+              child: _attachment == null
+                  ? OutlinedButton.icon(
+                      onPressed: _uploading ? null : () => _pickAttachment(l),
+                      icon: _uploading
+                          ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
+                          : const Icon(Icons.attach_file),
+                      label: Text(_uploading ? l.uploading : l.addAttachment),
+                    )
+                  : ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      leading: const Icon(Icons.insert_drive_file),
+                      title: TestId(TestIds.leaveAttachmentName, child: Text(_attachment!.name)),
+                      trailing: IconButton(
+                        tooltip: l.removeAttachment,
+                        icon: const Icon(Icons.close),
+                        onPressed: () => setState(() => _attachment = null),
+                      ),
+                    ),
             ),
             const SizedBox(height: 16),
             TestId(TestIds.leaveReason,

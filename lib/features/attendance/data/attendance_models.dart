@@ -47,6 +47,8 @@ class AttendanceRecord {
     this.earlyDeparture = false,
     this.totalHours = 0,
     this.autoClockedOut = false,
+    this.breakStart,
+    this.breakHours = 0,
   });
 
   final String id;
@@ -59,6 +61,17 @@ class AttendanceRecord {
   final double totalHours;
   final bool autoClockedOut;
 
+  /// Set while I am on a break (APP-BE-07).
+  final String? breakStart;
+
+  /// Total break time of the day (record-only: not deducted from worked hours yet).
+  final double breakHours;
+
+  bool get onBreak => breakStart != null;
+
+  /// Clocked in and not out yet: breaks are possible.
+  bool get isOpen => clockIn != null && clockOut == null;
+
   factory AttendanceRecord.fromJson(Map<String, dynamic> json) => AttendanceRecord(
         id: '${json['id']}',
         date: (json['date'] as String?) ?? '',
@@ -69,7 +82,18 @@ class AttendanceRecord {
         earlyDeparture: json['earlyDeparture'] == true,
         totalHours: (json['totalHours'] as num?)?.toDouble() ?? 0,
         autoClockedOut: json['autoClockedOut'] == true,
+        breakStart: json['breakStart'] as String?,
+        breakHours: (json['breakHours'] as num?)?.toDouble() ?? 0,
       );
+}
+
+/// Where I clocked in/out (APP-BE-06, record-only: no geofence yet).
+class ClockLocation {
+  const ClockLocation({required this.latitude, required this.longitude, this.accuracyM});
+
+  final double latitude;
+  final double longitude;
+  final double? accuracyM;
 }
 
 /// `GET /attendance/me/today`

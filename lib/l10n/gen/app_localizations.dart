@@ -1197,6 +1197,78 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Xem phiếu lương, giấy tờ và tin công ty mọi lúc.'**
   String get onboarding3Body;
+
+  /// No description provided for @breakTime.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nghỉ giữa ca'**
+  String get breakTime;
+
+  /// No description provided for @startBreak.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bắt đầu nghỉ'**
+  String get startBreak;
+
+  /// No description provided for @endBreak.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kết thúc nghỉ'**
+  String get endBreak;
+
+  /// No description provided for @onBreakSince.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang nghỉ từ {time}'**
+  String onBreakSince(String time);
+
+  /// No description provided for @breakTotal.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã nghỉ {hours} giờ'**
+  String breakTotal(String hours);
+
+  /// No description provided for @attachment.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tệp đính kèm'**
+  String get attachment;
+
+  /// No description provided for @addAttachment.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đính kèm ảnh/PDF (≤ 5 MB)'**
+  String get addAttachment;
+
+  /// No description provided for @removeAttachment.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bỏ tệp'**
+  String get removeAttachment;
+
+  /// No description provided for @fileTooLarge.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tệp lớn hơn 5 MB'**
+  String get fileTooLarge;
+
+  /// No description provided for @fileTypeNotAllowed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ nhận JPEG, PNG hoặc PDF'**
+  String get fileTypeNotAllowed;
+
+  /// No description provided for @uploading.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang tải lên…'**
+  String get uploading;
+
+  /// No description provided for @tooManyRequests.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thao tác quá nhanh, vui lòng thử lại sau ít phút'**
+  String get tooManyRequests;
 }
 
 class _AppLocalizationsDelegate

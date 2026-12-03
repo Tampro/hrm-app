@@ -589,4 +589,45 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get onboarding3Body =>
       'Xem phiếu lương, giấy tờ và tin công ty mọi lúc.';
+
+  @override
+  String get breakTime => 'Nghỉ giữa ca';
+
+  @override
+  String get startBreak => 'Bắt đầu nghỉ';
+
+  @override
+  String get endBreak => 'Kết thúc nghỉ';
+
+  @override
+  String onBreakSince(String time) {
+    return 'Đang nghỉ từ $time';
+  }
+
+  @override
+  String breakTotal(String hours) {
+    return 'Đã nghỉ $hours giờ';
+  }
+
+  @override
+  String get attachment => 'Tệp đính kèm';
+
+  @override
+  String get addAttachment => 'Đính kèm ảnh/PDF (≤ 5 MB)';
+
+  @override
+  String get removeAttachment => 'Bỏ tệp';
+
+  @override
+  String get fileTooLarge => 'Tệp lớn hơn 5 MB';
+
+  @override
+  String get fileTypeNotAllowed => 'Chỉ nhận JPEG, PNG hoặc PDF';
+
+  @override
+  String get uploading => 'Đang tải lên…';
+
+  @override
+  String get tooManyRequests =>
+      'Thao tác quá nhanh, vui lòng thử lại sau ít phút';
 }

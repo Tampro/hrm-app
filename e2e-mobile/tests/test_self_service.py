@@ -86,3 +86,10 @@ def test_payslips_list_and_detail(home, api):
         return
     first.click()
     assert re.search(r"\d", payslips.text_of(payslips.NET_PAY))
+
+
+def test_apply_leave_offers_an_attachment(home, api):
+    """The picker itself is Android system UI; the upload is covered by unit tests and the API."""
+    api.require("/attendance/me/leave/types", "leave types")
+    form = home.open_apply_leave()
+    assert form.is_shown(form.ATTACH)

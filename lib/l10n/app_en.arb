@@ -182,5 +182,17 @@
   "onboarding2Title": "Leave and corrections in a tap",
   "onboarding2Body": "Send leave and correction requests and follow their approval.",
   "onboarding3Title": "Payslips and documents",
-  "onboarding3Body": "See your payslips, documents and company news anytime."
+  "onboarding3Body": "See your payslips, documents and company news anytime.",
+  "breakTime": "Break",
+  "startBreak": "Start break",
+  "endBreak": "End break",
+  "onBreakSince": "On break since {time}",
+  "breakTotal": "{hours} h of break",
+  "attachment": "Attachment",
+  "addAttachment": "Attach image/PDF (≤ 5 MB)",
+  "removeAttachment": "Remove file",
+  "fileTooLarge": "The file is larger than 5 MB",
+  "fileTypeNotAllowed": "Only JPEG, PNG or PDF",
+  "uploading": "Uploading…",
+  "tooManyRequests": "Too many attempts, please try again in a few minutes"
 }

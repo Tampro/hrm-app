@@ -61,6 +61,12 @@ class HomePage(BasePage):
     def check_in(self) -> None:
         self.slide(self.CHECK_IN_SLIDER)
 
+    BREAK = "home_break"
+    BREAK_BUTTON = "home_break_button"
+
+    def toggle_break(self) -> None:
+        self.tap(self.BREAK_BUTTON)
+
     def open_report(self) -> "ReportPage":
         self.tap(self.NAV_REPORT)
         return ReportPage(self.driver)
@@ -184,6 +190,8 @@ class LeaveApplyPage(BasePage):
         self.type(self.START, start)
         self.type(self.END, end)
         self.type(self.REASON, reason)
+
+    ATTACH = "leave_attach"
 
     def submit(self) -> None:
         self.tap(self.SUBMIT)
