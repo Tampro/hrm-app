@@ -1575,6 +1575,54 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Chính sách quyền riêng tư'**
   String get privacyPolicy;
+
+  /// No description provided for @clockInAt.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vào: {where}'**
+  String clockInAt(String where);
+
+  /// No description provided for @clockOutAt.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ra: {where}'**
+  String clockOutAt(String where);
+
+  /// No description provided for @clockMethodGps.
+  ///
+  /// In vi, this message translates to:
+  /// **'GPS ±{meters} m'**
+  String clockMethodGps(String meters);
+
+  /// No description provided for @clockMethodGpsNoAccuracy.
+  ///
+  /// In vi, this message translates to:
+  /// **'GPS'**
+  String get clockMethodGpsNoAccuracy;
+
+  /// No description provided for @clockMethodQr.
+  ///
+  /// In vi, this message translates to:
+  /// **'QR'**
+  String get clockMethodQr;
+
+  /// No description provided for @clockMethodManual.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không có vị trí'**
+  String get clockMethodManual;
+
+  /// No description provided for @openMap.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem trên bản đồ'**
+  String get openMap;
+
+  /// No description provided for @cannotOpenMap.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không mở được bản đồ'**
+  String get cannotOpenMap;
 }
 
 class _AppLocalizationsDelegate

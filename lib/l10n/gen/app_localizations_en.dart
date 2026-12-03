@@ -794,4 +794,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyPolicy => 'Privacy policy';
+
+  @override
+  String clockInAt(String where) {
+    return 'In: $where';
+  }
+
+  @override
+  String clockOutAt(String where) {
+    return 'Out: $where';
+  }
+
+  @override
+  String clockMethodGps(String meters) {
+    return 'GPS ±$meters m';
+  }
+
+  @override
+  String get clockMethodGpsNoAccuracy => 'GPS';
+
+  @override
+  String get clockMethodQr => 'QR';
+
+  @override
+  String get clockMethodManual => 'No location';
+
+  @override
+  String get openMap => 'Show on map';
+
+  @override
+  String get cannotOpenMap => 'Couldn\'t open the map';
 }

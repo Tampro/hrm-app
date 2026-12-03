@@ -155,6 +155,11 @@ class ReportPage(BasePage):
             return False
         return self.wait(timeout).until(done)
 
+    def location_text(self, date: str, timeout: float = 10) -> str | None:
+        """Clock-in/out method line of a day (APP-BE-06); None when not shown."""
+        test_id = f"report_location_{date}"
+        return self.text_of(test_id) if self.is_shown(test_id, timeout) else None
+
     # Corrections (APP-BE-02)
     REG_IN = "regularize_clock_in"
     REG_REASON = "regularize_reason"

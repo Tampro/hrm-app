@@ -34,6 +34,7 @@ class TestIds {
   static const reportError = 'report_error';
   static String reportDay(String date) => 'report_day_$date';
   static String reportRegularize(String date) => 'report_regularize_$date';
+  static String reportLocation(String date) => 'report_location_$date';
   static const regularizeClockIn = 'regularize_clock_in';
   static const regularizeClockOut = 'regularize_clock_out';
   static const regularizeReason = 'regularize_reason';

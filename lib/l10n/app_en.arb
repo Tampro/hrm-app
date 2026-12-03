@@ -245,5 +245,13 @@
   "aiConsentTitle": "Send questions to an external AI service?",
   "aiConsentBody": "Your questions and attached files are sent to a third-party AI service (OpenAI, through Specom AI) to produce the answer. The assistant does not read your attendance or profile data. Do not enter personal information or confidential data.",
   "aiConsentAccept": "Agree",
-  "privacyPolicy": "Privacy policy"
+  "privacyPolicy": "Privacy policy",
+  "clockInAt": "In: {where}",
+  "clockOutAt": "Out: {where}",
+  "clockMethodGps": "GPS ±{meters} m",
+  "clockMethodGpsNoAccuracy": "GPS",
+  "clockMethodQr": "QR",
+  "clockMethodManual": "No location",
+  "openMap": "Show on map",
+  "cannotOpenMap": "Couldn't open the map"
 }

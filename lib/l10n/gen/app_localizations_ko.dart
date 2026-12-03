@@ -781,4 +781,34 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get privacyPolicy => '개인정보 처리방침';
+
+  @override
+  String clockInAt(String where) {
+    return '출근: $where';
+  }
+
+  @override
+  String clockOutAt(String where) {
+    return '퇴근: $where';
+  }
+
+  @override
+  String clockMethodGps(String meters) {
+    return 'GPS ±${meters}m';
+  }
+
+  @override
+  String get clockMethodGpsNoAccuracy => 'GPS';
+
+  @override
+  String get clockMethodQr => 'QR';
+
+  @override
+  String get clockMethodManual => '위치 없음';
+
+  @override
+  String get openMap => '지도에서 보기';
+
+  @override
+  String get cannotOpenMap => '지도를 열 수 없습니다';
 }

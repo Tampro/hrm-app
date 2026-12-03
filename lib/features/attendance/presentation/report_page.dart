@@ -7,6 +7,7 @@ import 'package:attendance/features/attendance/report_controller.dart';
 import 'package:attendance/l10n/gen/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 String recordStatusLabel(AppLocalizations l, String? status) => switch (status) {
       'PRESENT' => l.recordPresent,
@@ -182,9 +183,15 @@ class _DayTile extends StatelessWidget {
       child: Card(
         child: ListTile(
           title: Text('${day.date} · ${recordStatusLabel(l, day.status)}'),
-          subtitle: Text(
-              '${shortTime(day.clockIn) ?? '--:--'} → ${shortTime(day.clockOut) ?? '--:--'}'
-              '${flags.isEmpty ? '' : '  ($flags)'}'),
+          subtitle: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('${shortTime(day.clockIn) ?? '--:--'} → ${shortTime(day.clockOut) ?? '--:--'}'
+                  '${flags.isEmpty ? '' : '  ($flags)'}'),
+              if (day.hasLocation)
+                TestId(TestIds.reportLocation(day.date), child: _DayLocations(day: day, l: l)),
+            ],
+          ),
           trailing: day.hasRegularization
               ? Text(l.regularizationSentBadge, style: const TextStyle(fontSize: 12))
               : day.canRegularize
@@ -195,6 +202,55 @@ class _DayTile extends StatelessWidget {
       ),
     );
   }
+}
+
+/// "In: GPS ±12 m · Out: No location"; a GPS point opens in the maps app.
+class _DayLocations extends StatelessWidget {
+  const _DayLocations({required this.day, required this.l});
+
+  final MyDay day;
+  final AppLocalizations l;
+
+  String _method(RecordedLocation loc) => switch (loc.method) {
+        'GPS' => loc.accuracyM == null
+            ? l.clockMethodGpsNoAccuracy
+            : l.clockMethodGps(loc.accuracyM!.round().toString()),
+        'QR' => l.clockMethodQr,
+        _ => l.clockMethodManual,
+      };
+
+  Widget _item(String Function(String) label, RecordedLocation? loc) {
+    if (loc == null) return const SizedBox.shrink();
+    final text = Text(label(_method(loc)), style: const TextStyle(fontSize: 12));
+    final uri = loc.mapUri;
+    if (uri == null) return text;
+    return Tooltip(
+      message: l.openMap,
+      child: InkWell(
+        onTap: () async {
+          if (!await launchUrl(uri, mode: LaunchMode.externalApplication)) {
+            showError(l.cannotOpenMap);
+          }
+        },
+        child: Row(mainAxisSize: MainAxisSize.min, children: [
+          const Icon(Icons.place_outlined, size: 14, color: AppColors.brand),
+          const SizedBox(width: 2),
+          DefaultTextStyle.merge(
+              style: const TextStyle(color: AppColors.brand, decoration: TextDecoration.underline),
+              child: text),
+        ]),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(top: 4),
+        child: Wrap(spacing: 12, runSpacing: 2, children: [
+          _item(l.clockInAt, day.clockInLocation),
+          _item(l.clockOutAt, day.clockOutLocation),
+        ]),
+      );
 }
 
 class _RequestTile extends StatelessWidget {

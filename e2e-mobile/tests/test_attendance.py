@@ -43,6 +43,21 @@ def test_report_opens_on_the_current_month(home):
     assert state == "summary"
 
 
+def test_report_shows_todays_clock_in_method(home, api):
+    """APP-BE-06: the month list has no location yet (APP-BE-22), so the app
+    takes today's from /attendance/me/today."""
+    _, today = api.get("/attendance/me/today")
+    record = today["data"]["record"]
+    if not record or not record.get("clockInLocation"):
+        pytest.skip("no clock-in location recorded today (attendance-service before daa5d40, or not clocked in)")
+    report = home.open_report()
+    assert report.wait_loaded() == "summary"
+    text = report.location_text(today["data"]["date"])
+    assert text, "today's row must show how I clocked in"
+    method = record["clockInLocation"]["method"]
+    assert ("GPS" in text) == (method == "GPS"), text
+
+
 def test_break_start_and_end(home, api):
     _, today = api.get("/attendance/me/today")
     record = today["data"]["record"]
