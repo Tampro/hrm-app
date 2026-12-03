@@ -775,4 +775,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aiStopped => 'Stopped';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get languageSystem => 'Same as the device';
 }

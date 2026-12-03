@@ -772,4 +772,10 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get aiStopped => 'Đã dừng';
+
+  @override
+  String get language => 'Ngôn ngữ';
+
+  @override
+  String get languageSystem => 'Theo ngôn ngữ của máy';
 }

@@ -9,6 +9,7 @@ import '../../auth/presentation/login_page.dart';
 import '../../auth/session_controller.dart';
 import '../../payroll/presentation/payslip_pages.dart';
 import '../../approvals/presentation/approvals_page.dart';
+import '../../settings/presentation/language_page.dart';
 import 'edit_contact_page.dart';
 import 'my_profile_page.dart';
 
@@ -63,6 +64,7 @@ class ProfilePage extends StatelessWidget {
           if (canApproveTeam(session))
             item(TestIds.profileApprovals, l.approvals, Icons.fact_check, () => const ApprovalsPage()),
           item(TestIds.profileChangePassword, l.changePassword, Icons.lock, () => const ChangePasswordPage()),
+          item(TestIds.profileLanguage, l.language, Icons.language, () => const LanguagePage()),
         ],
       ),
     );

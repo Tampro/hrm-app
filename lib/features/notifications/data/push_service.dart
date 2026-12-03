@@ -111,6 +111,17 @@ class PushService {
     }
   }
 
+  /// Re-registers the current token with a new locale (language setting).
+  Future<void> updateLocale(String locale) async {
+    final token = _token;
+    if (token == null) return;
+    try {
+      await _devices.register(token: token, locale: locale);
+    } catch (_) {
+      // Next start() registers it again.
+    }
+  }
+
   /// Call before signing out (the token must still be valid for the DELETE).
   Future<void> stop() async {
     for (final s in _subs) {
