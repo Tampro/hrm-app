@@ -239,5 +239,7 @@
   "aiTooManyFiles": "At most 6 files per question",
   "aiFileType": "Only png/jpg/webp images and xlsx/docx/sql/csv/json/md documents (no PDF)",
   "aiFileSize": "Images up to 5 MB, documents up to 25 MB",
-  "aiStopped": "Stopped"
+  "aiStopped": "Stopped",
+  "language": "Language",
+  "languageSystem": "Same as the device"
 }

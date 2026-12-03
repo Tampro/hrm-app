@@ -1539,6 +1539,18 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Đã dừng'**
   String get aiStopped;
+
+  /// No description provided for @language.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngôn ngữ'**
+  String get language;
+
+  /// No description provided for @languageSystem.
+  ///
+  /// In vi, this message translates to:
+  /// **'Theo ngôn ngữ của máy'**
+  String get languageSystem;
 }
 
 class _AppLocalizationsDelegate

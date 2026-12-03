@@ -239,5 +239,7 @@
   "aiTooManyFiles": "질문당 최대 6개 파일",
   "aiFileType": "png/jpg/webp 이미지와 xlsx/docx/sql/csv/json/md 문서만 가능 (PDF 불가)",
   "aiFileSize": "이미지 5MB, 문서 25MB 이하",
-  "aiStopped": "중지됨"
+  "aiStopped": "중지됨",
+  "language": "언어",
+  "languageSystem": "기기 언어 사용"
 }

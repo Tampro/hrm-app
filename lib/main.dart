@@ -3,6 +3,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:get/get.dart';
 
 import 'core/config/env.dart';
+import 'core/i18n/locale_controller.dart';
 import 'core/device/location_service.dart';
 import 'core/network/api_client.dart';
 import 'core/storage/token_storage.dart';
@@ -43,17 +44,25 @@ Future<void> main() async {
     debugPrint('push: Firebase not initialised: $e');
   }
   registerDependencies(tokens: SecureTokenStorage(), push: push);
+  // The saved language applies from the first frame.
+  await Get.find<LocaleController>().load();
   runApp(const MyApp());
 }
 
 /// Builds the object graph once; tests pass their own [tokens] / [api].
-void registerDependencies({required TokenStorage tokens, ApiClient? api, bool push = false}) {
+void registerDependencies({
+  required TokenStorage tokens,
+  ApiClient? api,
+  bool push = false,
+  LocaleStore? localeStore,
+}) {
   final client = api ??
       ApiClient(
         baseUrl: Env.apiBaseUrl,
         tokens: tokens,
-        languageCode: Get.deviceLocale?.languageCode ?? 'vi',
+        languageCode: LocaleController.fallback,
       );
+  final language = Get.put(LocaleController(localeStore ?? SecureLocaleStore()), permanent: true);
   client.onSessionExpired = _onSessionExpired;
   final oidc = Env.oidcIssuer.isEmpty ? null : OidcAuth(OidcConfig(issuer: Env.oidcIssuer), tokens);
   client.oidcRefresher = oidc?.refresh;
@@ -79,6 +88,11 @@ void registerDependencies({required TokenStorage tokens, ApiClient? api, bool pu
     ),
     permanent: true,
   );
+  // Backend messages (Accept-Language) and the push locale follow the app language.
+  language.onChanged = (code) {
+    client.languageCode = code;
+    if (Get.isRegistered<SessionController>()) Get.find<SessionController>().languageChanged(code);
+  };
   Get.put(AiChatController(AiChatRepository(client), Get.find<SessionController>()), permanent: true);
 }
 
@@ -122,7 +136,9 @@ class MyApp extends StatelessWidget {
     // package:flutter/material types (ThemeData, ScaffoldMessenger) that are
     // distinct from material_ui's. GetX keeps DI and navigation through its
     // navigator key and observer (Get.to/off/back, Get.context).
-    return MaterialApp(
+    final language = Get.find<LocaleController>();
+    return Obx(() => MaterialApp(
+      locale: language.locale,
       navigatorKey: Get.key,
       navigatorObservers: [GetObserver()],
       debugShowCheckedModeBanner: false,
@@ -146,6 +162,6 @@ class MyApp extends StatelessWidget {
         orElse: () => const Locale('vi'),
       ),
       home: const SplashPage(),
-    );
+    ));
   }
 }

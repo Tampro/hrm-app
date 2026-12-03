@@ -360,5 +360,7 @@
   "aiTooManyFiles": "Tối đa 6 tệp cho một câu hỏi",
   "aiFileType": "Chỉ nhận ảnh png/jpg/webp và tài liệu xlsx/docx/sql/csv/json/md (không nhận PDF)",
   "aiFileSize": "Ảnh tối đa 5 MB, tài liệu tối đa 25 MB",
-  "aiStopped": "Đã dừng"
+  "aiStopped": "Đã dừng",
+  "language": "Ngôn ngữ",
+  "languageSystem": "Theo ngôn ngữ của máy"
 }

@@ -121,6 +121,9 @@ class TestIds {
   static String aiMessage(int index) => 'ai_message_$index';
   static String aiError(int index) => 'ai_error_$index';
 
+  static const profileLanguage = 'profile_language';
+  static String languageOption(String code) => 'language_$code';
+
   static const navHome = 'nav_home';
   static const navActivity = 'nav_activity';
   static const navReport = 'nav_report';

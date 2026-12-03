@@ -762,4 +762,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get aiStopped => '중지됨';
+
+  @override
+  String get language => '언어';
+
+  @override
+  String get languageSystem => '기기 언어 사용';
 }

@@ -76,12 +76,21 @@ class SessionController extends GetxService {
       employee.value = null;
       employeeError.value = e.message;
     }
-    _push?.start(locale: Get.locale?.languageCode ?? 'vi');
+    _push?.start(locale: _language);
   }
 
   /// Saves my contact block; the profile shown everywhere is refreshed.
   Future<void> updateContact(ContactInfo contact) async {
     employee.value = await _employees.updateContact(contact);
+  }
+
+  /// The app language for the push registration (set by the language setting).
+  String _language = 'vi';
+
+  /// Called when the app language changes: the device's push locale follows.
+  void languageChanged(String code) {
+    _language = code;
+    if (isSignedIn) _push?.updateLocale(code);
   }
 
   Future<void> logout() async {
