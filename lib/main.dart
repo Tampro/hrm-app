@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:firebase_core/firebase_core.dart';
 import 'package:get/get.dart';
 
+import 'core/firebase/firebase_setup.dart';
 import 'core/config/env.dart';
 import 'core/i18n/locale_controller.dart';
 import 'core/device/location_service.dart';
@@ -36,14 +36,9 @@ import 'features/app/presentation/splash_page.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  var push = false;
-  try {
-    // android/app/google-services.json (git-ignored); without it push is off.
-    await Firebase.initializeApp();
-    push = true;
-  } catch (e) {
-    debugPrint('push: Firebase not initialised: $e');
-  }
+  // Android: google-services.json; iOS: FIREBASE_IOS_* defines. Without
+  // them push and Crashlytics are off.
+  final push = await initFirebase();
   registerDependencies(tokens: SecureTokenStorage(), push: push);
   // The saved language applies from the first frame.
   await Get.find<LocaleController>().load();

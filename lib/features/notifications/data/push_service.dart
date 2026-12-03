@@ -50,9 +50,25 @@ class DeviceRegistry {
 
   final ApiClient _api;
 
-  Future<void> register({required String token, required String locale, String appVersion = appVersionName}) =>
-      _api.post<dynamic>('/notifications/me/devices',
-          body: {'token': token, 'platform': 'ANDROID', 'appVersion': appVersion, 'locale': locale});
+  Future<void> register({
+    required String token,
+    required String locale,
+    String appVersion = appVersionName,
+    TargetPlatform? platform,
+  }) =>
+      _api.post<dynamic>('/notifications/me/devices', body: {
+        'token': token,
+        'platform': platformName(platform ?? defaultTargetPlatform),
+        'appVersion': appVersion,
+        'locale': locale,
+      });
+
+  /// EPlatform of the notification service: ANDROID, IOS, WEB.
+  static String platformName(TargetPlatform p) => switch (p) {
+        TargetPlatform.iOS => 'IOS',
+        _ when kIsWeb => 'WEB',
+        _ => 'ANDROID',
+      };
 
   Future<void> unregister(String token) =>
       _api.delete<dynamic>('/notifications/me/devices/${Uri.encodeComponent(token)}');
