@@ -54,3 +54,7 @@ __pycache__/
 # Firebase client config (per environment; kept out of git)
 android/app/google-services.json
 ios/Runner/GoogleService-Info.plist
+
+# Store images are generated (they show live test data until the demo company exists)
+store/screenshots/
+store/graphics/*.png
