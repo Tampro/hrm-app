@@ -23,6 +23,9 @@ class AppColors {
   AppColors._();
   static const primary = Color.fromARGB(255, 217, 195, 220);
   static const accent = Colors.deepPurple;
+
+  /// Background of the launcher icon and the splash screens (T-ERP brand).
+  static const brand = Color(0xFF5E35B1);
 }
 
 InputDecoration appInputDecoration(String hint, {Widget? suffix}) =>
