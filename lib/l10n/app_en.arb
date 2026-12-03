@@ -215,5 +215,8 @@
   "reject": "Reject",
   "commentsOptional": "Comments (optional)",
   "approvedDone": "Approved",
-  "rejectedDone": "Rejected"
+  "rejectedDone": "Rejected",
+  "ssoLogin": "Sign in with company account",
+  "orPassword": "or sign in with a password",
+  "ssoFailed": "Browser sign-in failed"
 }

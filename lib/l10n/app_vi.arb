@@ -336,5 +336,8 @@
   "reject": "Từ chối",
   "commentsOptional": "Ghi chú (không bắt buộc)",
   "approvedDone": "Đã duyệt",
-  "rejectedDone": "Đã từ chối"
+  "rejectedDone": "Đã từ chối",
+  "ssoLogin": "Đăng nhập bằng tài khoản công ty",
+  "orPassword": "hoặc đăng nhập bằng mật khẩu",
+  "ssoFailed": "Không đăng nhập được qua trình duyệt"
 }

@@ -15,6 +15,13 @@ class Env {
   /// Without `API_BASE_URL`, the local gateway is used: the Android emulator
   /// reaches the host machine through `10.0.2.2`, every other target through
   /// `localhost`.
+  static const String _oidcIssuer = String.fromEnvironment('OIDC_ISSUER');
+
+  /// Keycloak issuer for browser sign-in (PKCE, APP-BE-11), e.g.
+  /// `https://<host>/realms/erp`. Empty = password login only. It must be the
+  /// issuer Keycloak advertises and reachable from the device.
+  static String get oidcIssuer => _oidcIssuer;
+
   static String get apiBaseUrl {
     if (_apiBaseUrl.isNotEmpty) return _apiBaseUrl;
     final isAndroid =

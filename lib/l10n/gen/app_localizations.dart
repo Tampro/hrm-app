@@ -1395,6 +1395,24 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Đã từ chối'**
   String get rejectedDone;
+
+  /// No description provided for @ssoLogin.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đăng nhập bằng tài khoản công ty'**
+  String get ssoLogin;
+
+  /// No description provided for @orPassword.
+  ///
+  /// In vi, this message translates to:
+  /// **'hoặc đăng nhập bằng mật khẩu'**
+  String get orPassword;
+
+  /// No description provided for @ssoFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không đăng nhập được qua trình duyệt'**
+  String get ssoFailed;
 }
 
 class _AppLocalizationsDelegate

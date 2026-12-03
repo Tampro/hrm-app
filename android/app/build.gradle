@@ -45,6 +45,8 @@ android {
         targetSdkVersion flutter.targetSdkVersion
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName
+        // flutter_appauth: redirect com.specom.hrm:/oauth2redirect (Keycloak client erp-mobile).
+        manifestPlaceholders += [appAuthRedirectScheme: 'com.specom.hrm']
     }
 
     // Release signing: android/key.properties (git-ignored) with
