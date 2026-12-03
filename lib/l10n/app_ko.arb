@@ -218,5 +218,7 @@
   "rejectedDone": "반려했습니다",
   "ssoLogin": "회사 계정으로 로그인",
   "orPassword": "또는 비밀번호로 로그인",
-  "ssoFailed": "브라우저 로그인에 실패했습니다"
+  "ssoFailed": "브라우저 로그인에 실패했습니다",
+  "editLeave": "휴가 신청 수정",
+  "leaveUpdated": "휴가 신청을 수정했습니다"
 }

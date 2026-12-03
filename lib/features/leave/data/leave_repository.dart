@@ -47,6 +47,23 @@ class LeaveRepository {
             if (attachmentFileId != null) 'attachmentFileId': int.parse(attachmentFileId),
           }));
 
+  /// Full replacement of one of my PENDING applications (ATT_020 once decided).
+  Future<LeaveApplication> update(
+    String id, {
+    required String leaveTypeId,
+    required String startDate,
+    required String endDate,
+    required String reason,
+    String? attachmentFileId,
+  }) async =>
+      LeaveApplication.fromJson(await _api.put<Map<String, dynamic>>('/attendance/me/leave/applications/$id', body: {
+        'leaveTypeId': int.parse(leaveTypeId),
+        'startDate': startDate,
+        'endDate': endDate,
+        'reason': reason,
+        if (attachmentFileId != null) 'attachmentFileId': int.parse(attachmentFileId),
+      }));
+
   /// Only while PENDING; releases the held days.
   Future<void> cancel(String id) => _api.delete<dynamic>('/attendance/me/leave/applications/$id');
 }

@@ -707,4 +707,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ssoFailed => 'Browser sign-in failed';
+
+  @override
+  String get editLeave => 'Edit leave request';
+
+  @override
+  String get leaveUpdated => 'Leave request updated';
 }

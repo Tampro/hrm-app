@@ -1,0 +1,44 @@
+name: Flutter CI
+
+# Quality gates of the HRM app (same as /check-project): l10n codegen,
+# analyze (errors and warnings fail; infos do not) and the unit/widget tests.
+# The Appium suite (e2e-mobile/) needs an emulator and the ERP stack, so it
+# is not run here.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: flutter-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.1
+          channel: stable
+          cache: true
+
+      - name: Dependencies
+        run: flutter pub get
+
+      - name: Localizations (ARB -> lib/l10n/gen)
+        run: |
+          flutter gen-l10n
+          git diff --exit-code -- lib/l10n/gen || {
+            echo "::error::lib/l10n/gen is out of date: run 'flutter gen-l10n' and commit the result";
+            exit 1;
+          }
+
+      - name: Analyze
+        run: flutter analyze --no-fatal-infos
+
+      - name: Test
+        run: flutter test

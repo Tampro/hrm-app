@@ -706,4 +706,10 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get ssoFailed => 'Không đăng nhập được qua trình duyệt';
+
+  @override
+  String get editLeave => 'Sửa đơn nghỉ';
+
+  @override
+  String get leaveUpdated => 'Đã cập nhật đơn nghỉ';
 }

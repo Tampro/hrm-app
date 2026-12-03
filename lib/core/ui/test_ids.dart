@@ -50,6 +50,7 @@ class TestIds {
   static const leaveSubmit = 'leave_submit';
   static const leaveFormError = 'leave_form_error';
   static String leaveCancel(String id) => 'leave_cancel_$id';
+  static String leaveEdit(String id) => 'leave_edit_$id';
 
   static const profilePayslips = 'profile_payslips';
   static String payslipItem(String id) => 'payslip_item_$id';
@@ -104,6 +105,7 @@ class TestIds {
   static String overtimeCancel(String id) => 'overtime_cancel_$id';
   static const approvalsLeaveTab = 'approvals_leave_tab';
   static const approvalsOvertimeTab = 'approvals_overtime_tab';
+  static const approvalsCorrectionsTab = 'approvals_corrections_tab';
   static String approveButton(String id) => 'approve_$id';
   static String rejectButton(String id) => 'reject_$id';
   static const decisionComments = 'decision_comments';

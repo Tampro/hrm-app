@@ -116,14 +116,26 @@ class _MyLeavePageState extends State<MyLeavePage> {
                               '${a.managerComments == null ? '' : '\n${a.managerComments}'}'),
                           isThreeLine: true,
                           trailing: a.isPending
-                              ? TestId(
-                                  TestIds.leaveCancel(a.id),
-                                  child: IconButton(
-                                    tooltip: l.cancelLeave,
-                                    icon: const Icon(Icons.delete_outline),
-                                    onPressed: () => _cancel(a, l),
+                              ? Row(mainAxisSize: MainAxisSize.min, children: [
+                                  TestId(
+                                    TestIds.leaveEdit(a.id),
+                                    child: IconButton(
+                                      tooltip: l.editLeave,
+                                      icon: const Icon(Icons.edit_outlined),
+                                      onPressed: () async {
+                                        if (await Get.to<bool>(() => LeaveApplyPage(existing: a)) == true) _load();
+                                      },
+                                    ),
                                   ),
-                                )
+                                  TestId(
+                                    TestIds.leaveCancel(a.id),
+                                    child: IconButton(
+                                      tooltip: l.cancelLeave,
+                                      icon: const Icon(Icons.delete_outline),
+                                      onPressed: () => _cancel(a, l),
+                                    ),
+                                  ),
+                                ])
                               : null,
                         ),
                       ),
