@@ -75,6 +75,22 @@ jobs:
           flutter pub get && flutter gen-l10n
           flutter build appbundle --release --obfuscate --split-debug-info=build/symbols \
             --build-number=${{ github.run_number }} --dart-define-from-file=env/prod.json
+      # Readable Dart stack traces for --obfuscate builds. Needs a service
+      # account (FIREBASE_SERVICE_ACCOUNT_BASE64, role Firebase Crashlytics
+      # Admin); without it the symbols stay in the artifact below.
+      - name: Upload Dart symbols to Crashlytics
+        if: steps.has.outputs.ok == 'true'
+        continue-on-error: true
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_BASE64 }}
+        run: |
+          if [ -z "$SA" ] || [ ! -f android/app/google-services.json ]; then
+            echo "::warning::FIREBASE_SERVICE_ACCOUNT_BASE64 or google-services.json missing; Dart symbols not uploaded"; exit 0
+          fi
+          echo "$SA" | base64 -d > "$RUNNER_TEMP/sa.json"
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json"
+          APP_ID=$(python3 -c "import json;print([c['client_info']['mobilesdk_app_id'] for c in json.load(open('android/app/google-services.json'))['client'] if c['client_info']['android_client_info']['package_name']=='com.specom.hrm'][0])")
+          npx --yes firebase-tools@latest crashlytics:symbols:upload --app="$APP_ID" build/symbols
       - uses: actions/upload-artifact@v4
         if: steps.has.outputs.ok == 'true'
         with:
@@ -128,11 +144,23 @@ jobs:
             DEVELOPMENT_TEAM="$TEAM_ID" CODE_SIGN_STYLE=Automatic
           xcodebuild -exportArchive -archivePath build/Runner.xcarchive \
             -exportOptionsPlist ios/ExportOptions.plist -exportPath build/ipa $AUTH
+      # dSYMs (App.framework.dSYM carries the Dart symbols of the
+      # --split-debug-info build) to Crashlytics for readable iOS traces.
+      - name: Upload dSYMs to Crashlytics
+        if: steps.has.outputs.ok == 'true'
+        continue-on-error: true
+        env:
+          FB_APP_ID: ${{ secrets.FIREBASE_IOS_APP_ID }}
+        run: |
+          if [ -z "$FB_APP_ID" ]; then echo "::warning::FIREBASE_IOS_APP_ID missing; dSYMs not uploaded"; exit 0; fi
+          ios/Pods/FirebaseCrashlytics/upload-symbols -ai "$FB_APP_ID" -p ios build/Runner.xcarchive/dSYMs
       - uses: actions/upload-artifact@v4
         if: steps.has.outputs.ok == 'true'
         with:
           name: ios-symbols
-          path: build/symbols
+          path: |
+            build/symbols
+            build/Runner.xcarchive/dSYMs
       - name: Skipped
         if: steps.has.outputs.ok != 'true'
         run: echo "::warning::ASC_KEY_P8_BASE64 is not set; iOS release skipped"
