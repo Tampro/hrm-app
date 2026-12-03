@@ -103,23 +103,25 @@ jobs:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: stable
           cache: true
-      - name: App Store Connect key and Firebase config
+      - name: App Store Connect key
         if: steps.has.outputs.ok == 'true'
-        env:
-          GOOGLE_SERVICE_INFO: ${{ secrets.GOOGLE_SERVICE_INFO_PLIST_BASE64 }}
-        run: |
-          echo "$ASC_KEY" | base64 -d > "$RUNNER_TEMP/asc.p8"
-          if [ -n "$GOOGLE_SERVICE_INFO" ]; then echo "$GOOGLE_SERVICE_INFO" | base64 -d > ios/Runner/GoogleService-Info.plist; fi
+        run: echo "$ASC_KEY" | base64 -d > "$RUNNER_TEMP/asc.p8"
       - name: Build, archive and upload to TestFlight
         if: steps.has.outputs.ok == 'true'
         env:
           TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
           KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          # Firebase iOS app (push + Crashlytics); empty = both off in this build.
+          FB_API_KEY: ${{ secrets.FIREBASE_IOS_API_KEY }}
+          FB_APP_ID: ${{ secrets.FIREBASE_IOS_APP_ID }}
+          FB_SENDER_ID: ${{ secrets.FIREBASE_SENDER_ID }}
         run: |
           flutter pub get && flutter gen-l10n
           flutter build ios --release --no-codesign --obfuscate --split-debug-info=build/symbols \
-            --build-number=${{ github.run_number }} --dart-define-from-file=env/prod.json
+            --build-number=${{ github.run_number }} --dart-define-from-file=env/prod.json \
+            --dart-define=FIREBASE_IOS_API_KEY="$FB_API_KEY" --dart-define=FIREBASE_IOS_APP_ID="$FB_APP_ID" \
+            --dart-define=FIREBASE_SENDER_ID="$FB_SENDER_ID"
           AUTH="-allowProvisioningUpdates -authenticationKeyPath $RUNNER_TEMP/asc.p8 -authenticationKeyID $KEY_ID -authenticationKeyIssuerID $ISSUER_ID"
           xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Release \
             -archivePath build/Runner.xcarchive archive $AUTH \

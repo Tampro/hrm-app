@@ -1,10 +1,10 @@
 import 'dart:convert';
-import 'dart:typed_data';
 
 import 'package:attendance/core/network/api_client.dart';
 import 'package:attendance/core/storage/token_storage.dart';
 import 'package:attendance/features/notifications/data/push_service.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 class _Recorder implements HttpClientAdapter {
@@ -27,7 +27,7 @@ void main() {
     final rec = _Recorder();
     final devices = DeviceRegistry(
         ApiClient(baseUrl: 'http://gw/api/v1', tokens: MemoryTokenStorage(), dio: Dio()..httpClientAdapter = rec));
-    await devices.register(token: 'abc:DEF/1', locale: 'vi');
+    await devices.register(token: 'abc:DEF/1', locale: 'vi', platform: TargetPlatform.android);
     await devices.unregister('abc:DEF/1');
     expect(rec.calls, ['POST /notifications/me/devices', 'DELETE /notifications/me/devices/abc%3ADEF%2F1']);
     expect(rec.bodies.first, {'token': 'abc:DEF/1', 'platform': 'ANDROID', 'appVersion': '1.0.0', 'locale': 'vi'});
@@ -40,5 +40,10 @@ void main() {
     expect(targetOf(PushPayload(refType: 'PAYSLIP')), PushTarget.payslips);
     expect(targetOf(PushPayload(type: 'ANNOUNCEMENT_PUBLISHED')), PushTarget.notifications);
     expect(targetOf(PushPayload()), PushTarget.notifications);
+  });
+
+  test('the platform sent with the token matches the OS (IOS for iPhones)', () {
+    expect(DeviceRegistry.platformName(TargetPlatform.iOS), 'IOS');
+    expect(DeviceRegistry.platformName(TargetPlatform.android), 'ANDROID');
   });
 }
