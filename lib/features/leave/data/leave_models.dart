@@ -147,12 +147,18 @@ class LeaveApplication {
     this.status,
     this.managerComments,
     this.employeeName,
+    this.attachmentFileId,
+    this.attachmentName,
   });
 
   final String id;
 
   /// Set on my team's requests (APP-BE-09).
   final String? employeeName;
+
+  /// Kept when editing (APP-BE-14).
+  final String? attachmentFileId;
+  final String? attachmentName;
   final LeaveTypeRef leaveType;
   final String startDate;
   final String endDate;
@@ -176,5 +182,7 @@ class LeaveApplication {
         employeeName: json['employee'] is Map
             ? ((json['employee'] as Map)['name'] ?? (json['employee'] as Map)['fullName']) as String?
             : null,
+        attachmentFileId: json['attachmentFileId']?.toString(),
+        attachmentName: json['attachmentName'] as String?,
       );
 }

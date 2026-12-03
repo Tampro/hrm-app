@@ -697,4 +697,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get ssoFailed => '브라우저 로그인에 실패했습니다';
+
+  @override
+  String get editLeave => '휴가 신청 수정';
+
+  @override
+  String get leaveUpdated => '휴가 신청을 수정했습니다';
 }

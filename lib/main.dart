@@ -8,6 +8,7 @@ import 'core/network/api_client.dart';
 import 'core/storage/token_storage.dart';
 import 'core/ui/app_theme.dart';
 import 'features/approvals/data/team_leave_repository.dart';
+import 'features/approvals/data/team_regularization_repository.dart';
 import 'features/attendance/data/attendance_repository.dart';
 import 'features/auth/data/auth_repository.dart';
 import 'features/auth/data/oidc_auth.dart';
@@ -64,6 +65,7 @@ void registerDependencies({required TokenStorage tokens, ApiClient? api, bool pu
   Get.put(MediaRepository(client), permanent: true);
   Get.put(OvertimeRepository(client), permanent: true);
   Get.put(TeamLeaveRepository(client), permanent: true);
+  Get.put(TeamRegularizationRepository(client), permanent: true);
   Get.put<LocationService>(GeolocatorLocationService(), permanent: true);
   Get.put(
     SessionController(

@@ -23,10 +23,13 @@ DateTime? parseDate(String? v) {
 String formatDate(DateTime d) =>
     '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 
-/// Apply for leave (`POST /attendance/me/leave/applications`, APP-BE-01).
-/// Pops `true` when the request was accepted.
+/// Apply for leave (`POST /attendance/me/leave/applications`, APP-BE-01), or
+/// edit one of my pending requests when [existing] is given (`PUT …/{id}`,
+/// full replacement). Pops `true` when the request was accepted.
 class LeaveApplyPage extends StatefulWidget {
-  const LeaveApplyPage({super.key});
+  const LeaveApplyPage({super.key, this.existing});
+
+  final LeaveApplication? existing;
 
   @override
   State<LeaveApplyPage> createState() => _LeaveApplyPageState();
@@ -80,6 +83,15 @@ class _LeaveApplyPageState extends State<LeaveApplyPage> {
   @override
   void initState() {
     super.initState();
+    final e = widget.existing;
+    if (e != null) {
+      _start.text = e.startDate;
+      _end.text = e.endDate;
+      _reason.text = e.reason;
+      if (e.attachmentFileId != null) {
+        _attachment = MediaFile(id: e.attachmentFileId!, name: e.attachmentName ?? e.attachmentFileId!);
+      }
+    }
     _loadTypes();
   }
 
@@ -97,7 +109,8 @@ class _LeaveApplyPageState extends State<LeaveApplyPage> {
       final types = await _repo.types();
       setState(() {
         _types = types;
-        _type = types.isEmpty ? null : types.first;
+        final wanted = widget.existing?.leaveType.id;
+        _type = types.where((t) => t.type.id == wanted).firstOrNull ?? (types.isEmpty ? null : types.first);
       });
     } on ApiException catch (e) {
       setState(() => _loadError = e.message);
@@ -122,14 +135,28 @@ class _LeaveApplyPageState extends State<LeaveApplyPage> {
       _error = null;
     });
     try {
-      final created = await _repo.apply(
-        leaveTypeId: _type!.type.id,
-        startDate: _start.text.trim(),
-        endDate: _end.text.trim(),
-        reason: _reason.text.trim(),
-        attachmentFileId: _attachment?.id,
-      );
-      showError(created.status == 'APPROVED' ? l.leaveApproved : l.leaveSent);
+      final existing = widget.existing;
+      final created = existing == null
+          ? await _repo.apply(
+              leaveTypeId: _type!.type.id,
+              startDate: _start.text.trim(),
+              endDate: _end.text.trim(),
+              reason: _reason.text.trim(),
+              attachmentFileId: _attachment?.id,
+            )
+          : await _repo.update(
+              existing.id,
+              leaveTypeId: _type!.type.id,
+              startDate: _start.text.trim(),
+              endDate: _end.text.trim(),
+              reason: _reason.text.trim(),
+              attachmentFileId: _attachment?.id,
+            );
+      showError(existing != null
+          ? l.leaveUpdated
+          : created.status == 'APPROVED'
+              ? l.leaveApproved
+              : l.leaveSent);
       if (mounted) Navigator.of(context).pop(true);
     } on ApiException catch (e) {
       // ATT_041..047: dates, policy limits, overlap, balance — the backend message says which.
@@ -145,7 +172,8 @@ class _LeaveApplyPageState extends State<LeaveApplyPage> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(l.applyLeave), centerTitle: true, elevation: 0),
+      appBar: AppBar(
+          title: Text(widget.existing == null ? l.applyLeave : l.editLeave), centerTitle: true, elevation: 0),
       body: SafeArea(child: _body(l)),
     );
   }

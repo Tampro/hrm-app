@@ -1413,6 +1413,18 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Không đăng nhập được qua trình duyệt'**
   String get ssoFailed;
+
+  /// No description provided for @editLeave.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sửa đơn nghỉ'**
+  String get editLeave;
+
+  /// No description provided for @leaveUpdated.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã cập nhật đơn nghỉ'**
+  String get leaveUpdated;
 }
 
 class _AppLocalizationsDelegate

@@ -10,11 +10,13 @@ import '../../leave/data/leave_models.dart';
 import '../../overtime/data/overtime_models.dart';
 import '../../overtime/data/overtime_repository.dart';
 import '../../overtime/presentation/overtime_page.dart' show hoursText;
+import '../../attendance/data/attendance_models.dart';
 import '../data/team_leave_repository.dart';
+import '../data/team_regularization_repository.dart';
 
 /// Managers see this when they hold a team approval permission (APP-BE-09/13).
-bool canApproveTeam(SessionController s) =>
-    (s.user.value?.can('LEAVE_APPROVE_TEAM') ?? false) || (s.user.value?.can('OVERTIME_APPROVE_TEAM') ?? false);
+bool canApproveTeam(SessionController s) => const ['LEAVE_APPROVE_TEAM', 'OVERTIME_APPROVE_TEAM', 'ATTENDANCE_APPROVE_TEAM']
+    .any((p) => s.user.value?.can(p) ?? false);
 
 /// Pending leave and overtime requests of my direct reports; approve or reject.
 class ApprovalsPage extends StatefulWidget {
@@ -27,14 +29,18 @@ class ApprovalsPage extends StatefulWidget {
 class _ApprovalsPageState extends State<ApprovalsPage> {
   final _leave = Get.find<TeamLeaveRepository>();
   final _overtime = Get.find<OvertimeRepository>();
+  final _corrections = Get.find<TeamRegularizationRepository>();
   final _session = Get.find<SessionController>();
   List<LeaveApplication>? _leaves;
   List<OvertimeRequest>? _ots;
+  List<Regularization>? _regs;
+  String? _regError;
   String? _leaveError;
   String? _otError;
 
   bool get _canLeave => _session.user.value?.can('LEAVE_APPROVE_TEAM') ?? false;
   bool get _canOt => _session.user.value?.can('OVERTIME_APPROVE_TEAM') ?? false;
+  bool get _canReg => _session.user.value?.can('ATTENDANCE_APPROVE_TEAM') ?? false;
 
   @override
   void initState() {
@@ -46,6 +52,7 @@ class _ApprovalsPageState extends State<ApprovalsPage> {
     setState(() {
       _leaveError = null;
       _otError = null;
+      _regError = null;
     });
     await Future.wait([
       if (_canLeave)
@@ -57,6 +64,11 @@ class _ApprovalsPageState extends State<ApprovalsPage> {
         _overtime.team().then((v) => _ots = v).catchError((Object e) {
           _otError = e is ApiException ? e.message : '$e';
           return const <OvertimeRequest>[];
+        }),
+      if (_canReg)
+        _corrections.pending().then((v) => _regs = v).catchError((Object e) {
+          _regError = e is ApiException ? e.message : '$e';
+          return const <Regularization>[];
         }),
     ]);
     if (mounted) setState(() {});
@@ -122,6 +134,8 @@ class _ApprovalsPageState extends State<ApprovalsPage> {
         ),
       ]);
 
+  static String _time(String? t) => shortTime(t) ?? '--:--';
+
   Widget _list<T>(List<T>? items, String? error, AppLocalizations l, Widget Function(T) card) {
     if (error != null) {
       return Center(child: Padding(padding: const EdgeInsets.all(24), child: Text(error, textAlign: TextAlign.center)));
@@ -171,6 +185,24 @@ class _ApprovalsPageState extends State<ApprovalsPage> {
                     _actions(r.id, l,
                         onApprove: ({comments}) => _overtime.approve(r.id, comments: comments),
                         onReject: ({comments}) => _overtime.reject(r.id, comments: comments)),
+                  ]),
+                ),
+              )),
+        ),
+      if (_canReg)
+        (
+          TestId(TestIds.approvalsCorrectionsTab, child: Tab(text: '${l.regularize} (${_regs?.length ?? '…'})')),
+          _list<Regularization>(_regs, _regError, l, (r) => Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(r.employeeName ?? '', style: const TextStyle(fontWeight: FontWeight.bold)),
+                    Text('${r.date} · ${_time(r.originalClockIn)} → ${_time(r.originalClockOut)}'
+                        '  ⇒  ${_time(r.requestedClockIn ?? r.originalClockIn)} → ${_time(r.requestedClockOut ?? r.originalClockOut)}'),
+                    Text(r.reason, style: const TextStyle(color: Colors.grey)),
+                    _actions(r.id, l,
+                        onApprove: ({comments}) => _corrections.approve(r.id, comments: comments),
+                        onReject: ({comments}) => _corrections.reject(r.id, comments: comments)),
                   ]),
                 ),
               )),

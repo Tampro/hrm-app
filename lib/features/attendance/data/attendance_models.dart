@@ -238,9 +238,13 @@ class Regularization {
     this.reason = '',
     this.status,
     this.managerComments,
+    this.employeeName,
   });
 
   final String id;
+
+  /// Set on my team's requests (`fullName` today, `name` per the contract).
+  final String? employeeName;
   final String attendanceRecordId;
   final String date;
   final String? originalClockIn;
@@ -264,5 +268,8 @@ class Regularization {
         reason: (json['reason'] as String?) ?? '',
         status: json['status'] as String?,
         managerComments: json['managerComments'] as String?,
+        employeeName: json['employee'] is Map
+            ? ((json['employee'] as Map)['name'] ?? (json['employee'] as Map)['fullName']) as String?
+            : null,
       );
 }

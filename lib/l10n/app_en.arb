@@ -218,5 +218,7 @@
   "rejectedDone": "Rejected",
   "ssoLogin": "Sign in with company account",
   "orPassword": "or sign in with a password",
-  "ssoFailed": "Browser sign-in failed"
+  "ssoFailed": "Browser sign-in failed",
+  "editLeave": "Edit leave request",
+  "leaveUpdated": "Leave request updated"
 }
