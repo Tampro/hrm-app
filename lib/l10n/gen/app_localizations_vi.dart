@@ -791,4 +791,34 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get privacyPolicy => 'Chính sách quyền riêng tư';
+
+  @override
+  String clockInAt(String where) {
+    return 'Vào: $where';
+  }
+
+  @override
+  String clockOutAt(String where) {
+    return 'Ra: $where';
+  }
+
+  @override
+  String clockMethodGps(String meters) {
+    return 'GPS ±$meters m';
+  }
+
+  @override
+  String get clockMethodGpsNoAccuracy => 'GPS';
+
+  @override
+  String get clockMethodQr => 'QR';
+
+  @override
+  String get clockMethodManual => 'Không có vị trí';
+
+  @override
+  String get openMap => 'Xem trên bản đồ';
+
+  @override
+  String get cannotOpenMap => 'Không mở được bản đồ';
 }

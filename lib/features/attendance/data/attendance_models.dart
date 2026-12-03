@@ -49,6 +49,8 @@ class AttendanceRecord {
     this.autoClockedOut = false,
     this.breakStart,
     this.breakHours = 0,
+    this.clockInLocation,
+    this.clockOutLocation,
   });
 
   final String id;
@@ -67,6 +69,10 @@ class AttendanceRecord {
   /// Total break time of the day (record-only: not deducted from worked hours yet).
   final double breakHours;
 
+  /// How and where I clocked in/out; null = not recorded (APP-BE-06).
+  final RecordedLocation? clockInLocation;
+  final RecordedLocation? clockOutLocation;
+
   bool get onBreak => breakStart != null;
 
   /// Clocked in and not out yet: breaks are possible.
@@ -84,7 +90,39 @@ class AttendanceRecord {
         autoClockedOut: json['autoClockedOut'] == true,
         breakStart: json['breakStart'] as String?,
         breakHours: (json['breakHours'] as num?)?.toDouble() ?? 0,
+        clockInLocation: RecordedLocation.tryParse(json['clockInLocation']),
+        clockOutLocation: RecordedLocation.tryParse(json['clockOutLocation']),
       );
+}
+
+/// A clock-in/out as the server recorded it (APP-BE-06): the method, and the
+/// point when the device sent one.
+class RecordedLocation {
+  const RecordedLocation({required this.method, this.latitude, this.longitude, this.accuracyM});
+
+  /// GPS, QR or MANUAL.
+  final String method;
+  final double? latitude;
+  final double? longitude;
+  final double? accuracyM;
+
+  bool get hasPoint => latitude != null && longitude != null;
+
+  /// Opens in the maps app (or the browser) on both platforms.
+  Uri? get mapUri => hasPoint
+      ? Uri.https('www.google.com', '/maps/search/', {'api': '1', 'query': '$latitude,$longitude'})
+      : null;
+
+  static RecordedLocation? tryParse(Object? json) {
+    if (json is! Map || json['method'] == null) return null;
+    double? d(Object? v) => (v as num?)?.toDouble();
+    return RecordedLocation(
+      method: '${json['method']}',
+      latitude: d(json['latitude']),
+      longitude: d(json['longitude']),
+      accuracyM: d(json['accuracyM']),
+    );
+  }
 }
 
 /// Where I clocked in/out (APP-BE-06, record-only: no geofence yet).
@@ -138,6 +176,8 @@ class MyDay {
     this.holiday = false,
     this.workedMinutes = 0,
     this.hasRegularization = false,
+    this.clockInLocation,
+    this.clockOutLocation,
   });
 
   final String date;
@@ -150,6 +190,31 @@ class MyDay {
   final bool holiday;
   final int workedMinutes;
   final bool hasRegularization;
+
+  /// Not in the month list yet (APP-BE-22); filled from `/me/today` for today.
+  final RecordedLocation? clockInLocation;
+  final RecordedLocation? clockOutLocation;
+
+  bool get hasLocation => clockInLocation != null || clockOutLocation != null;
+
+  /// This day with the locations of [record] (same day), when the day has none.
+  MyDay withLocationsOf(AttendanceRecord? record) {
+    if (record == null || record.date != date || hasLocation) return this;
+    return MyDay(
+      date: date,
+      recordId: recordId,
+      clockIn: clockIn,
+      clockOut: clockOut,
+      status: status,
+      late: late,
+      earlyDeparture: earlyDeparture,
+      holiday: holiday,
+      workedMinutes: workedMinutes,
+      hasRegularization: hasRegularization,
+      clockInLocation: record.clockInLocation,
+      clockOutLocation: record.clockOutLocation,
+    );
+  }
 
   /// A regularization needs a record and no request already made for it.
   bool get canRegularize => recordId != null && !hasRegularization;
@@ -165,6 +230,8 @@ class MyDay {
         holiday: json['holiday'] == true,
         workedMinutes: (json['workedMinutes'] as num?)?.toInt() ?? 0,
         hasRegularization: json['hasRegularization'] == true,
+        clockInLocation: RecordedLocation.tryParse(json['clockInLocation']),
+        clockOutLocation: RecordedLocation.tryParse(json['clockOutLocation']),
       );
 }
 

@@ -245,5 +245,13 @@
   "aiConsentTitle": "외부 AI 서비스로 질문을 보낼까요?",
   "aiConsentBody": "질문과 첨부 파일은 답변 생성을 위해 외부 AI 서비스(Specom AI를 통한 OpenAI)로 전송됩니다. 도우미는 근태나 프로필 데이터를 읽지 않습니다. 개인정보나 기밀 데이터를 입력하지 마세요.",
   "aiConsentAccept": "동의",
-  "privacyPolicy": "개인정보 처리방침"
+  "privacyPolicy": "개인정보 처리방침",
+  "clockInAt": "출근: {where}",
+  "clockOutAt": "퇴근: {where}",
+  "clockMethodGps": "GPS ±{meters}m",
+  "clockMethodGpsNoAccuracy": "GPS",
+  "clockMethodQr": "QR",
+  "clockMethodManual": "위치 없음",
+  "openMap": "지도에서 보기",
+  "cannotOpenMap": "지도를 열 수 없습니다"
 }

@@ -73,7 +73,7 @@ class FakeAttendance implements AttendanceRepository {
     months.add(month);
     return MyMonth.fromJson({
       'year': 2026,
-      'month': 12,
+      'month': month == null ? 12 : int.parse(month.split('-')[1]),
       'summary': {'presentDays': 1, 'lateCount': 1, 'totalHours': 8.5},
       'days': [
         {'date': '2026-12-01', 'recordId': '40', 'clockIn': '08:12:00', 'status': 'PRESENT', 'late': true},
@@ -179,6 +179,39 @@ void main() {
     await c.nextMonth();
     await c.nextMonth();
     expect(c.monthParam, '2026-12', reason: 'stops at the current month');
+  });
+
+  test("report fills today's clock-in location from /me/today (APP-BE-06)", () async {
+    final attendance = FakeAttendance()
+      ..current = TodayAttendance.fromJson({
+        'date': '2026-12-01',
+        'record': {
+          'id': '40',
+          'date': '2026-12-01',
+          'clockIn': '08:12:00',
+          'clockInLocation': {'method': 'GPS', 'latitude': 10.776, 'longitude': 106.7, 'accuracyM': 12.4},
+          'clockOutLocation': null,
+        },
+      });
+    final c = ReportController(attendance, clock: () => DateTime(2026, 12, 1));
+    await c.load();
+
+    final day = c.data.value!.days.first;
+    expect(day.clockInLocation!.method, 'GPS');
+    expect(day.clockInLocation!.mapUri.toString(), contains('query=10.776%2C106.7'));
+    expect(day.clockOutLocation, isNull);
+    expect(c.data.value!.days.last.hasLocation, isFalse, reason: 'other days keep no location');
+
+    await c.previousMonth();
+    expect(c.data.value!.days.first.hasLocation, isFalse, reason: 'only the current month has today');
+  });
+
+  test('recorded location: MANUAL has no point, missing method is no location', () {
+    final manual = RecordedLocation.tryParse({'method': 'MANUAL', 'latitude': null, 'longitude': null})!;
+    expect(manual.hasPoint, isFalse);
+    expect(manual.mapUri, isNull);
+    expect(RecordedLocation.tryParse(null), isNull);
+    expect(RecordedLocation.tryParse({'latitude': 1}), isNull);
   });
 
   test('leave type color falls back to blue when invalid', () {

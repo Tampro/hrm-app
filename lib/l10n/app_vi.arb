@@ -366,5 +366,16 @@
   "aiConsentTitle": "Gửi câu hỏi cho dịch vụ AI bên ngoài?",
   "aiConsentBody": "Câu hỏi và tệp bạn đính kèm sẽ được gửi tới dịch vụ AI bên thứ ba (OpenAI, qua Specom AI) để tạo câu trả lời. Trợ lý không đọc dữ liệu chấm công hay hồ sơ của bạn. Đừng nhập thông tin cá nhân hay dữ liệu mật.",
   "aiConsentAccept": "Đồng ý",
-  "privacyPolicy": "Chính sách quyền riêng tư"
+  "privacyPolicy": "Chính sách quyền riêng tư",
+  "clockInAt": "Vào: {where}",
+  "clockOutAt": "Ra: {where}",
+  "clockMethodGps": "GPS ±{meters} m",
+  "clockMethodGpsNoAccuracy": "GPS",
+  "clockMethodQr": "QR",
+  "clockMethodManual": "Không có vị trí",
+  "openMap": "Xem trên bản đồ",
+  "cannotOpenMap": "Không mở được bản đồ",
+  "@clockInAt": {"placeholders": {"where": {"type": "String"}}},
+  "@clockOutAt": {"placeholders": {"where": {"type": "String"}}},
+  "@clockMethodGps": {"placeholders": {"meters": {"type": "String"}}}
 }

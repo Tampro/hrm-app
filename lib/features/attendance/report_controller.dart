@@ -52,13 +52,32 @@ class ReportController extends GetxController {
         _attendance.myMonth(month: monthParam),
         _attendance.myRegularizations(),
       ]);
-      data.value = results[0] as MyMonth;
+      data.value = await _withTodayLocations(results[0] as MyMonth);
       requests.assignAll(results[1] as List<Regularization>);
     } on ApiException catch (e) {
       data.value = null;
       error.value = e.message;
     } finally {
       loading.value = false;
+    }
+  }
+
+  /// The month list has no clock-in/out location yet (APP-BE-22); `/me/today`
+  /// has it for today, so fill that one day. Best effort: a failure keeps the
+  /// month as it is.
+  Future<MyMonth> _withTodayLocations(MyMonth m) async {
+    final now = _now();
+    if (m.year != now.year || m.month != now.month) return m;
+    try {
+      final record = (await _attendance.today()).record;
+      if (record == null) return m;
+      return MyMonth(
+          year: m.year,
+          month: m.month,
+          summary: m.summary,
+          days: [for (final d in m.days) d.withLocationsOf(record)]);
+    } on ApiException {
+      return m;
     }
   }
 
