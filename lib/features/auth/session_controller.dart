@@ -4,12 +4,16 @@ import '../../core/network/api_exception.dart';
 import '../employee/data/employee.dart';
 import '../employee/data/employee_repository.dart';
 import 'data/auth_models.dart';
+import '../notifications/data/push_service.dart';
 import 'data/auth_repository.dart';
 
 /// Who is signed in: the IAM user (`/me`) and their employee profile
 /// (`/employees/me`). Lives for the whole app.
 class SessionController extends GetxService {
-  SessionController(this._auth, this._employees);
+  SessionController(this._auth, this._employees, [this._push]);
+
+  /// Push registration (APP-BE-08); optional, never blocks sign-in.
+  final PushService? _push;
 
   final AuthRepository _auth;
   final EmployeeRepository _employees;
@@ -72,6 +76,7 @@ class SessionController extends GetxService {
       employee.value = null;
       employeeError.value = e.message;
     }
+    _push?.start(locale: Get.locale?.languageCode ?? 'vi');
   }
 
   /// Saves my contact block; the profile shown everywhere is refreshed.
@@ -80,6 +85,8 @@ class SessionController extends GetxService {
   }
 
   Future<void> logout() async {
+    // Before the tokens go: the device DELETE needs them.
+    await _push?.stop();
     await _auth.logout();
     clear();
   }

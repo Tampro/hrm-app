@@ -113,6 +113,19 @@ void main() {
     expect(list.single, isA<LeaveApplication>().having((a) => a.employeeName, 'employee', 'APP TEST Nguyễn Văn Nam'));
   });
 
+  test('team leave reads fullName too (what the backend sends today)', () {
+    final a = LeaveApplication.fromJson({
+      'id': '12',
+      'employee': {'id': '221', 'fullName': 'APP TEST Nguyễn Văn Nam'},
+      'leaveType': {'id': '1', 'name': 'DEMO Phép năm'},
+      'startDate': '2026-12-24',
+      'endDate': '2026-12-24',
+      'days': 1,
+      'status': 'PENDING',
+    });
+    expect(a.employeeName, 'APP TEST Nguyễn Văn Nam');
+  });
+
   test('approvals are shown only with a team permission', () {
     final api = _api(_Recorder(null));
     final s = SessionController(AuthRepository(api, MemoryTokenStorage()), EmployeeRepository(api));

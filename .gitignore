@@ -50,3 +50,6 @@ CLAUDE.md
 e2e-mobile/artifacts/
 __pycache__/
 .pytest_cache/
+
+# Firebase client config (per environment; kept out of git)
+android/app/google-services.json

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:get/get.dart';
 
 import 'core/config/env.dart';
@@ -17,19 +18,33 @@ import 'features/holidays/data/holiday_repository.dart';
 import 'features/leave/data/leave_repository.dart';
 import 'features/media/data/media_repository.dart';
 import 'features/notifications/data/notification_repository.dart';
+import 'features/notifications/data/push_service.dart';
+import 'features/notifications/presentation/notifications_page.dart';
+import 'features/attendance/presentation/report_page.dart';
+import 'features/leave/presentation/my_leave_page.dart';
 import 'features/overtime/data/overtime_repository.dart';
+import 'features/overtime/presentation/overtime_page.dart';
+import 'features/payroll/presentation/payslip_pages.dart';
 import 'features/payroll/data/payslip_repository.dart';
 import 'l10n/gen/app_localizations.dart';
 import 'features/app/presentation/splash_page.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  registerDependencies(tokens: SecureTokenStorage());
+  var push = false;
+  try {
+    // android/app/google-services.json (git-ignored); without it push is off.
+    await Firebase.initializeApp();
+    push = true;
+  } catch (e) {
+    debugPrint('push: Firebase not initialised: $e');
+  }
+  registerDependencies(tokens: SecureTokenStorage(), push: push);
   runApp(const MyApp());
 }
 
 /// Builds the object graph once; tests pass their own [tokens] / [api].
-void registerDependencies({required TokenStorage tokens, ApiClient? api}) {
+void registerDependencies({required TokenStorage tokens, ApiClient? api, bool push = false}) {
   final client = api ??
       ApiClient(
         baseUrl: Env.apiBaseUrl,
@@ -54,9 +69,34 @@ void registerDependencies({required TokenStorage tokens, ApiClient? api}) {
     SessionController(
       AuthRepository(client, tokens, oidc),
       Get.find<EmployeeRepository>(),
+      push
+          ? PushService(DeviceRegistry(client), onForeground: _onPushForeground, onOpen: _openPush)
+          : null,
     ),
     permanent: true,
   );
+}
+
+/// A push while the app is open: show it; the bell badge refreshes on Home.
+void _onPushForeground(PushPayload p) {
+  final text = [p.title, p.body].whereType<String>().where((s) => s.isNotEmpty).join(' — ');
+  if (text.isNotEmpty) showError(text);
+}
+
+/// A tapped push opens the matching screen (deep link by refType/type).
+void _openPush(PushPayload p) {
+  switch (targetOf(p)) {
+    case PushTarget.leave:
+      Get.to(() => const MyLeavePage());
+    case PushTarget.overtime:
+      Get.to(() => const OvertimePage());
+    case PushTarget.corrections:
+      Get.to(() => const ReportPage());
+    case PushTarget.payslips:
+      Get.to(() => const PayslipListPage());
+    case PushTarget.notifications:
+      Get.to(() => const NotificationsPage());
+  }
 }
 
 void _onSessionExpired() {

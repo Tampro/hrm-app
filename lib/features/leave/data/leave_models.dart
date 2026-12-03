@@ -172,6 +172,9 @@ class LeaveApplication {
         reason: (json['reason'] as String?) ?? '',
         status: json['status'] as String?,
         managerComments: json['managerComments'] as String?,
-        employeeName: json['employee'] is Map ? (json['employee'] as Map)['name'] as String? : null,
+        // Team lists: `name` per the contract, `fullName` as the backend sends today (APP-BE-21).
+        employeeName: json['employee'] is Map
+            ? ((json['employee'] as Map)['name'] ?? (json['employee'] as Map)['fullName']) as String?
+            : null,
       );
 }
