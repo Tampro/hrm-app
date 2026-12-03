@@ -53,27 +53,24 @@ class _SplashPageState extends State<SplashPage> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     return Scaffold(
-      backgroundColor: AppColors.primary,
+      // Same look as the native launch screen (flutter_native_splash.yaml),
+      // so the hand-over to Flutter is not visible.
+      backgroundColor: AppColors.brand,
       body: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(
-              l.appName,
-              style: const TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-                color: Colors.black,
-              ),
-            ),
+            Image.asset('assets/branding/splash.png', width: 256, height: 256, semanticLabel: l.appName),
             if (_error != null) ...[
               const SizedBox(height: 16),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 32),
-                child: Text(_error!, textAlign: TextAlign.center),
+                child: Text(_error!, textAlign: TextAlign.center, style: const TextStyle(color: Colors.white)),
               ),
               TestId(TestIds.splashRetry,
-                  child: TextButton(onPressed: _start, child: Text(l.retry))),
+                  child: TextButton(
+                      onPressed: _start,
+                      child: Text(l.retry, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)))),
             ],
           ],
         ),
