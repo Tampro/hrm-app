@@ -824,4 +824,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cannotOpenMap => 'Couldn\'t open the map';
+
+  @override
+  String get errorUnexpected => 'Something went wrong';
+
+  @override
+  String errorUnexpectedStatus(String status) {
+    return 'Something went wrong ($status)';
+  }
+
+  @override
+  String get errorNoConnection =>
+      'Can\'t reach the server. Check your connection and try again.';
 }

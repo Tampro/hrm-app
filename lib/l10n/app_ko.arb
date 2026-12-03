@@ -253,5 +253,8 @@
   "clockMethodQr": "QR",
   "clockMethodManual": "위치 없음",
   "openMap": "지도에서 보기",
-  "cannotOpenMap": "지도를 열 수 없습니다"
+  "cannotOpenMap": "지도를 열 수 없습니다",
+  "errorUnexpected": "오류가 발생했습니다",
+  "errorUnexpectedStatus": "오류가 발생했습니다 ({status})",
+  "errorNoConnection": "서버에 연결할 수 없습니다. 네트워크를 확인한 후 다시 시도하세요."
 }

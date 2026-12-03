@@ -253,5 +253,8 @@
   "clockMethodQr": "QR",
   "clockMethodManual": "No location",
   "openMap": "Show on map",
-  "cannotOpenMap": "Couldn't open the map"
+  "cannotOpenMap": "Couldn't open the map",
+  "errorUnexpected": "Something went wrong",
+  "errorUnexpectedStatus": "Something went wrong ({status})",
+  "errorNoConnection": "Can't reach the server. Check your connection and try again."
 }

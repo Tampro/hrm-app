@@ -811,4 +811,15 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get cannotOpenMap => '지도를 열 수 없습니다';
+
+  @override
+  String get errorUnexpected => '오류가 발생했습니다';
+
+  @override
+  String errorUnexpectedStatus(String status) {
+    return '오류가 발생했습니다 ($status)';
+  }
+
+  @override
+  String get errorNoConnection => '서버에 연결할 수 없습니다. 네트워크를 확인한 후 다시 시도하세요.';
 }

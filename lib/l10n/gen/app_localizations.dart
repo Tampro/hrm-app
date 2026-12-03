@@ -1623,6 +1623,24 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Không mở được bản đồ'**
   String get cannotOpenMap;
+
+  /// No description provided for @errorUnexpected.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã có lỗi xảy ra'**
+  String get errorUnexpected;
+
+  /// No description provided for @errorUnexpectedStatus.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã có lỗi xảy ra ({status})'**
+  String errorUnexpectedStatus(String status);
+
+  /// No description provided for @errorNoConnection.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.'**
+  String get errorNoConnection;
 }
 
 class _AppLocalizationsDelegate
