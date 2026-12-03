@@ -5,7 +5,7 @@ import 'package:attendance/features/notifications/data/notification_models.dart'
 import 'package:attendance/features/notifications/data/notification_repository.dart';
 import 'package:attendance/features/notifications/presentation/announcement_page.dart';
 import 'package:attendance/l10n/gen/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 

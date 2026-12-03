@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 
 import 'core/config/env.dart';
@@ -63,17 +62,27 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetMaterialApp(
+    // material_ui's MaterialApp, not GetMaterialApp: GetMaterialApp builds
+    // package:flutter/material types (ThemeData, ScaffoldMessenger) that are
+    // distinct from material_ui's. GetX keeps DI and navigation through its
+    // navigator key and observer (Get.to/off/back, Get.context).
+    return MaterialApp(
+      navigatorKey: Get.key,
+      navigatorObservers: [GetObserver()],
       debugShowCheckedModeBanner: false,
       onGenerateTitle: (context) => AppLocalizations.of(context).appName,
       scaffoldMessengerKey: scaffoldMessengerKey,
       theme: ThemeData(scaffoldBackgroundColor: Colors.white),
+      // material_ui: one list covers Flutter, Material and Cupertino strings.
       localizationsDelegates: const [
         AppLocalizations.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ],
+      // GetX's page routes and action_slider still import
+      // package:flutter/material.dart: bridge Theme and MaterialLocalizations
+      // for them until they migrate.
+      // ignore: deprecated_member_use
+      builder: (context, child) => MaterialUiCompatibilityBridge(child: child!),
       supportedLocales: AppLocalizations.supportedLocales,
       // Vietnamese unless the device asks for English or Korean.
       localeResolutionCallback: (locale, supported) => supported.firstWhere(

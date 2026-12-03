@@ -6,7 +6,7 @@ import 'package:attendance/features/auth/session_controller.dart';
 import 'package:attendance/l10n/gen/app_localizations.dart';
 import 'package:attendance/features/app/presentation/main_shell.dart';
 import 'package:attendance/features/onboarding/presentation/onboarding_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 
 /// Restores the stored session: valid → main screen, expired → login,
