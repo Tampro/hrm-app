@@ -2,7 +2,7 @@ import 'package:attendance/core/network/api_exception.dart';
 import 'package:attendance/core/ui/app_theme.dart';
 import 'package:attendance/features/auth/session_controller.dart';
 import 'package:attendance/l10n/gen/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 
 /// `PUT /me/password`.

@@ -5,7 +5,7 @@ import 'package:attendance/features/attendance/data/attendance_models.dart';
 import 'package:attendance/features/attendance/data/attendance_repository.dart';
 import 'package:attendance/features/attendance/report_controller.dart';
 import 'package:attendance/l10n/gen/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 
 String recordStatusLabel(AppLocalizations l, String? status) => switch (status) {

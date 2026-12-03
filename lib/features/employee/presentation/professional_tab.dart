@@ -1,5 +1,5 @@
 import 'package:attendance/features/employee/presentation/profile_fields.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ProfessionalTab extends StatelessWidget {
   const ProfessionalTab({super.key});

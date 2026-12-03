@@ -6,7 +6,7 @@ import 'package:attendance/features/leave/data/leave_repository.dart';
 import 'package:attendance/features/leave/presentation/leave_apply_page.dart';
 import 'package:attendance/l10n/gen/app_localizations.dart';
 import 'package:attendance/features/attendance/presentation/report_page.dart' show requestStatusLabel;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 
 /// Activity tab: my leave requests (`/attendance/me/leave/applications`),

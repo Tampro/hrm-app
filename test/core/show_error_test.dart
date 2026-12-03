@@ -1,11 +1,10 @@
 import 'package:attendance/core/ui/app_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:get/get.dart';
 
 void main() {
   testWidgets('showError displays a SnackBar without a BuildContext', (tester) async {
-    await tester.pumpWidget(GetMaterialApp(
+    await tester.pumpWidget(MaterialApp(
       scaffoldMessengerKey: scaffoldMessengerKey,
       home: const Scaffold(body: SizedBox()),
     ));
