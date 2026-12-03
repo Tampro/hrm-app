@@ -712,4 +712,64 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get leaveUpdated => 'Đã cập nhật đơn nghỉ';
+
+  @override
+  String get aiAssistant => 'Trợ lý AI';
+
+  @override
+  String get aiSubtitle => 'Hỏi về quy định, quy trình, hướng dẫn nội bộ';
+
+  @override
+  String get aiPrivacyNote => 'Không nhập thông tin cá nhân hay dữ liệu mật.';
+
+  @override
+  String get aiAttachWarning =>
+      'Tài liệu được gửi tới dịch vụ AI bên ngoài (OpenAI). Không đính kèm tài liệu chứa dữ liệu cá nhân hay mật.';
+
+  @override
+  String get aiAskHint => 'Nhập câu hỏi…';
+
+  @override
+  String get aiAnswering => 'Đang trả lời…';
+
+  @override
+  String get aiNewConversation => 'Cuộc trò chuyện mới';
+
+  @override
+  String get aiStop => 'Dừng';
+
+  @override
+  String get aiSend => 'Gửi';
+
+  @override
+  String get aiRetry => 'Hỏi lại';
+
+  @override
+  String get aiUnavailable => 'Trợ lý AI chưa sẵn sàng. Vui lòng thử lại sau.';
+
+  @override
+  String get aiNoErpData =>
+      'Trợ lý không đọc dữ liệu chấm công hay hồ sơ của bạn.';
+
+  @override
+  String get aiSuggestion1 => 'Quy trình xin nghỉ phép năm như thế nào?';
+
+  @override
+  String get aiSuggestion2 => 'Quy định làm thêm giờ của công ty?';
+
+  @override
+  String get aiSuggestion3 => 'Khi quên chấm công thì phải làm gì?';
+
+  @override
+  String get aiTooManyFiles => 'Tối đa 6 tệp cho một câu hỏi';
+
+  @override
+  String get aiFileType =>
+      'Chỉ nhận ảnh png/jpg/webp và tài liệu xlsx/docx/sql/csv/json/md (không nhận PDF)';
+
+  @override
+  String get aiFileSize => 'Ảnh tối đa 5 MB, tài liệu tối đa 25 MB';
+
+  @override
+  String get aiStopped => 'Đã dừng';
 }

@@ -7,6 +7,8 @@ import 'core/device/location_service.dart';
 import 'core/network/api_client.dart';
 import 'core/storage/token_storage.dart';
 import 'core/ui/app_theme.dart';
+import 'features/ai_chat/ai_chat_controller.dart';
+import 'features/ai_chat/data/ai_chat_repository.dart';
 import 'features/approvals/data/team_leave_repository.dart';
 import 'features/approvals/data/team_regularization_repository.dart';
 import 'features/attendance/data/attendance_repository.dart';
@@ -77,6 +79,7 @@ void registerDependencies({required TokenStorage tokens, ApiClient? api, bool pu
     ),
     permanent: true,
   );
+  Get.put(AiChatController(AiChatRepository(client), Get.find<SessionController>()), permanent: true);
 }
 
 /// A push while the app is open: show it; the bell badge refreshes on Home.

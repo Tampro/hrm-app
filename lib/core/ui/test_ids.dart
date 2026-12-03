@@ -111,6 +111,16 @@ class TestIds {
   static const decisionComments = 'decision_comments';
   static const decisionConfirm = 'decision_confirm';
 
+  static const homeAi = 'home_ai';
+  static const aiInput = 'ai_input';
+  static const aiSend = 'ai_send';
+  static const aiStop = 'ai_stop';
+  static const aiAttach = 'ai_attach';
+  static const aiNew = 'ai_new';
+  static const aiPrivacyNote = 'ai_privacy_note';
+  static String aiMessage(int index) => 'ai_message_$index';
+  static String aiError(int index) => 'ai_error_$index';
+
   static const navHome = 'nav_home';
   static const navActivity = 'nav_activity';
   static const navReport = 'nav_report';

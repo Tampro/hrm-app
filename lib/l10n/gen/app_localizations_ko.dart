@@ -703,4 +703,63 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get leaveUpdated => '휴가 신청을 수정했습니다';
+
+  @override
+  String get aiAssistant => 'AI 도우미';
+
+  @override
+  String get aiSubtitle => '사내 규정·절차·가이드 질문';
+
+  @override
+  String get aiPrivacyNote => '개인정보나 기밀 데이터를 입력하지 마세요.';
+
+  @override
+  String get aiAttachWarning =>
+      '파일은 외부 AI 서비스(OpenAI)로 전송됩니다. 개인정보나 기밀이 담긴 문서는 첨부하지 마세요.';
+
+  @override
+  String get aiAskHint => '질문을 입력하세요…';
+
+  @override
+  String get aiAnswering => '답변 중…';
+
+  @override
+  String get aiNewConversation => '새 대화';
+
+  @override
+  String get aiStop => '중지';
+
+  @override
+  String get aiSend => '보내기';
+
+  @override
+  String get aiRetry => '다시 질문';
+
+  @override
+  String get aiUnavailable => 'AI 도우미를 아직 사용할 수 없습니다. 나중에 다시 시도하세요.';
+
+  @override
+  String get aiNoErpData => '도우미는 근태·프로필 데이터를 읽지 않습니다.';
+
+  @override
+  String get aiSuggestion1 => '연차 휴가 신청 절차는?';
+
+  @override
+  String get aiSuggestion2 => '회사 초과 근무 규정은?';
+
+  @override
+  String get aiSuggestion3 => '출근 체크를 잊었을 때는?';
+
+  @override
+  String get aiTooManyFiles => '질문당 최대 6개 파일';
+
+  @override
+  String get aiFileType =>
+      'png/jpg/webp 이미지와 xlsx/docx/sql/csv/json/md 문서만 가능 (PDF 불가)';
+
+  @override
+  String get aiFileSize => '이미지 5MB, 문서 25MB 이하';
+
+  @override
+  String get aiStopped => '중지됨';
 }

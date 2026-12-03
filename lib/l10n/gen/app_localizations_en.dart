@@ -713,4 +713,66 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get leaveUpdated => 'Leave request updated';
+
+  @override
+  String get aiAssistant => 'AI assistant';
+
+  @override
+  String get aiSubtitle => 'Ask about company rules, processes and guides';
+
+  @override
+  String get aiPrivacyNote =>
+      'Do not enter personal information or confidential data.';
+
+  @override
+  String get aiAttachWarning =>
+      'Files are sent to an external AI service (OpenAI). Do not attach documents with personal or confidential data.';
+
+  @override
+  String get aiAskHint => 'Ask a question…';
+
+  @override
+  String get aiAnswering => 'Answering…';
+
+  @override
+  String get aiNewConversation => 'New conversation';
+
+  @override
+  String get aiStop => 'Stop';
+
+  @override
+  String get aiSend => 'Send';
+
+  @override
+  String get aiRetry => 'Ask again';
+
+  @override
+  String get aiUnavailable =>
+      'The AI assistant is not available yet. Please try again later.';
+
+  @override
+  String get aiNoErpData =>
+      'The assistant cannot read your attendance or profile data.';
+
+  @override
+  String get aiSuggestion1 => 'How do I apply for annual leave?';
+
+  @override
+  String get aiSuggestion2 => 'What are the company\'s overtime rules?';
+
+  @override
+  String get aiSuggestion3 => 'What should I do if I forgot to clock in?';
+
+  @override
+  String get aiTooManyFiles => 'At most 6 files per question';
+
+  @override
+  String get aiFileType =>
+      'Only png/jpg/webp images and xlsx/docx/sql/csv/json/md documents (no PDF)';
+
+  @override
+  String get aiFileSize => 'Images up to 5 MB, documents up to 25 MB';
+
+  @override
+  String get aiStopped => 'Stopped';
 }
