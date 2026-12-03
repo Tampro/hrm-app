@@ -146,9 +146,13 @@ class LeaveApplication {
     this.reason = '',
     this.status,
     this.managerComments,
+    this.employeeName,
   });
 
   final String id;
+
+  /// Set on my team's requests (APP-BE-09).
+  final String? employeeName;
   final LeaveTypeRef leaveType;
   final String startDate;
   final String endDate;
@@ -168,5 +172,6 @@ class LeaveApplication {
         reason: (json['reason'] as String?) ?? '',
         status: json['status'] as String?,
         managerComments: json['managerComments'] as String?,
+        employeeName: json['employee'] is Map ? (json['employee'] as Map)['name'] as String? : null,
       );
 }

@@ -6,6 +6,7 @@ import 'core/device/location_service.dart';
 import 'core/network/api_client.dart';
 import 'core/storage/token_storage.dart';
 import 'core/ui/app_theme.dart';
+import 'features/approvals/data/team_leave_repository.dart';
 import 'features/attendance/data/attendance_repository.dart';
 import 'features/auth/data/auth_repository.dart';
 import 'features/auth/presentation/login_page.dart';
@@ -15,6 +16,7 @@ import 'features/holidays/data/holiday_repository.dart';
 import 'features/leave/data/leave_repository.dart';
 import 'features/media/data/media_repository.dart';
 import 'features/notifications/data/notification_repository.dart';
+import 'features/overtime/data/overtime_repository.dart';
 import 'features/payroll/data/payslip_repository.dart';
 import 'l10n/gen/app_localizations.dart';
 import 'features/app/presentation/splash_page.dart';
@@ -42,6 +44,8 @@ void registerDependencies({required TokenStorage tokens, ApiClient? api}) {
   Get.put(EmployeeRepository(client), permanent: true);
   Get.put(HolidayRepository(client), permanent: true);
   Get.put(MediaRepository(client), permanent: true);
+  Get.put(OvertimeRepository(client), permanent: true);
+  Get.put(TeamLeaveRepository(client), permanent: true);
   Get.put<LocationService>(GeolocatorLocationService(), permanent: true);
   Get.put(
     SessionController(

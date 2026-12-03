@@ -88,6 +88,14 @@ class HomePage(BasePage):
         self.tap("home_bell")
         return NotificationsPage(self.driver)
 
+    def open_overtime(self) -> "OvertimePage":
+        self.tap("home_overtime")
+        return OvertimePage(self.driver)
+
+    def open_approvals(self) -> "ApprovalsPage":
+        self.tap("home_approvals")
+        return ApprovalsPage(self.driver)
+
     def open_apply_leave(self) -> "LeaveApplyPage":
         self.tap(self.APPLY_LEAVE)
         return LeaveApplyPage(self.driver)
@@ -245,3 +253,27 @@ class EditContactPage(BasePage):
 
     def save(self) -> None:
         self.tap(self.SAVE)
+
+
+class OvertimePage(BasePage):
+    def register(self, work_date: str, hours: str, reason: str) -> None:
+        self.tap("overtime_register")
+        self.el("overtime_rate")
+        self.type("overtime_date", work_date)
+        self.type("overtime_hours", hours)
+        self.type("overtime_reason", reason)
+        self.tap("overtime_submit")
+
+
+class ApprovalsPage(BasePage):
+    def open_overtime_tab(self) -> None:
+        self.tap("approvals_overtime_tab")
+
+    def open_leave_tab(self) -> None:
+        self.tap("approvals_leave_tab")
+
+    def decide(self, request_id: str, approve: bool, comments: str = "") -> None:
+        self.tap(("approve_" if approve else "reject_") + request_id)
+        if comments:
+            self.type("decision_comments", comments)
+        self.tap("decision_confirm")

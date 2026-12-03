@@ -630,4 +630,72 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tooManyRequests =>
       'Too many attempts, please try again in a few minutes';
+
+  @override
+  String get myOvertime => 'My overtime';
+
+  @override
+  String get registerOvertime => 'Register overtime';
+
+  @override
+  String get overtimeRate => 'Rate';
+
+  @override
+  String get workDate => 'Work date';
+
+  @override
+  String get plannedHours => 'Planned hours';
+
+  @override
+  String get actualHours => 'Actual hours';
+
+  @override
+  String get confirmActualHours => 'Confirm actual hours';
+
+  @override
+  String get hoursRange => 'Between 0.25 and 24 hours';
+
+  @override
+  String hoursShort(String hours) {
+    return '$hours h';
+  }
+
+  @override
+  String get noOvertime => 'No overtime requests yet';
+
+  @override
+  String get noOvertimeRates =>
+      'No overtime rate is available. Please contact HR.';
+
+  @override
+  String get overtimeSent => 'Overtime request sent to your manager';
+
+  @override
+  String get overtimeCancelled => 'Overtime request cancelled';
+
+  @override
+  String get approvals => 'Approvals';
+
+  @override
+  String pendingForMe(String count) {
+    return 'Waiting for my approval: $count';
+  }
+
+  @override
+  String get noPendingApprovals => 'Nothing to approve';
+
+  @override
+  String get approve => 'Approve';
+
+  @override
+  String get reject => 'Reject';
+
+  @override
+  String get commentsOptional => 'Comments (optional)';
+
+  @override
+  String get approvedDone => 'Approved';
+
+  @override
+  String get rejectedDone => 'Rejected';
 }

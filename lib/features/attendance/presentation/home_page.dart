@@ -1,5 +1,7 @@
 import 'package:action_slider/action_slider.dart';
 import 'package:attendance/core/device/location_service.dart';
+import 'package:attendance/features/approvals/presentation/approvals_page.dart';
+import 'package:attendance/features/overtime/presentation/overtime_page.dart';
 import 'package:attendance/core/ui/app_theme.dart';
 import 'package:attendance/core/ui/test_ids.dart';
 import 'package:attendance/features/attendance/data/attendance_models.dart';
@@ -118,6 +120,33 @@ class _HomePageState extends State<HomePage> {
               ),
               if (today.record != null && (today.record!.isOpen || today.record!.breakHours > 0))
                 Padding(padding: const EdgeInsets.only(top: 10), child: _breakCard(l, today.record!)),
+              const SizedBox(height: 10),
+              TestId(
+                TestIds.homeOvertime,
+                child: Card(
+                  child: ListTile(
+                    leading: const Icon(Icons.more_time),
+                    title: Text(l.overtime),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => Get.to(() => const OvertimePage()),
+                  ),
+                ),
+              ),
+              if (canApproveTeam(Get.find<SessionController>()))
+                TestId(
+                  TestIds.homeApprovals,
+                  child: Card(
+                    child: ListTile(
+                      leading: const Icon(Icons.fact_check),
+                      title: Text(l.approvals),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () async {
+                        await Get.to(() => const ApprovalsPage());
+                        c.load();
+                      },
+                    ),
+                  ),
+                ),
               const SizedBox(height: 16),
               _LeaveSection(leave: c.leave.value, l: l),
               const SizedBox(height: 80),

@@ -621,4 +621,71 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get tooManyRequests => '요청이 너무 많습니다. 잠시 후 다시 시도하세요';
+
+  @override
+  String get myOvertime => '내 초과 근무';
+
+  @override
+  String get registerOvertime => '초과 근무 신청';
+
+  @override
+  String get overtimeRate => '배율';
+
+  @override
+  String get workDate => '근무일';
+
+  @override
+  String get plannedHours => '예정 시간';
+
+  @override
+  String get actualHours => '실제 시간';
+
+  @override
+  String get confirmActualHours => '실제 시간 확인';
+
+  @override
+  String get hoursRange => '0.25~24시간';
+
+  @override
+  String hoursShort(String hours) {
+    return '$hours시간';
+  }
+
+  @override
+  String get noOvertime => '초과 근무 신청이 없습니다';
+
+  @override
+  String get noOvertimeRates => '사용 가능한 초과 근무 배율이 없습니다. 인사팀에 문의하세요.';
+
+  @override
+  String get overtimeSent => '초과 근무 신청을 보냈습니다';
+
+  @override
+  String get overtimeCancelled => '초과 근무 신청을 취소했습니다';
+
+  @override
+  String get approvals => '승인';
+
+  @override
+  String pendingForMe(String count) {
+    return '내 승인 대기: $count';
+  }
+
+  @override
+  String get noPendingApprovals => '승인 대기 건이 없습니다';
+
+  @override
+  String get approve => '승인';
+
+  @override
+  String get reject => '반려';
+
+  @override
+  String get commentsOptional => '메모 (선택)';
+
+  @override
+  String get approvedDone => '승인했습니다';
+
+  @override
+  String get rejectedDone => '반려했습니다';
 }

@@ -847,7 +847,7 @@ abstract class AppLocalizations {
   /// No description provided for @overtime.
   ///
   /// In vi, this message translates to:
-  /// **'Làm thêm giờ'**
+  /// **'Tăng ca'**
   String get overtime;
 
   /// No description provided for @earnings.
@@ -1269,6 +1269,132 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Thao tác quá nhanh, vui lòng thử lại sau ít phút'**
   String get tooManyRequests;
+
+  /// No description provided for @myOvertime.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tăng ca của tôi'**
+  String get myOvertime;
+
+  /// No description provided for @registerOvertime.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đăng ký tăng ca'**
+  String get registerOvertime;
+
+  /// No description provided for @overtimeRate.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hệ số'**
+  String get overtimeRate;
+
+  /// No description provided for @workDate.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngày làm'**
+  String get workDate;
+
+  /// No description provided for @plannedHours.
+  ///
+  /// In vi, this message translates to:
+  /// **'Số giờ dự kiến'**
+  String get plannedHours;
+
+  /// No description provided for @actualHours.
+  ///
+  /// In vi, this message translates to:
+  /// **'Số giờ thực tế'**
+  String get actualHours;
+
+  /// No description provided for @confirmActualHours.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xác nhận giờ thực tế'**
+  String get confirmActualHours;
+
+  /// No description provided for @hoursRange.
+  ///
+  /// In vi, this message translates to:
+  /// **'Từ 0,25 đến 24 giờ'**
+  String get hoursRange;
+
+  /// No description provided for @hoursShort.
+  ///
+  /// In vi, this message translates to:
+  /// **'{hours} giờ'**
+  String hoursShort(String hours);
+
+  /// No description provided for @noOvertime.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có đơn tăng ca'**
+  String get noOvertime;
+
+  /// No description provided for @noOvertimeRates.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có hệ số tăng ca nào. Liên hệ HR.'**
+  String get noOvertimeRates;
+
+  /// No description provided for @overtimeSent.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã gửi đơn tăng ca, chờ quản lý duyệt'**
+  String get overtimeSent;
+
+  /// No description provided for @overtimeCancelled.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã hủy đơn tăng ca'**
+  String get overtimeCancelled;
+
+  /// No description provided for @approvals.
+  ///
+  /// In vi, this message translates to:
+  /// **'Duyệt đơn'**
+  String get approvals;
+
+  /// No description provided for @pendingForMe.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đơn chờ tôi duyệt: {count}'**
+  String pendingForMe(String count);
+
+  /// No description provided for @noPendingApprovals.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không có đơn nào chờ duyệt'**
+  String get noPendingApprovals;
+
+  /// No description provided for @approve.
+  ///
+  /// In vi, this message translates to:
+  /// **'Duyệt'**
+  String get approve;
+
+  /// No description provided for @reject.
+  ///
+  /// In vi, this message translates to:
+  /// **'Từ chối'**
+  String get reject;
+
+  /// No description provided for @commentsOptional.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú (không bắt buộc)'**
+  String get commentsOptional;
+
+  /// No description provided for @approvedDone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã duyệt'**
+  String get approvedDone;
+
+  /// No description provided for @rejectedDone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã từ chối'**
+  String get rejectedDone;
 }
 
 class _AppLocalizationsDelegate

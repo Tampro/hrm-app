@@ -9,7 +9,10 @@ import 'package:attendance/features/attendance/data/attendance_repository.dart';
 import 'package:attendance/features/auth/session_controller.dart';
 import 'package:attendance/features/employee/data/employee.dart';
 import 'package:attendance/features/employee/data/employee_repository.dart';
+import 'package:attendance/features/approvals/data/team_leave_repository.dart';
 import 'package:attendance/features/holidays/data/holiday_repository.dart';
+import 'package:attendance/features/media/data/media_repository.dart';
+import 'package:attendance/features/overtime/data/overtime_repository.dart';
 import 'package:attendance/features/leave/data/leave_repository.dart';
 import 'package:attendance/features/notifications/data/notification_models.dart';
 import 'package:attendance/features/notifications/data/notification_repository.dart';
@@ -31,6 +34,9 @@ void main() {
     expect(Get.find<NotificationRepository>(), isNotNull);
     expect(Get.find<EmployeeRepository>(), isNotNull);
     expect(Get.find<HolidayRepository>(), isNotNull);
+    expect(Get.find<OvertimeRepository>(), isNotNull);
+    expect(Get.find<TeamLeaveRepository>(), isNotNull);
+    expect(Get.find<MediaRepository>(), isNotNull);
     expect(Get.find<SessionController>(), isNotNull);
   });
 
