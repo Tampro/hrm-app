@@ -7,6 +7,7 @@ import '../../../core/ui/test_ids.dart';
 import '../../../l10n/gen/app_localizations.dart';
 import 'package:attendance/features/app/presentation/main_shell.dart';
 import '../data/auth_models.dart';
+import '../data/oidc_auth.dart';
 import '../session_controller.dart';
 import 'first_login_page.dart';
 import 'forgot_password_page.dart';
@@ -23,6 +24,7 @@ class _LoginPageState extends State<LoginPage> {
   final _username = TextEditingController();
   final _password = TextEditingController();
   bool _loading = false;
+  bool _ssoLoading = false;
 
   @override
   void dispose() {
@@ -52,9 +54,27 @@ class _LoginPageState extends State<LoginPage> {
     }
   }
 
+  /// Keycloak in the system browser (APP-BE-11). Closing the browser is not an error.
+  Future<void> _sso(AppLocalizations l) async {
+    setState(() => _ssoLoading = true);
+    try {
+      await Get.find<SessionController>().loginWithSso();
+      Get.offAll(() => const MainShell());
+    } on OidcCancelled {
+      // The user closed the browser.
+    } on ApiException catch (e) {
+      showError(e.message);
+    } catch (_) {
+      showError(l.ssoFailed);
+    } finally {
+      if (mounted) setState(() => _ssoLoading = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    final sso = Get.find<SessionController>().ssoAvailable;
     String? required(String? v) =>
         (v == null || v.trim().isEmpty) ? l.fieldRequired : null;
     return Scaffold(
@@ -81,6 +101,13 @@ class _LoginPageState extends State<LoginPage> {
                     subtitle: Text(l.loginSubtitle),
                   ),
                   const SizedBox(height: 20),
+                  if (sso) ...[
+                    PrimaryButton(label: l.ssoLogin, loading: _ssoLoading, onPressed: _loading ? null : () => _sso(l), testId: TestIds.loginSso),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      child: Text(l.orPassword, textAlign: TextAlign.center, style: const TextStyle(color: Colors.grey)),
+                    ),
+                  ],
                   TestId(TestIds.loginUsername, child: TextFormField(
                     controller: _username,
                     keyboardType: TextInputType.emailAddress,
@@ -116,7 +143,7 @@ class _LoginPageState extends State<LoginPage> {
                   PrimaryButton(
                       label: l.login,
                       loading: _loading,
-                      onPressed: _submit,
+                      onPressed: _ssoLoading ? null : _submit,
                       testId: TestIds.loginSubmit),
                 ],
               ),

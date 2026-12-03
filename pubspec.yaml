@@ -49,6 +49,7 @@ dependencies:
   uuid: ^4.6.0
   geolocator: ^14.1.2
   file_picker: ^13.4.1
+  flutter_appauth: ^13.1.0
 dev_dependencies:
   flutter_test:
     sdk: flutter

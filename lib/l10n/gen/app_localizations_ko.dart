@@ -688,4 +688,13 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get rejectedDone => '반려했습니다';
+
+  @override
+  String get ssoLogin => '회사 계정으로 로그인';
+
+  @override
+  String get orPassword => '또는 비밀번호로 로그인';
+
+  @override
+  String get ssoFailed => '브라우저 로그인에 실패했습니다';
 }

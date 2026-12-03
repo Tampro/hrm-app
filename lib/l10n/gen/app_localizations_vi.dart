@@ -697,4 +697,13 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get rejectedDone => 'Đã từ chối';
+
+  @override
+  String get ssoLogin => 'Đăng nhập bằng tài khoản công ty';
+
+  @override
+  String get orPassword => 'hoặc đăng nhập bằng mật khẩu';
+
+  @override
+  String get ssoFailed => 'Không đăng nhập được qua trình duyệt';
 }

@@ -1,13 +1,20 @@
 import '../../../core/network/api_client.dart';
 import '../../../core/storage/token_storage.dart';
 import 'auth_models.dart';
+import 'oidc_auth.dart';
 
 /// IAM login facade (`/auth/*`) and `/me`.
 class AuthRepository {
-  AuthRepository(this._api, this._tokens);
+  AuthRepository(this._api, this._tokens, [this.oidc]);
 
   final ApiClient _api;
   final TokenStorage _tokens;
+
+  /// Set when an OIDC issuer is configured (APP-BE-11); null = password login only.
+  final OidcAuth? oidc;
+
+  /// Sign in through Keycloak in the system browser (throws [OidcCancelled]).
+  Future<void> loginWithSso() => oidc!.signIn();
 
   Future<bool> get hasSession async => await _tokens.refreshToken != null;
 
@@ -56,7 +63,9 @@ class AuthRepository {
   Future<void> logout() async {
     final refreshToken = await _tokens.refreshToken;
     try {
-      if (refreshToken != null) {
+      if (await _tokens.mode == AuthMode.oidc) {
+        await oidc?.signOut();
+      } else if (refreshToken != null) {
         await _api.post<dynamic>('/auth/logout',
             body: {'refreshToken': refreshToken});
       }

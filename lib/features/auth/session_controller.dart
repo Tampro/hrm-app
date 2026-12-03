@@ -48,6 +48,14 @@ class SessionController extends GetxService {
     await loadProfile();
   }
 
+  /// Keycloak sign-in in the browser (APP-BE-11), then my profile.
+  bool get ssoAvailable => _auth.oidc != null;
+
+  Future<void> loginWithSso() async {
+    await _auth.loginWithSso();
+    await loadProfile();
+  }
+
   Future<void> forgotPassword(String email) => _auth.forgotPassword(email);
 
   Future<void> changePassword(String current, String next) =>

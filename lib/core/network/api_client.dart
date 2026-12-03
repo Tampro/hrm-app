@@ -91,7 +91,15 @@ class ApiClient {
     }
   }
 
+  /// Refreshes a Keycloak (PKCE) session; set by the app when OIDC is configured.
+  /// Password sessions keep using the IAM facade below.
+  Future<bool> Function()? oidcRefresher;
+
   Future<bool> _refresh() async {
+    if (await tokens.mode == AuthMode.oidc) {
+      final refresher = oidcRefresher;
+      return refresher != null && await refresher();
+    }
     final refreshToken = await tokens.refreshToken;
     if (refreshToken == null) return false;
     try {

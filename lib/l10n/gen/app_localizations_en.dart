@@ -698,4 +698,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rejectedDone => 'Rejected';
+
+  @override
+  String get ssoLogin => 'Sign in with company account';
+
+  @override
+  String get orPassword => 'or sign in with a password';
+
+  @override
+  String get ssoFailed => 'Browser sign-in failed';
 }

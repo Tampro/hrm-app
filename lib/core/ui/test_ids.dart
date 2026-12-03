@@ -9,6 +9,7 @@ class TestIds {
   static const loginPassword = 'login_password';
   static const loginSubmit = 'login_submit';
   static const loginForgot = 'login_forgot';
+  static const loginSso = 'login_sso';
 
   static const firstLoginNew = 'first_login_new';
   static const firstLoginConfirm = 'first_login_confirm';

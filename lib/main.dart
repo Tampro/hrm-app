@@ -9,6 +9,7 @@ import 'core/ui/app_theme.dart';
 import 'features/approvals/data/team_leave_repository.dart';
 import 'features/attendance/data/attendance_repository.dart';
 import 'features/auth/data/auth_repository.dart';
+import 'features/auth/data/oidc_auth.dart';
 import 'features/auth/presentation/login_page.dart';
 import 'features/auth/session_controller.dart';
 import 'features/employee/data/employee_repository.dart';
@@ -36,6 +37,8 @@ void registerDependencies({required TokenStorage tokens, ApiClient? api}) {
         languageCode: Get.deviceLocale?.languageCode ?? 'vi',
       );
   client.onSessionExpired = _onSessionExpired;
+  final oidc = Env.oidcIssuer.isEmpty ? null : OidcAuth(OidcConfig(issuer: Env.oidcIssuer), tokens);
+  client.oidcRefresher = oidc?.refresh;
   Get.put<ApiClient>(client, permanent: true);
   Get.put(AttendanceRepository(client), permanent: true);
   Get.put(LeaveRepository(client), permanent: true);
@@ -49,7 +52,7 @@ void registerDependencies({required TokenStorage tokens, ApiClient? api}) {
   Get.put<LocationService>(GeolocatorLocationService(), permanent: true);
   Get.put(
     SessionController(
-      AuthRepository(client, tokens),
+      AuthRepository(client, tokens, oidc),
       Get.find<EmployeeRepository>(),
     ),
     permanent: true,
