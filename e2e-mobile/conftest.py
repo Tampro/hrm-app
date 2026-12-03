@@ -164,7 +164,13 @@ def api(credentials):
 def _make_api(credentials):
     """Direct gateway access as a user, for preconditions and cleanup only
     (the behaviour under test always goes through the UI)."""
-    status, body = _call("POST", "/auth/login", {"username": credentials[0], "password": credentials[1]})
+    import time
+    # 503/504 COMMON_007 = an upstream still starting (e.g. right after a deploy): retry a few times.
+    for attempt in range(6):
+        status, body = _call("POST", "/auth/login", {"username": credentials[0], "password": credentials[1]})
+        if status not in (503, 504):
+            break
+        time.sleep(10)
     assert status == 200, body
     token = body["data"]["accessToken"]
 

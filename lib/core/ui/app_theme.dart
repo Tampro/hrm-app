@@ -4,7 +4,11 @@ import 'test_ids.dart';
 /// Stable id for UI automation (Appium): becomes the Android `resource-id`
 /// and the iOS `accessibilityIdentifier`. Keep ids in [TestIds].
 class TestId extends StatelessWidget {
-  const TestId(this.id, {super.key, required this.child});
+  /// Keyed by [id] (unless a key is given): in a list whose children come and go
+  /// (e.g. the holiday card on Home), Flutter would otherwise reuse the element by
+  /// position and Android keeps the old resource-id on the moved node, so one card
+  /// ends up with another card's id.
+  TestId(this.id, {Key? key, required this.child}) : super(key: key ?? ValueKey<String>('test-id:$id'));
 
   final String id;
   final Widget child;

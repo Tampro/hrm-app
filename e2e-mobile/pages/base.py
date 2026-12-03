@@ -29,7 +29,18 @@ class BasePage:
             return False
 
     def tap(self, test_id: str) -> None:
-        self.wait().until(EC.element_to_be_clickable((AppiumBy.ID, test_id))).click()
+        """Tap once the element has stopped moving: Home lays out in steps (holiday
+        card, balances) and a tap computed mid-layout lands on the card below."""
+        self.wait().until(EC.element_to_be_clickable((AppiumBy.ID, test_id)))
+        self.wait().until(lambda _: self._stable(test_id)).click()
+
+    def _stable(self, test_id: str):
+        """The element when two reads 300 ms apart give the same rectangle, else False."""
+        import time
+        first = self.driver.find_element(AppiumBy.ID, test_id).rect
+        time.sleep(0.3)
+        element = self.driver.find_element(AppiumBy.ID, test_id)
+        return element if element.rect == first else False
 
     def type(self, test_id: str, text: str) -> None:
         """Tap the field, then type into the EditText Flutter exposes inside it."""

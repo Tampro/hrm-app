@@ -6,9 +6,11 @@ class OnboardingPage(BasePage):
     SIGN_IN = "onboarding_sign_in"
 
     def is_open(self) -> bool:
-        return self.is_shown(self.SIGN_IN)
+        # First launch after a reinstall (Firebase init, cold emulator) can take a while.
+        return self.is_shown(self.SIGN_IN, timeout=90)
 
     def go_to_login(self) -> "LoginPage":
+        self.is_open()
         self.tap(self.SIGN_IN)
         return LoginPage(self.driver)
 
