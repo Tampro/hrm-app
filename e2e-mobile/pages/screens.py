@@ -31,6 +31,13 @@ class LoginPage(BasePage):
         self.tap(self.FORGOT)
         return ForgotPasswordPage(self.driver)
 
+    def login(self, username: str, password: str) -> None:
+        self.type(self.USERNAME, username)
+        self.type(self.PASSWORD, password)
+        # hide_keyboard() fails on Flutter text fields ("cannot be hidden");
+        # the button stays reachable inside the scroll view, so just tap it.
+        self.tap(self.SUBMIT)
+
 
 class ForgotPasswordPage(BasePage):
     """Forgot password with an emailed 6-digit code (APP-BE-10)."""
@@ -53,13 +60,6 @@ class ForgotPasswordPage(BasePage):
         self.type(self.NEW_PASSWORD, new_password)
         self.type(self.CONFIRM_PASSWORD, new_password)
         self.tap(self.RESET)
-
-    def login(self, username: str, password: str) -> None:
-        self.type(self.USERNAME, username)
-        self.type(self.PASSWORD, password)
-        # hide_keyboard() fails on Flutter text fields ("cannot be hidden");
-        # the button stays reachable inside the scroll view, so just tap it.
-        self.tap(self.SUBMIT)
 
 
 class HomePage(BasePage):
