@@ -20,11 +20,7 @@
   "save": "Lưu",
   "continueLabel": "Tiếp tục",
   "forgotTitle": "Quên mật khẩu",
-  "forgotSubtitle": "Nhập email công ty. Chúng tôi sẽ gửi đường dẫn đặt lại mật khẩu.",
   "email": "Email",
-  "sendLink": "Gửi đường dẫn",
-  "resetLinkSent": "Nếu email tồn tại, đường dẫn đặt lại mật khẩu đã được gửi. Hãy mở email để đặt mật khẩu mới rồi đăng nhập lại.",
-  "backToLogin": "Quay lại đăng nhập",
   "logout": "Đăng xuất",
   "logoutConfirm": "Bạn có chắc muốn đăng xuất?",
   "cancel": "Hủy",
@@ -375,9 +371,51 @@
   "clockMethodManual": "Không có vị trí",
   "openMap": "Xem trên bản đồ",
   "cannotOpenMap": "Không mở được bản đồ",
-  "@clockInAt": {"placeholders": {"where": {"type": "String"}}},
-  "@clockOutAt": {"placeholders": {"where": {"type": "String"}}},
-  "@clockMethodGps": {"placeholders": {"meters": {"type": "String"}}},
+  "@clockInAt": {
+    "placeholders": {
+      "where": {
+        "type": "String"
+      }
+    }
+  },
+  "@clockOutAt": {
+    "placeholders": {
+      "where": {
+        "type": "String"
+      }
+    }
+  },
+  "@clockMethodGps": {
+    "placeholders": {
+      "meters": {
+        "type": "String"
+      }
+    }
+  },
+  "forgotCodeSubtitle": "Nhập email công ty. Chúng tôi sẽ gửi mã 6 số để đặt lại mật khẩu.",
+  "sendCode": "Gửi mã",
+  "codeSentTo": "Nếu {email} có tài khoản, mã 6 số đã được gửi tới email này. Mã có hiệu lực 10 phút.",
+  "resetCode": "Mã 6 số",
+  "invalidResetCode": "Mã gồm đúng 6 chữ số",
+  "resendCode": "Gửi lại mã",
+  "resendCodeIn": "Gửi lại mã sau {seconds} giây",
+  "resetPassword": "Đặt lại mật khẩu",
+  "passwordResetDone": "Đã đặt lại mật khẩu. Hãy đăng nhập bằng mật khẩu mới.",
+  "changeEmail": "Đổi email",
+  "@codeSentTo": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "@resendCodeIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
   "errorUnexpected": "Đã có lỗi xảy ra",
   "errorUnexpectedStatus": "Đã có lỗi xảy ra ({status})",
   "errorNoConnection": "Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.",

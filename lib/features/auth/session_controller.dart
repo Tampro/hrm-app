@@ -60,7 +60,10 @@ class SessionController extends GetxService {
     await loadProfile();
   }
 
-  Future<void> forgotPassword(String email) => _auth.forgotPassword(email);
+  Future<void> requestResetCode(String email) => _auth.requestResetCode(email);
+
+  Future<void> resetPasswordWithCode(String email, String code, String newPassword) =>
+      _auth.resetPasswordWithCode(email, code, newPassword);
 
   Future<void> changePassword(String current, String next) =>
       _auth.changePassword(current, next);

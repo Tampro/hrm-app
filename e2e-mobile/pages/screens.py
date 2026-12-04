@@ -27,6 +27,33 @@ class LoginPage(BasePage):
     def is_open(self, timeout: float = 20) -> bool:
         return self.is_shown(self.SUBMIT, timeout)
 
+    def open_forgot_password(self) -> "ForgotPasswordPage":
+        self.tap(self.FORGOT)
+        return ForgotPasswordPage(self.driver)
+
+
+class ForgotPasswordPage(BasePage):
+    """Forgot password with an emailed 6-digit code (APP-BE-10)."""
+    EMAIL = "forgot_email"
+    SEND = "forgot_send"
+    CODE = "forgot_code"
+    NEW_PASSWORD = "forgot_new_password"
+    CONFIRM_PASSWORD = "forgot_confirm_password"
+    RESET = "forgot_reset"
+    RESEND = "forgot_resend"
+
+    def request_code(self, email: str) -> bool:
+        """True when the code step opened (the server always answers 200)."""
+        self.type(self.EMAIL, email)
+        self.tap(self.SEND)
+        return self.is_shown(self.CODE, 20)
+
+    def reset(self, code: str, new_password: str) -> None:
+        self.type(self.CODE, code)
+        self.type(self.NEW_PASSWORD, new_password)
+        self.type(self.CONFIRM_PASSWORD, new_password)
+        self.tap(self.RESET)
+
     def login(self, username: str, password: str) -> None:
         self.type(self.USERNAME, username)
         self.type(self.PASSWORD, password)

@@ -70,21 +70,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get forgotTitle => 'Quên mật khẩu';
 
   @override
-  String get forgotSubtitle =>
-      'Nhập email công ty. Chúng tôi sẽ gửi đường dẫn đặt lại mật khẩu.';
-
-  @override
   String get email => 'Email';
-
-  @override
-  String get sendLink => 'Gửi đường dẫn';
-
-  @override
-  String get resetLinkSent =>
-      'Nếu email tồn tại, đường dẫn đặt lại mật khẩu đã được gửi. Hãy mở email để đặt mật khẩu mới rồi đăng nhập lại.';
-
-  @override
-  String get backToLogin => 'Quay lại đăng nhập';
 
   @override
   String get logout => 'Đăng xuất';
@@ -821,6 +807,42 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get cannotOpenMap => 'Không mở được bản đồ';
+
+  @override
+  String get forgotCodeSubtitle =>
+      'Nhập email công ty. Chúng tôi sẽ gửi mã 6 số để đặt lại mật khẩu.';
+
+  @override
+  String get sendCode => 'Gửi mã';
+
+  @override
+  String codeSentTo(String email) {
+    return 'Nếu $email có tài khoản, mã 6 số đã được gửi tới email này. Mã có hiệu lực 10 phút.';
+  }
+
+  @override
+  String get resetCode => 'Mã 6 số';
+
+  @override
+  String get invalidResetCode => 'Mã gồm đúng 6 chữ số';
+
+  @override
+  String get resendCode => 'Gửi lại mã';
+
+  @override
+  String resendCodeIn(int seconds) {
+    return 'Gửi lại mã sau $seconds giây';
+  }
+
+  @override
+  String get resetPassword => 'Đặt lại mật khẩu';
+
+  @override
+  String get passwordResetDone =>
+      'Đã đặt lại mật khẩu. Hãy đăng nhập bằng mật khẩu mới.';
+
+  @override
+  String get changeEmail => 'Đổi email';
 
   @override
   String get errorUnexpected => 'Đã có lỗi xảy ra';

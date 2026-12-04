@@ -5,6 +5,8 @@ override with APP_TEST_NAME / APP_TEST_DESIGNATION for another account.
 """
 import os
 
+import pytest
+
 from pages.screens import HomePage, LoginPage, OnboardingPage
 
 EXPECTED_NAME = os.environ.get("APP_TEST_NAME", "APP TEST Nguyễn Văn Nam")
@@ -59,3 +61,17 @@ def test_session_survives_app_restart(driver, credentials):
     home = HomePage(driver)
     assert home.is_open(), "stored session must skip onboarding and login"
     assert home.user_name() == EXPECTED_NAME
+
+
+def test_forgot_password_sends_a_code_and_rejects_a_wrong_one(driver):
+    """APP-BE-10/19: email -> code step; a wrong code is refused by the server
+    (AUTH_018) and the page stays. Uses an address with no account, so no email
+    is sent and no password changes."""
+    from conftest import _call
+    status, _ = _call("POST", "/auth/forgot-password-otp", {"email": "nobody@example.invalid"})
+    if status == 401:
+        pytest.skip("gateway still requires a token for forgot-password-otp (APP-BE-19 not deployed)")
+    page = open_login(driver).open_forgot_password()
+    assert page.request_code("nobody@example.invalid"), "the code step must open"
+    page.reset("000000", "NewPass#2026x")
+    assert page.is_shown(page.CODE, 5), "a wrong code keeps the user on the page"
