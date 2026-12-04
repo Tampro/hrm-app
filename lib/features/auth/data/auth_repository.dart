@@ -45,9 +45,16 @@ class AuthRepository {
     }
   }
 
-  /// Emails a reset link (APP-BE-10: the link opens the web, not the app yet).
-  Future<void> forgotPassword(String email) =>
-      _api.post<dynamic>('/auth/forgot-password', body: {'email': email});
+  /// Emails a 6-digit reset code (APP-BE-10). Always succeeds whether or not
+  /// the email has an account; a new code voids the earlier ones.
+  Future<void> requestResetCode(String email) =>
+      _api.post<dynamic>('/auth/forgot-password-otp', body: {'email': email});
+
+  /// Sets [newPassword] with the emailed [code] and ends every session of the
+  /// account; the user then logs in. AUTH_018 = code wrong/used/expired.
+  Future<void> resetPasswordWithCode(String email, String code, String newPassword) =>
+      _api.post<dynamic>('/auth/reset-password-otp',
+          body: {'email': email, 'otp': code, 'newPassword': newPassword});
 
   Future<CurrentUser> me() async =>
       CurrentUser.fromJson(await _api.get<Map<String, dynamic>>('/me'));

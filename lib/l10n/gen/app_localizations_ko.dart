@@ -69,20 +69,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get forgotTitle => '비밀번호 찾기';
 
   @override
-  String get forgotSubtitle => '회사 이메일을 입력하세요. 비밀번호 재설정 링크를 보내드립니다.';
-
-  @override
   String get email => '이메일';
-
-  @override
-  String get sendLink => '링크 보내기';
-
-  @override
-  String get resetLinkSent =>
-      '등록된 이메일이면 재설정 링크가 발송되었습니다. 링크에서 새 비밀번호를 설정한 뒤 다시 로그인하세요.';
-
-  @override
-  String get backToLogin => '로그인으로 돌아가기';
 
   @override
   String get logout => '로그아웃';
@@ -811,4 +798,38 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get cannotOpenMap => '지도를 열 수 없습니다';
+
+  @override
+  String get forgotCodeSubtitle => '회사 이메일을 입력하세요. 비밀번호 재설정용 6자리 코드를 보내 드립니다.';
+
+  @override
+  String get sendCode => '코드 보내기';
+
+  @override
+  String codeSentTo(String email) {
+    return '$email에 계정이 있으면 6자리 코드가 전송되었습니다. 코드는 10분간 유효합니다.';
+  }
+
+  @override
+  String get resetCode => '6자리 코드';
+
+  @override
+  String get invalidResetCode => '코드는 6자리 숫자입니다';
+
+  @override
+  String get resendCode => '코드 다시 보내기';
+
+  @override
+  String resendCodeIn(int seconds) {
+    return '$seconds초 후 다시 보내기';
+  }
+
+  @override
+  String get resetPassword => '비밀번호 재설정';
+
+  @override
+  String get passwordResetDone => '비밀번호가 재설정되었습니다. 새 비밀번호로 로그인하세요.';
+
+  @override
+  String get changeEmail => '이메일 변경';
 }

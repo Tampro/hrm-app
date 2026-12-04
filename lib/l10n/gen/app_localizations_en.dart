@@ -70,21 +70,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get forgotTitle => 'Forgot password';
 
   @override
-  String get forgotSubtitle =>
-      'Enter your company email. We will send you a link to reset your password.';
-
-  @override
   String get email => 'Email';
-
-  @override
-  String get sendLink => 'Send link';
-
-  @override
-  String get resetLinkSent =>
-      'If the email exists, a reset link has been sent. Open it to set a new password, then log in again.';
-
-  @override
-  String get backToLogin => 'Back to log in';
 
   @override
   String get logout => 'Log out';
@@ -824,4 +810,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cannotOpenMap => 'Couldn\'t open the map';
+
+  @override
+  String get forgotCodeSubtitle =>
+      'Enter your work email. We\'ll send a 6-digit code to reset your password.';
+
+  @override
+  String get sendCode => 'Send code';
+
+  @override
+  String codeSentTo(String email) {
+    return 'If $email has an account, a 6-digit code has been sent to it. The code is valid for 10 minutes.';
+  }
+
+  @override
+  String get resetCode => '6-digit code';
+
+  @override
+  String get invalidResetCode => 'The code is exactly 6 digits';
+
+  @override
+  String get resendCode => 'Resend code';
+
+  @override
+  String resendCodeIn(int seconds) {
+    return 'Resend code in ${seconds}s';
+  }
+
+  @override
+  String get resetPassword => 'Reset password';
+
+  @override
+  String get passwordResetDone =>
+      'Your password has been reset. Log in with the new password.';
+
+  @override
+  String get changeEmail => 'Change email';
 }
