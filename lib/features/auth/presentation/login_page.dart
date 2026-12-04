@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 
+import '../../../core/text/clean_identifier.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/ui/app_theme.dart';
 import '../../../core/ui/test_ids.dart';
@@ -36,7 +37,7 @@ class _LoginPageState extends State<LoginPage> {
   Future<void> _submit() async {
     if (!_form.currentState!.validate()) return;
     setState(() => _loading = true);
-    final username = _username.text.trim();
+    final username = cleanIdentifier(_username.text);
     try {
       await Get.find<SessionController>().login(username, _password.text);
       Get.offAll(() => const MainShell());
