@@ -259,5 +259,8 @@
   "resendCodeIn": "{seconds}초 후 다시 보내기",
   "resetPassword": "비밀번호 재설정",
   "passwordResetDone": "비밀번호가 재설정되었습니다. 새 비밀번호로 로그인하세요.",
-  "changeEmail": "이메일 변경"
+  "changeEmail": "이메일 변경",
+  "errorUnexpected": "오류가 발생했습니다",
+  "errorUnexpectedStatus": "오류가 발생했습니다 ({status})",
+  "errorNoConnection": "서버에 연결할 수 없습니다. 네트워크를 확인한 후 다시 시도하세요."
 }

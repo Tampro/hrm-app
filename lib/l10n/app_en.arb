@@ -259,5 +259,8 @@
   "resendCodeIn": "Resend code in {seconds}s",
   "resetPassword": "Reset password",
   "passwordResetDone": "Your password has been reset. Log in with the new password.",
-  "changeEmail": "Change email"
+  "changeEmail": "Change email",
+  "errorUnexpected": "Something went wrong",
+  "errorUnexpectedStatus": "Something went wrong ({status})",
+  "errorNoConnection": "Can't reach the server. Check your connection and try again."
 }

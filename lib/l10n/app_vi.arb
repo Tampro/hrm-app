@@ -415,5 +415,9 @@
         "type": "int"
       }
     }
-  }
+  },
+  "errorUnexpected": "Đã có lỗi xảy ra",
+  "errorUnexpectedStatus": "Đã có lỗi xảy ra ({status})",
+  "errorNoConnection": "Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.",
+  "@errorUnexpectedStatus": {"placeholders": {"status": {"type": "String"}}}
 }

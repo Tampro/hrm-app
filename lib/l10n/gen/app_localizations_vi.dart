@@ -843,4 +843,16 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get changeEmail => 'Đổi email';
+
+  @override
+  String get errorUnexpected => 'Đã có lỗi xảy ra';
+
+  @override
+  String errorUnexpectedStatus(String status) {
+    return 'Đã có lỗi xảy ra ($status)';
+  }
+
+  @override
+  String get errorNoConnection =>
+      'Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.';
 }
