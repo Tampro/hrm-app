@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
+import '../../../core/text/clean_identifier.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/ui/app_theme.dart';
 import '../../../core/ui/test_ids.dart';
@@ -61,7 +62,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
 
   Future<void> _sendCode() async {
     if (_sentTo == null && !_emailForm.currentState!.validate()) return;
-    final email = _sentTo ?? _email.text.trim();
+    final email = _sentTo ?? cleanIdentifier(_email.text);
     await _run(() async {
       await _session.requestResetCode(email);
       if (!mounted) return;
@@ -127,7 +128,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                   decoration: appInputDecoration(l.email),
                   onFieldSubmitted: (_) => _sendCode(),
                   validator: (v) {
-                    final value = v?.trim() ?? '';
+                    final value = cleanIdentifier(v ?? '');
                     if (value.isEmpty) return l.fieldRequired;
                     if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(value)) return l.invalidEmail;
                     return null;
