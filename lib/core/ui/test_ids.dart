@@ -9,6 +9,13 @@ class TestIds {
   static const loginPassword = 'login_password';
   static const loginSubmit = 'login_submit';
   static const loginForgot = 'login_forgot';
+  static const forgotEmail = 'forgot_email';
+  static const forgotSend = 'forgot_send';
+  static const forgotCode = 'forgot_code';
+  static const forgotNewPassword = 'forgot_new_password';
+  static const forgotConfirmPassword = 'forgot_confirm_password';
+  static const forgotReset = 'forgot_reset';
+  static const forgotResend = 'forgot_resend';
   static const loginSso = 'login_sso';
 
   static const firstLoginNew = 'first_login_new';

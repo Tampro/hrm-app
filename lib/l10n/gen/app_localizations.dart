@@ -220,35 +220,11 @@ abstract class AppLocalizations {
   /// **'Quên mật khẩu'**
   String get forgotTitle;
 
-  /// No description provided for @forgotSubtitle.
-  ///
-  /// In vi, this message translates to:
-  /// **'Nhập email công ty. Chúng tôi sẽ gửi đường dẫn đặt lại mật khẩu.'**
-  String get forgotSubtitle;
-
   /// No description provided for @email.
   ///
   /// In vi, this message translates to:
   /// **'Email'**
   String get email;
-
-  /// No description provided for @sendLink.
-  ///
-  /// In vi, this message translates to:
-  /// **'Gửi đường dẫn'**
-  String get sendLink;
-
-  /// No description provided for @resetLinkSent.
-  ///
-  /// In vi, this message translates to:
-  /// **'Nếu email tồn tại, đường dẫn đặt lại mật khẩu đã được gửi. Hãy mở email để đặt mật khẩu mới rồi đăng nhập lại.'**
-  String get resetLinkSent;
-
-  /// No description provided for @backToLogin.
-  ///
-  /// In vi, this message translates to:
-  /// **'Quay lại đăng nhập'**
-  String get backToLogin;
 
   /// No description provided for @logout.
   ///
@@ -1623,6 +1599,66 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Không mở được bản đồ'**
   String get cannotOpenMap;
+
+  /// No description provided for @forgotCodeSubtitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhập email công ty. Chúng tôi sẽ gửi mã 6 số để đặt lại mật khẩu.'**
+  String get forgotCodeSubtitle;
+
+  /// No description provided for @sendCode.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gửi mã'**
+  String get sendCode;
+
+  /// No description provided for @codeSentTo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nếu {email} có tài khoản, mã 6 số đã được gửi tới email này. Mã có hiệu lực 10 phút.'**
+  String codeSentTo(String email);
+
+  /// No description provided for @resetCode.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mã 6 số'**
+  String get resetCode;
+
+  /// No description provided for @invalidResetCode.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mã gồm đúng 6 chữ số'**
+  String get invalidResetCode;
+
+  /// No description provided for @resendCode.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gửi lại mã'**
+  String get resendCode;
+
+  /// No description provided for @resendCodeIn.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gửi lại mã sau {seconds} giây'**
+  String resendCodeIn(int seconds);
+
+  /// No description provided for @resetPassword.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đặt lại mật khẩu'**
+  String get resetPassword;
+
+  /// No description provided for @passwordResetDone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã đặt lại mật khẩu. Hãy đăng nhập bằng mật khẩu mới.'**
+  String get passwordResetDone;
+
+  /// No description provided for @changeEmail.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đổi email'**
+  String get changeEmail;
 }
 
 class _AppLocalizationsDelegate

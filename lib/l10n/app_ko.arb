@@ -20,11 +20,7 @@
   "save": "저장",
   "continueLabel": "계속",
   "forgotTitle": "비밀번호 찾기",
-  "forgotSubtitle": "회사 이메일을 입력하세요. 비밀번호 재설정 링크를 보내드립니다.",
   "email": "이메일",
-  "sendLink": "링크 보내기",
-  "resetLinkSent": "등록된 이메일이면 재설정 링크가 발송되었습니다. 링크에서 새 비밀번호를 설정한 뒤 다시 로그인하세요.",
-  "backToLogin": "로그인으로 돌아가기",
   "logout": "로그아웃",
   "logoutConfirm": "로그아웃하시겠습니까?",
   "cancel": "취소",
@@ -253,5 +249,15 @@
   "clockMethodQr": "QR",
   "clockMethodManual": "위치 없음",
   "openMap": "지도에서 보기",
-  "cannotOpenMap": "지도를 열 수 없습니다"
+  "cannotOpenMap": "지도를 열 수 없습니다",
+  "forgotCodeSubtitle": "회사 이메일을 입력하세요. 비밀번호 재설정용 6자리 코드를 보내 드립니다.",
+  "sendCode": "코드 보내기",
+  "codeSentTo": "{email}에 계정이 있으면 6자리 코드가 전송되었습니다. 코드는 10분간 유효합니다.",
+  "resetCode": "6자리 코드",
+  "invalidResetCode": "코드는 6자리 숫자입니다",
+  "resendCode": "코드 다시 보내기",
+  "resendCodeIn": "{seconds}초 후 다시 보내기",
+  "resetPassword": "비밀번호 재설정",
+  "passwordResetDone": "비밀번호가 재설정되었습니다. 새 비밀번호로 로그인하세요.",
+  "changeEmail": "이메일 변경"
 }
